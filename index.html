@@ -1523,6 +1523,14 @@ body.tour-live .aria-voice-row{display:none !important}
 .cat-box h4{margin:.45rem 0 .1rem;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .cat-box ul{margin:0;padding-left:1.05rem;display:grid;gap:.18rem;font-size:.86rem}
 .cat-box .cat-hint{margin-top:auto;padding-top:.6rem;font-size:.74rem;font-weight:700;color:var(--accent-dark)}
+/* The custom-build pitch Aria adds after a category description (only
+   there): its "Email us here" is a real mailto link, styled to read as
+   clickable at a glance — underlined, weighted, pointer cursor on hover. */
+.cat-mail-link{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
+.cat-mail-link:hover{color:var(--accent-dark);text-decoration-thickness:2px}
+.cat-mail-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:2px}
+.aria-card-cap .cat-mail-link{color:#9fd0ff}
+.aria-card-cap .cat-mail-link:hover{color:#c9e6ff}
 </style>
 </head>
 <body>
@@ -9853,14 +9861,47 @@ if(window.MutationObserver){
     fleet:["Uno Fleet — the vault for fleets on the move",
       "Uno Fleet is the vault for work that never sits still — calls, drivers and trucks tracked on the phones your people already carry, with every job, photo and proof filed back to the one record. Relevant for: tow, roadside assistance, auto glass fleets, and mobile service fleets."]
   };
+  /* After she describes any of these five vaults — and only then — Aria
+     adds the custom-build pitch. "Email us here" is a live mailto link to
+     team@unovault.ai, rendered right inside her words in both places they
+     land (her guide panel and her card's captions), with link styling and
+     a pointer cursor so a hovering visitor can see it is clickable. */
+  var PITCH=" Don\u2019t see your industry listed? We can custom build one for you. ";
+  var LINK_TEXT="Email us here";
+  function linkifyPitch(el){
+    if(!el||el.querySelector("a.cat-mail-link"))return;
+    var nodes=[],walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    while(walk.nextNode())nodes.push(walk.currentNode);
+    for(var i=0;i<nodes.length;i++){
+      var node=nodes[i],idx=node.nodeValue.indexOf(LINK_TEXT);
+      if(idx<0)continue;
+      var a=document.createElement("a");
+      a.className="cat-mail-link";
+      a.href="mailto:team@unovault.ai";
+      a.textContent=LINK_TEXT;
+      a.title="Email us at team@unovault.ai";
+      a.setAttribute("aria-label","Email us here — team@unovault.ai");
+      a.addEventListener("click",function(e){e.stopPropagation()});
+      var after=node.splitText(idx);
+      after.nodeValue=after.nodeValue.slice(LINK_TEXT.length);
+      node.parentNode.insertBefore(a,after);
+      return;
+    }
+  }
+  function linkifyCatPitch(){
+    linkifyPitch(document.getElementById("guide-text"));
+    linkifyPitch(document.getElementById("aria-card-cap-text"));
+  }
   function describe(key){
     var c=CATS[key]; if(!c)return;
+    var text=c[1]+PITCH+LINK_TEXT+".";
     try{
-      if(typeof ariaSayExplicit==="function"){ariaSayExplicit(c[0],c[1],null);return}
-      if(typeof setGuide==="function"){setGuide(c[0],c[1],"",null);return}
+      if(typeof ariaSayExplicit==="function"){ariaSayExplicit(c[0],text,null);linkifyCatPitch();setTimeout(linkifyCatPitch,150);return}
+      if(typeof setGuide==="function"){setGuide(c[0],text,"",null);linkifyCatPitch();setTimeout(linkifyCatPitch,150);return}
     }catch(e){}
     var t=document.getElementById("aria-card-cap-title"),x=document.getElementById("aria-card-cap-text");
-    if(t)t.textContent=c[0]; if(x)x.textContent=c[1];
+    if(t)t.textContent=c[0]; if(x)x.textContent=text;
+    linkifyCatPitch(); setTimeout(linkifyCatPitch,150);
   }
   function bind(){
     var boxes=document.querySelectorAll("#cat5 .cat-box");
