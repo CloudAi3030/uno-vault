@@ -7405,6 +7405,7 @@ function scheduleResume(ms){
 function cancelAnswer(){
   if(askCleanup){askCleanup();askCleanup=null}
   askBusy=false;
+  if(typeof askHotClear==="function")askHotClear();  /* a new question lets the old light go */
 }
 /* ---- the answer: this section first, in her recorded voice ---- */
 function askSectionAnswer(){
@@ -7422,7 +7423,7 @@ function askCurated(q){
   for(const k of Object.keys(ARIA_QA))
     for(let i=0;i<ARIA_QA[k].qa.length;i++)
       if(q===ARIA_QA[k].qa[i][0].toLowerCase())
-        return{text:ARIA_QA[k].qa[i][1],clip:"ask-"+k+"-"+(i+1)};
+        return{text:ARIA_QA[k].qa[i][1],clip:"ask-"+k+"-"+(i+1),key:k};
   const stop=new Set("what does do is are the a an it this that here how can i you me my we to of in on for with and or if when where who why".split(" "));
   const words=q.replace(/[^a-z0-9$ ]+/g," ").split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
   if(!words.length)return null;
@@ -7434,7 +7435,7 @@ function askCurated(q){
     qa[0].toLowerCase().replace(/[^a-z0-9 ]+/g," ").split(/\s+/)
       .forEach(w=>{if(words.includes(w))s+=1});
     if(s>0&&k===cur)s+=2;                 /* this section wins a tie */
-    if(s>bestScore){bestScore=s;best={text:qa[1],clip:"ask-"+k+"-"+(i+1)}}
+    if(s>bestScore){bestScore=s;best={text:qa[1],clip:"ask-"+k+"-"+(i+1),key:k}}
   });
   return bestScore>=3?best:null;
 }
@@ -7457,6 +7458,39 @@ function askAnswer(raw){
   }
   return askSectionAnswer();
 }
+/* ---- she doesn't just answer — she brings you to the section the answer
+   lives in and lights it up. Ask her from the main page (or anywhere
+   outside the showcase): she talks the answer back out loud, the page
+   lands on that section with its nav tab lit, and the section's own area
+   carries the .show-hot highlight for exactly as long as she is speaking
+   the answer. The moment she finishes, finish() releases the highlight
+   and the visitor is simply left standing in the right section.
+   Mid-showcase a question still never yanks the screen (rule above).
+   The section's own tour narration is muted for this one navigation —
+   her voice is the answer, not two clips fighting. ---- */
+const ASK_NAV_KEY={client:"clients"};   /* every other ARIA_QA key IS its view */
+const ASK_NAV_CLIP={"answer-proof":"service","answer-voice":"sync",
+  "answer-money":"home","answer-walk":"walks","showcase-legends":"drawing"};
+let askNavMute=false, askHotEl=null;
+const _guideShowAsk=guideShow;
+guideShow=function(){ if(askNavMute)return; return _guideShowAsk.apply(null,arguments); };
+function askHotClear(){ if(askHotEl){askHotEl.classList.remove("show-hot"); askHotEl=null} }
+function askHotLight(){
+  askHotClear();
+  const root=$("#view-root");
+  const el=(root&&root.querySelector(".panel, .kpi, .os-head"))||$("#view-title");
+  if(!el)return;
+  el.classList.add("show-hot"); askHotEl=el;
+  setTimeout(()=>{ if(askHotEl===el&&document.contains(el))
+    el.scrollIntoView({block:"start"}) },60);
+}
+function askTakeTo(dest){
+  askNavMute=true;
+  try{ go({view:dest}) }catch(e){}
+  askNavMute=false;
+  setNavHot(dest);   /* narration rule: the section she is talking about is the lit one */
+  askHotLight();
+}
 function askAria(raw,viaTalk){
   const text=String(raw||"").trim(); if(!text)return;
   openGuide(); audioUnlocked=true;
@@ -7466,10 +7500,18 @@ function askAria(raw,viaTalk){
   botBubble("You",text); logLine("You",text);
   askStatus("🦉 Aria is answering…");
   const viewBefore=route.view, r=askAnswer(text);
+  /* The answer belongs to a section: bring the visitor to it and light
+     the area while she talks the answer back — released in finish(). */
+  let tookTo=null;
+  if(!window.__showcaseActive){
+    const dest=r.key?(ASK_NAV_KEY[r.key]||r.key):(r.clip?ASK_NAV_CLIP[r.clip]:null);
+    if(dest&&TITLES[dest]&&dest!==route.view){askTakeTo(dest);tookTo=dest}
+  }
   if(route.view!==viewBefore)ariaHold=null;  /* she took you somewhere — no going back */
+  if(tookTo)askStatus("🦉 Taking you to "+(TITLES[tookTo]||tookTo)+" — here's your answer…");
   setTimeout(()=>{
     botBubble("Aria",r.text); logLine("Guide",r.text);
-    const finish=()=>{askBusy=false;askCleanup=null;
+    const finish=()=>{askBusy=false;askCleanup=null;askHotClear();  /* answer satisfied — the light lets go, you stay in the section */
       if(ariaHold&&!ariaHold.wasPaused){
         askStatus(ariaHold.kind==="showcase"?"▶ Back to the tour…":"▶ Picking it back up…");
         scheduleResume(1200);
