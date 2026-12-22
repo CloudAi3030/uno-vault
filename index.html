@@ -7580,9 +7580,16 @@ function askListen(){
   askStatus("🎙 Listening — talk to me about "+askLabel()+"… tap Stop to stop","listening");
   const done=()=>{askRec=null;setTalkStopUI(false)};
   rec.onresult=e=>{
-    heard="";
-    for(const res of e.results){heard+=res[0].transcript;
-      if(res.isFinal)finalText+=res[0].transcript}
+    /* Index loop, never for…of: SpeechRecognitionResultList is an
+       array-like, NOT an iterable — on Safari the for…of threw on the
+       first result, the transcript never registered, recognition ended
+       with empty text and Aria never answered. That was Talk mode
+       "not responding to questions". */
+    heard=""; let finals="";
+    for(let i=0;i<e.results.length;i++){const res=e.results[i];
+      const t=(res&&res[0]&&res[0].transcript)||"";
+      heard+=t; if(res&&res.isFinal)finals+=t}
+    if(finals)finalText=finals;
     if(inp)inp.value=heard.trim();
   };
   rec.onerror=e=>{done();
@@ -8018,12 +8025,14 @@ document.addEventListener("DOMContentLoaded",()=>{
     card.classList.toggle("expanded",userExpanded||card.classList.contains("speaking")||document.body.classList.contains("tour-live"));
     var on=!!window.__showcaseActive;
     /* Pause stands in her controls at all times, on every format — phone
-       included — not only while the showcase runs; tapping it forwards to
-       the showcase's own pause, which no-ops when nothing is playing. */
+       included — not only while the showcase runs. During the showcase it
+       mirrors the showcase's own pause; in every other mode it reads
+       ▶ Resume while her voice is held (see the click handler below). */
     pauseBtn.classList.remove("hidden");
     startBtn.textContent=on?"↺ Restart showcase":"▶ Start showcase";
     var sp=document.getElementById("show-pause");
     if(on&&sp)pauseBtn.textContent=sp.textContent;
+    else if(!on)pauseBtn.textContent=(typeof ariaHold!=="undefined"&&ariaHold)?"▶ Resume":"⏸ Pause";
     syncCap(); positionGuide();
   }
   if(window.MutationObserver){
@@ -8042,12 +8051,15 @@ document.addEventListener("DOMContentLoaded",()=>{
   window.addEventListener("resize",positionGuide);
   setInterval(syncChrome,800); syncChrome();
   /* The big green button: talk to Aria. Mid-showcase it pauses/resumes her;
-     while she is speaking it stops her; otherwise it opens her panel and
-     starts listening — the same Talk the guide panel has always had. */
+     while she is speaking, one tap stops her AND starts listening (it used
+     to stop her and swallow the tap, so Talk felt dead until a second tap);
+     otherwise it opens her panel and starts listening — the same Talk the
+     guide panel has always had. While she is listening, tapping again stops
+     her listening (askListen's own toggle). */
   talk.addEventListener("click",function(){
     try{
       if(window.__showcaseActive){var sp=document.getElementById("show-pause");if(sp){sp.click();return}}
-      if(audio&&!audio.paused&&!audio.ended){if(typeof stopAria==="function")stopAria();card.classList.remove("speaking");return}
+      if(audio&&!audio.paused&&!audio.ended){if(typeof stopAria==="function")stopAria();card.classList.remove("speaking")}
       if(guide&&guide.classList.contains("hidden")&&typeof openGuide==="function")openGuide();
       var b=document.getElementById("bot-talk-btn"); if(b)b.click();
       positionGuide();
@@ -8060,7 +8072,31 @@ document.addEventListener("DOMContentLoaded",()=>{
       positionGuide();
     }catch(e){}
   });
-  pauseBtn.addEventListener("click",function(){var sp=document.getElementById("show-pause");if(sp)sp.click()});
+  /* Pause pauses Aria in EVERY mode — this was the "pause not working"
+     bug: the button used to only forward to the showcase's pause button,
+     whose handler returns immediately unless the showcase is running, so
+     during ordinary tour narration, section explains and her answers the
+     tap did nothing at all and she kept talking. Now: showcase running →
+     the showcase's own pause, exactly as before. Anything else → hold her
+     on the exact second with pauseNarration(); tap again (button reads
+     ▶ Resume while held) and resumeNarration() picks her up at that same
+     second. A narration clip that is only queued (delayed start) is held
+     too, so she doesn't start talking after you've paused her. */
+  pauseBtn.addEventListener("click",function(){
+    if(window.__showcaseActive){var sp=document.getElementById("show-pause");if(sp)sp.click();return}
+    try{
+      if(typeof ariaHold!=="undefined"&&ariaHold){resumeNarration()}
+      else{
+        var h=pauseNarration();
+        if(!h&&typeof ariaTimer!=="undefined"&&ariaTimer&&typeof ariaClip!=="undefined"&&ariaClip){
+          clearTimeout(ariaTimer); ariaTimer=null;
+          ariaHold={kind:"clip",clip:ariaClip,time:0,wasPaused:false,done:false};
+          if(typeof askChrome==="function")askChrome();
+        }
+      }
+    }catch(e){}
+    syncChrome();
+  });
   explainBtn.addEventListener("click",function(){var es=document.getElementById("aria-explain-section");if(es){es.click();positionGuide()}});
   /* Pick-your-voice lives on the card now (the picker sheet is unchanged) */
   if(voiceBtn)voiceBtn.addEventListener("click",function(){var b=document.getElementById("vp-open");if(b)b.click()});
