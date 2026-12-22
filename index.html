@@ -879,8 +879,16 @@ body.tour-live .aria-voice-row{display:none !important}
 .brand-pill{display:inline-block;margin-top:.34rem;background:linear-gradient(180deg,#eed9a0,#c9a24b);color:#241a02;font-size:.6rem;font-weight:900;letter-spacing:.16em;border-radius:999px;padding:.16rem .6rem;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .searchbox .input{background:rgba(255,255,255,.09) !important;border-color:rgba(255,255,255,.28) !important;color:#fff !important}
 .searchbox .input::placeholder{color:#aeb9c4 !important}
-.mic-btn{border-color:rgba(255,255,255,.28) !important;background:rgba(255,255,255,.09) !important;color:#fff !important}
-.mic-btn.listening{background:var(--accent) !important;border-color:var(--accent) !important}
+/* the header search button is the same Option B medallion as every
+   field button — full emblem on navy, thin green ring; NO mic glyph
+   in the search box. While voice search listens, the emblem stays lit
+   and the ring flares/pulses outward; clicking it again stops. */
+.mic-btn{border:1.5px solid #2ca01c !important;background:#10283f !important;color:#fff !important;border-radius:999px !important;padding:0 !important;overflow:hidden;height:2.4rem;box-shadow:0 0 0 2px rgba(44,160,28,.16)}
+.mic-btn img{width:100%;height:100%;display:block;object-fit:cover;border-radius:999px;pointer-events:none}
+.mic-btn.listening{background:#10283f !important;border-color:#2ee06f !important}
+.mic-btn.listening img{filter:brightness(1.2) saturate(1.12)}
+@media (prefers-reduced-motion: no-preference){.mic-btn.listening{animation:micBtnFlash 1.05s ease-out infinite}}
+@keyframes micBtnFlash{0%{box-shadow:0 0 0 2px rgba(46,224,111,.55),0 0 10px rgba(46,224,111,.5)}100%{box-shadow:0 0 0 12px rgba(46,224,111,0),0 0 16px rgba(46,224,111,.8)}}
 #biz-chip{color:#d8c690 !important}
 .topbar .tour-toggle{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28);color:#fff}
 .topbar .tour-toggle .t-state{background:#1d1d21;color:#c6cdd4;border-color:rgba(255,255,255,.22)}
@@ -914,7 +922,12 @@ body.tour-live .aria-voice-row{display:none !important}
 .aria-card{position:fixed;left:.75rem;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + .75rem);z-index:65;width:262px;background:linear-gradient(165deg,#10283f,#081426 72%);color:#fff;border:1px solid rgba(201,162,75,.55);border-radius:14px;box-shadow:0 16px 40px rgba(4,12,24,.45);padding:.85rem .95rem .95rem;text-align:center}
 @media(min-width:1024px){.aria-card{width:234px;left:.45rem}}
 .aria-card-name{color:#ffffff;font-weight:600;font-size:.92rem;letter-spacing:.34em}
-.aria-talk-btn{width:74px;height:74px;border-radius:999px;background:radial-gradient(circle at 35% 28%,#46e583,#13a844 62%,#0b7a2e);border:3px solid rgba(130,255,175,.65);color:#fff;display:inline-flex;align-items:center;justify-content:center;margin:.6rem auto .45rem;box-shadow:0 0 0 6px rgba(46,204,113,.16),0 0 26px rgba(46,204,113,.5);cursor:pointer;min-height:74px}
+/* Aria's talk button — LOCKED Option B (John, Dec 22): navy button, her
+   FULL emblem (emerald owl inside the gold combination-dial ring) filling
+   the face, and a thin green ring around the edge. While she LISTENS the
+   ring flares bright and pulses outward — see .aria-talk-btn.listening. */
+.aria-talk-btn{width:74px;height:74px;border-radius:999px;background:radial-gradient(circle at 38% 30%,#16324f,#081426 74%);border:2px solid #2ee06f;color:#fff;display:inline-flex;align-items:center;justify-content:center;margin:.6rem auto .45rem;box-shadow:0 0 0 3px rgba(46,224,111,.16),0 0 14px rgba(46,224,111,.30);cursor:pointer;min-height:74px;padding:0;overflow:hidden}
+.aria-talk-btn img{width:92%;height:92%;display:block;object-fit:cover;border-radius:999px;pointer-events:none}
 .aria-talk-btn svg{width:34px;height:34px;fill:#fff}
 .aria-talk-btn:hover{filter:brightness(1.1)}
 .aria-talk-btn:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
@@ -1372,6 +1385,10 @@ body.tour-live .aria-voice-row{display:none !important}
 .walk-say strong{display:block;font-size:.95rem;margin-bottom:.1rem}
 .walk-btns{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
 .walk-btns .sp{flex:1}
+.walk-sec{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-dark);background:var(--accent-soft);border-radius:99px;padding:.16rem .6rem;white-space:nowrap}
+.walk-paused{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.trial-banner .tb-tut{flex:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:99px;padding:.28rem .8rem;font-weight:700;font-size:.8rem;min-height:2rem;cursor:pointer;white-space:nowrap}
+.trial-banner .tb-tut:hover{background:rgba(255,255,255,.26)}
 @media(max-width:760px){.walk-panel{padding:.8rem}.walk-say p{font-size:.88rem}}
 .trial-overlay{position:fixed;inset:0;background:rgba(8,10,12,.68);z-index:130;display:flex;align-items:flex-start;justify-content:center;padding:1rem;overflow:auto}
 .trial-modal{background:var(--surface);color:var(--text);border-radius:14px;max-width:660px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;margin:auto 0;flex:none}
@@ -1406,9 +1423,19 @@ body.tour-live .aria-voice-row{display:none !important}
 .demo-code-note .dcn-code{font-size:1.45rem;font-weight:800;letter-spacing:.18em;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.3rem .6rem;flex:none}
 .demo-code-note .dcn-txt{font-size:.85rem;line-height:1.45;color:var(--dim);flex:1;min-width:220px}
 .demo-code-note .dcn-txt strong{color:var(--text)}
-/* Aria's big talk button while she is LISTENING: it becomes the STOP
-   control — red, stop-square glyph swapped in by setTalkStopUI(). */
-.aria-talk-btn.listening{background:radial-gradient(circle at 35% 28%,#f0766a,#d42a20 62%,#9c1a12);border-color:rgba(255,170,160,.7);box-shadow:0 0 0 6px rgba(212,42,32,.16),0 0 26px rgba(212,42,32,.5)}
+/* Aria's talk button while she is LISTENING — the flashing state from
+   the Option B rendition John picked ("the one on the right with the
+   listening"): the emblem stays on the button, lit brighter, and the
+   thin green ring flares and pulses outward so she's visibly live from
+   across the room. It is still ONE control — tapping this same button
+   again stops her listening at once (setTalkStopUI flips its tooltip
+   and aria-label to Stop; askListen stops the recognizer). */
+.aria-talk-btn.listening{border-color:#2ee06f;box-shadow:0 0 0 4px rgba(46,224,111,.35),0 0 30px rgba(46,224,111,.75)}
+.aria-talk-btn.listening img{filter:brightness(1.18) saturate(1.12)}
+@media (prefers-reduced-motion: no-preference){
+  .aria-talk-btn.listening,.aria-card.speaking .aria-talk-btn.listening,.aria-card.touring .aria-talk-btn.listening{animation:ariaListenFlash 1.05s ease-out infinite}
+}
+@keyframes ariaListenFlash{0%{box-shadow:0 0 0 3px rgba(46,224,111,.55),0 0 16px rgba(46,224,111,.55)}100%{box-shadow:0 0 0 20px rgba(46,224,111,0),0 0 34px rgba(46,224,111,.9)}}
 /* ============ per-field dictation mics ============
    A small mic sits at the right end of every fillable field (text-like
    inputs + textareas) so the field can be dictated instead of typed.
@@ -1417,21 +1444,28 @@ body.tour-live .aria-voice-row{display:none !important}
    existing layout. The button's face is Aria's emerald owl emblem. */
 .mic-wrap{position:relative;display:block}
 .mic-field{padding-right:2.2rem !important}
-.mic-dict{position:absolute;right:.34rem;top:50%;transform:translateY(-50%);width:1.62rem;height:1.62rem;border-radius:999px;border:1px solid rgba(201,162,75,.6);background:#10283f;color:#e6cb85;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer;z-index:4;flex:none;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.mic-dict{position:absolute;right:.34rem;top:50%;transform:translateY(-50%);width:1.62rem;height:1.62rem;border-radius:999px;border:1.5px solid #2ca01c;box-shadow:0 0 0 2px rgba(44,160,28,.16);background:#10283f;color:#e6cb85;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer;z-index:4;flex:none;-webkit-tap-highlight-color:transparent;overflow:hidden}
 .mic-dict svg{width:.92rem;height:.92rem;fill:currentColor;display:block;pointer-events:none}
-/* Idle/Start face (John's pick, Option A): Aria's emerald owl emblem IS
-   the button — the owl alone, no mic glyph anywhere on it. The emblem
-   fills the round button edge to edge; while listening the content
-   swaps to the stop square (see .mic-dict.listening + startDictation). */
+/* The ONLY button inside any field (John's pick, Option B — the same
+   medallion as Aria's own talk button): the FULL emblem — emerald owl
+   inside the gold combination-dial ring on navy — with a thin green
+   ring at rest. There is NO mic glyph in any field or search box, in
+   either state: while listening the medallion stays, lit brighter, and
+   the green ring flares and pulses outward (see .mic-dict.listening). */
 .mic-dict .mic-emblem{width:100%;height:100%;display:block;object-fit:cover;border-radius:999px;pointer-events:none}
-.mic-dict:hover{border-color:#e6cb85;background:#16324f}
-.mic-dict:focus-visible{outline:2px solid #e6cb85;outline-offset:1px}
+.mic-dict:hover{border-color:#2ee06f;background:#16324f}
+.mic-dict:focus-visible{outline:2px solid #2ee06f;outline-offset:1px}
 .mic-wrap.ta .mic-dict{top:.4rem;transform:none}
 .mic-wrap.has-kbd .mic-dict{right:2.62rem}
 #vault-search.mic-field{padding-right:4.7rem !important}
-.mic-dict.listening{background:#2ca01c;border-color:#2ca01c;color:#fff;animation:mic-dict-pulse 1.15s ease-in-out infinite}
+.mic-dict.listening{background:#10283f;border-color:#2ee06f;color:#fff;animation:mic-dict-pulse 1.05s ease-out infinite}
+.mic-dict.listening .mic-emblem{filter:brightness(1.2) saturate(1.12)}
+/* the call dock's dictate button carries the same medallion — no mic
+   glyph on any dictation control, anywhere */
+#c2c-dictate{padding:.28rem;border-radius:999px;border:1.5px solid #2ca01c;background:#10283f;line-height:0}
+#c2c-dictate img{width:1.5rem;height:1.5rem;display:block;object-fit:cover;border-radius:999px}
 .mic-wrap.listening .mic-field{outline:2px solid #2ca01c;outline-offset:0;border-color:#2ca01c}
-@keyframes mic-dict-pulse{0%,100%{box-shadow:0 0 0 0 rgba(44,160,28,.45)}55%{box-shadow:0 0 0 7px rgba(44,160,28,0)}}
+@keyframes mic-dict-pulse{0%{box-shadow:0 0 0 2px rgba(46,224,111,.55),0 0 8px rgba(46,224,111,.5)}100%{box-shadow:0 0 0 9px rgba(46,224,111,0),0 0 12px rgba(46,224,111,.75)}}
 @media (prefers-reduced-motion:reduce){.mic-dict.listening{animation:none}}
 .mic-note{position:absolute;left:0;bottom:calc(100% + .35rem);z-index:60;background:#10283f;color:#fff;border:1px solid rgba(201,162,75,.6);border-radius:8px;padding:.45rem .6rem;font-size:.78rem;line-height:1.35;max-width:min(19rem,80vw);box-shadow:0 8px 20px rgba(0,0,0,.28)}
 /* First dictation tap asks first: a plain note that the browser's own
@@ -1466,7 +1500,7 @@ body.tour-live .aria-voice-row{display:none !important}
           <span class="search-kbd" aria-hidden="true">⌘K</span>
           <div id="search-results" class="search-results hidden"></div>
         </div>
-        <button type="button" class="mic-btn" id="mic-btn" aria-label="Search by talking" title="Search by talking">🎙</button>
+        <button type="button" class="mic-btn" id="mic-btn" aria-label="Search by talking" title="Search by talking"><img src="data:image/webp;base64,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" alt="" draggable="false" /></button>
       </div>
       <span class="bell-wrap" id="bell-wrap">
         <button type="button" class="bell-btn" id="bell-btn" aria-label="Notifications — 1 unread" aria-describedby="bell-tip">
@@ -1525,7 +1559,7 @@ body.tour-live .aria-voice-row{display:none !important}
     <div class="aria-card-name" aria-hidden="true">—&nbsp; A R I A &nbsp;—</div>
     <button type="button" id="aria-min-btn" class="aria-min-btn" aria-label="Minimize Aria — collapse her card to a small bar" aria-expanded="true" title="Minimize Aria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button type="button" id="aria-card-talk" class="aria-talk-btn" aria-label="Talk to Aria — tap to talk, she searches your whole vault" title="Tap to talk — Aria">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.5a7.5 7.5 0 0 0 6.75 7.46V21h1.5v-2.54A7.5 7.5 0 0 0 19.5 11.5H18z"/></svg>
+      <img src="data:image/webp;base64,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" alt="" draggable="false" />
     </button>
     <p class="aria-card-line">Tap to talk — I search your whole vault.</p>
     <div class="aria-card-cap" id="aria-card-cap"><strong id="aria-card-cap-title">Welcome to Uno Vault. This is Uno Trade — the vault built for tradesmen.</strong><span id="aria-card-cap-text">I'm Aria. Start the showcase and I'll walk you through Uno Trade — or click into any section and I'll talk you through it, right from here.</span></div>
@@ -3746,14 +3780,17 @@ function bindSearch(){
   document.addEventListener("click",e=>{if(!e.target.closest(".searchbox"))box.classList.add("hidden")});
   const mic=$("#mic-btn");
   if(mic){
-    /* Same one-control-two-states rule as every other mic: idle it is
-       Start (🎙); while listening it is Stop (⏹) and tapping it stops
-       the listening at once. */
+    /* Same one-control-two-states rule as every field button, and the
+       same face: the Option B medallion in both states — no mic glyph
+       in the search box, ever. Idle it is Start; click and it listens
+       (emblem lit, green ring flashing via .mic-btn.listening);
+       clicking the SAME button again stops the listening at once. */
     let searchRec=null;
-    const micReset=()=>{mic.classList.remove("listening");mic.textContent="🎙";mic.title="Search by talking";mic.setAttribute("aria-label","Search by talking")};
+    const SEARCH_EMBLEM_HTML='<img src="data:image/webp;base64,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" alt="" draggable="false" />';
+    const micReset=()=>{mic.classList.remove("listening");mic.innerHTML=SEARCH_EMBLEM_HTML;mic.title="Search by talking";mic.setAttribute("aria-label","Search by talking")};
     mic.addEventListener("click",()=>{
       if(searchRec){try{searchRec.stop()}catch(e){} return}
-      mic.classList.add("listening"); mic.textContent="⏹"; mic.title="Stop"; mic.setAttribute("aria-label","Stop voice search");
+      mic.classList.add("listening"); mic.innerHTML=SEARCH_EMBLEM_HTML; mic.title="Stop"; mic.setAttribute("aria-label","Stop voice search");
       /* Mic unavailable in this view (e.g. the Muse app window on iPhone/iPad
          blocks page mic access): never a dead button — land in the search box
          with the keyboard up, in this same tap, so the keyboard's own 🎙 key
@@ -5811,7 +5848,7 @@ function drawCallDock(){
   <form id="c2c-note-form" style="margin-top:.7rem">
    <label class="lbl" for="c2c-note">Decisions & actions from the call <span class="dim" style="font-weight:400">— type or dictate them; Aria turns them into the summary</span></label>
    <div class="ask-row"><input class="input" id="c2c-note" placeholder="“Sam will book the lift Thursday”" autocomplete="off">
-   <button type="button" class="btn btn-ghost" id="c2c-dictate" aria-label="Dictate a decision">🎙</button>
+   <button type="button" class="btn btn-ghost" id="c2c-dictate" aria-label="Dictate a decision"><img src="data:image/webp;base64,UklGRoQUAABXRUJQVlA4IHgUAAAQUgCdASrAAMAAPpE+mkglo6KhLdc7ILASCWwA0X4s3r5mfjP7n6Plffs39f/sf/I/q/uk7rep/OU8p/dPOJ/lf9n/Pfc9+jvYC/WL9evNA92HmC/bn9x/d//5n7R+6j+4eoH/bf991i3oH/uN6cP7p/Cf/aP+n+4PtLf//2AP//sSHaB+tfkf6AZ8t8e077EZ8/7nvZ4AXs7dxwAd5nMd+ymF6gJ5R/+55RdRPpioblzPt+3FFKb1pOJ9PltS6uohmwqLfWp3bx0afjYQ+zn2K5PPpgByQ2B7sbYM+5p6qembb4+W+sg6WsxdYfiD+ptkZTR3M3gcqKgYSodXYNQ/1hgM0FcVT6yyfRSMcZ+R/S9y7NL7Y/6I6KmmXeqDPwnsw9RenQYQRg2vGKl2N73OROWOyJZO730UGafTB7zxhe7etPZAloH/LWbZxrrh3jH99MXcaxBrMyHF8ji6F99M4CXMrW7B6VFO/wVDZcjswL7wDppIIc7SFzq7p/uWyvsc+B5OL9PT7a9Tk/noZQI0azBtIPrP1RO/gR7guHaAI/Uhpe4s/PdgTinTZ/iRbPB+CmH/O3NCGAtrI9SXSUQwJ9DAJAyhLHQ0gRlXAs1Qd0ezVGvOmg/A8/ayyWPurqAUBU5QYCem4rKiuS8/rJe1PhIucNx/6vyLyT7FrmlHjN5kV++zwt7WQdf7N9j7EVMuEeUHjbK1vTcA7xreEkWNHYH9dpl2OeSrjg8qz+EECevLS35VPBsHYs9lPLcM8futzFZZ//L9bYbSxb1SD2ssA8hvz9PuellGt3dVYbfth19MO0jDAKPqbTXv7eHN1RNkPXOeEvlbybSXLV/jnp863AcGxnQRln1/+kHSYJ2YK1/tuHARMnk6AAD++ecD+cYMozrfG19giuetgOhxJkGvWZ6+2jtAL72Lxy8WV+p+gO06iKlSQAmbCUqd2/X/8XyuzMeGvbG72K5B6Q5eT4IHIejeb+QFnfcbZOvcmAxYTLSpIEO8O9gV6SrqC0A754xH28dFjeTiDFQ/HrLDBWdDdMkZ0hrg+NSpDFgmYDJL2Qn/uBhpDQIR1jeblKRnaRMvFW0lvoJDmpCraQII27KPNODwtjry1mgcRk4ng6H5s4Y/AsU9ZqmAX0tJVc+GnKhoP7yZd+2At/SfN2DjnaeK4q2atlhlssFJUr6+5Kne0few8J9Dmr49c9PY46ZaYcjmzOyIhPlYbSGudmzr5SStYwSxPCl/+u2U1KxIT3mEQAX38XuMpBoRJpSw7IDpA8U6Ou40do67Bn0dL1e+dvAuIyzfRVKgx4em2mgCyBwPMh+ctNqpqs6FGzm7Y32wZaw/Mr6yXzmQQYVyK6aRZbADty+g+Pm6e3v2FLvUdEPrbyKp1YID2FRz35qumqSe9hXEt7ko82n49t2NMEisJRqwMe02K+kW9BuWNEuawTueYVq0SnvOlr1u/hCFLyACk/jUCUQ7u6K38xAemI06rwHdAXWaDxmYWfx2xYzLfQNrQ/29xNodeP03eCpdqn0oiNLxKV3QaVl3cT+a+FQi19P84xxl4AewFQqfkz41WIpvBmGVgXtqiQwOGkp6wcJpqA3XZutLR4hyZw2bxvkjLUctbUp7fX4KhGpSAia340deklbkQo6PwwvcXz4Um/8x9Lv1/Za7L85mCrUqI1llSSP8OXXQn5XYmXxeDNJpS0YHtne6EPriGT6yaKCXUtSOqufdRdYZiK1kGWziG3QlfieJo/1a9gm4ImcvDSDrHprIu7O9DPDDCmhAIgwgzOJl9cENuIJv8k8X2Y/gJEMDZ3WeXUUULdpbnyrdVyr2STqJZIu6eRZ0//uP87lijOeWCQKZkS2laQmlm7PPyFto6KxNDlXs+zVaeH+ryL/Se4IlnKcFljruYMIAcUQEJvc5lQsl+NSftVBylMcsu/FFLLJj782jkAElkH2TxDptH+IJsV6cI9sjEFSKWCt26e8fxOjb69jbhAvobRg0Oh0DLEbAgOTXKmrYhOm0jk06MT0LtQTlYi9N9DVNvL93jOpm2/rDBYUjGdCmeaDelpPmgyJ0AQBCJjSrRgE7QdFyBc7Kyjs9oSRJ4aluZDcuQ9s+YdOrajqD8m6mCUr0TIgVZJVOV61+xA97YTAOuhiXMMLONrrr78/Mhoe7iaoNMemaZv/sEZhbZDFRLFj5/jE0XfmK9ZNDTJokizyVtcwiNOYJHWdVU6Obw1Ti30hACiLJz4NkF8kH3htqEkzSZvdoVac67Qiz8ky5GD7Dhaw1DSmD6n0SDmM+8I+w/24K+98lTqiNZ9y3o/fgnVQXkLoUPn4axtHdoiqfV/mdo2FjSJemR3GlVyQwyohXJ2c91yc+HB7b135tLpQtsoYNfubH44ODtw9quWdMjrwef7YMsWsCzZ+24KKNbgl4XJCltBLNqgsPnxgLHWq55P/nNC2dwPv5IWGZeA+OXylVekhy4rN0FGEg/vcLnlVxo4YDuzj3L6uoALLpQZdcXm+wbwQbQn799igK9s764R2ZpNTSO382HAvm0KrZTnWw322Hd/wfTSvwD+ZpZVretxTWGRvEQEbDTj3gsVSW0OZwQX/JstR3KNqe+OQNmRMWT5E+iN/O5LcVlEHGvHbbPXAeiHRX92CayWRuXaTBPJms1iVjNGEleYDrv7gfxWiVWxt8yadE6HwLhg6iVoavndrRe6FDWCy1V2uIuU/zMN35dHIx4nJt08zsubTuieQrRyx0QRQoIXWB6CUH+W2ieDVABKQ8sxd5We8BIK23YDRVgE+5sl5ZTowETvSezk4gvc6be9B0zv6vKUsCK2n1JnF8r5Ad7El87jAqraafaJSw5Nw+OogvKdNtCbxbFNKe5BsMaysLPGh+MzDn74CD2WZa2vJ4jWtWeBjti2ecJilzRIenwCYE+GgsTkngNUSM6mw1fUSqFN5t6cknwDrl2jdjD6YkgKT2DSrF0MGNiMajVr/BlB9FNo/44I9kRcs4aKgvnujmmhWvXYJQwSJIe2FjHfo9nhOICoVnAUbM7hU/PneXVWGMrShxaOyUAxpeo0lpRiNjfeemG0kmySzYg8UJYj1TEafb/ZI6h/CqxkGMH/cc7NgrLc6/12hbYewEWCq2YQA2axY5L6jsE6anzkjF1SCFQALbJWddIwpM1kytUdo8NbEormdVEGVHPla/1cAph6lRAUlDTgbinFV+9hEsbg/iB6jfX7wcJQ33E9weJKRHrpQrdxg4hiAuVQlO4k2pXb4EGVWX0N4A644zBxiLFEAfuWkwFQ1+dgjdTfd7r0SbOhpQE/etufUDSWAhq6nPXIGxRoaojZeFrxlpszr3Fm/pBt1f4bRMoSrz4elF5Pe/cgHXYsYVJqxG1Spw2zTBrTbm6gTwWT3k7RrwCUSUTyKvZa6hm0hHApK+j3IMS+23yqsALyNutz3La4SsR8N9pdrv50eqNl9PZEDKCbFaAfx2Jcm1CWlgGHKSwMEsXNRHURhdHlxGo4hW5/mqSjgz0nfOayMPvUJjr7TDrvY+yn84o4On/X3ZeuE4FnR7L26nIZihku2HlBpFoear5R2wbpl8yL9zqLqKe6utixZJ61tQhuBcKocMTZsQTL5QDar0FZOouE+9BWlFIaCsXhfgJtCRWwmQmDCJ0SUsx9PYIrR/z5QdPvBWB80TgVktINb0zQEhdd+R4fHkfEhsnsirhJsyTiidm+75MFap0isFFw8dICTXiMbuWhc1k2KCcvMO0t7dnY3RSXHT6kzfPZl/gHKtOv8JFX/7X8/npCRj3tpSb1TMyneKxYrB8/5ISG6KOVTJ+pmOofgtUYSyTPSJ7P5zZ6jIJNFqf5gq2IpVRWgd+ew6tjnAHrTKl2DVQsnqYMoVWWN2DAO5/R7W/O232X9ooQBXmGLxzx/om1M4Gv/pie6Bn7febzsbMakSaEcpb9lvv/z+4wRwSUp2rz4W0nfTF91AJuYaXVNYiuNWYwpuoJHZfWjRMZcTRXjAMsjlLVAV0T8/ZJJm1dwAQZBXoQxA3MoDK/bfFDRapc6/xTX05DkXenQJtkgqmgFXrz6KYmz7tkGNF8uYhP9RSyZP9OoY4Ih5PSmhjgRvbOGE5sDKiGtFv2Ea3Hwp3/4A5j2Mc63KEYhpcERGSETPK3G5S+iHL4PAzEhji3S/q3OcSUZZWN41DKE0U6Huke5bwIvOKAlIFdkt8JpYmMk2CzQN+rES0JD3NALjPBaO0A3mwTosCMDpWuW2ygswzvXFodBriw8Zt/gUouumkVe1yZPNW3XebcXrDeZ9NRTFAPDaOYqbugWKM2qcq7aRRxztafg48ZwOv+3C6Qu+xojcTZyR0xdkmZ5pB14X4CH7IulgoiulRP/lPFh8PqoExJS8YIqK7Hm4ap3SxIA79Tif19TRSuqVIJIEALl55iU6PUNToCNLNABwbZ+d43sU2O1SQY1T6y7pIU2f61d93ETcjKGJsW5HVZkESUMcBovWlFcRGMzB+ILR+56QdracbTbtZeplTyk/5VocaySXNKp7fb9ihHe0MtOtVayzkThmqr0QZtIwGKT+yAN1+Zqni/cMbKY49HifwHip20EmiP6+LBqDrCjSqbPQs2GAzWtFEfV6Pm2Jxo/jL7/cGNghKzPBq98JVXofUN6fAK5tIE4+PjbFZDXsx55ysng+gktPf6Urdbqr1O/yKui7T/KSrkzxcVLnjJFT7wJn9OxZO1PJ+oHUBLIdD29BoHm8boIIAMfjzuHAf6I+Ccor+6/HxmnfwGqNBYsXisdpfdXqq0osQ83silB//KKx63SiT48VCUS1ol4LGS4gVPH7cd7miNt2NK3NIuJ+mjQxM637M53LT5Wiohv9lUCCN9Ow1R/SZbIMTrXn/5dNK16g8JLw+1VrHHJ/WrmIt9daRmR2qzarpHZSeht/V+Wzh9smxJeFrdxvCcuskoTqQMXkBzY+4ULGO/GnknbohBBmYOHOrpqapBI42CLsPYR3V27pFg3IheA2sk9KRQPXMSjEG9j/EnrKCc/eH20VRXx0bguXLR/aLohybrXWnzGBJw0pgBdT//o1244TxrMRFZ2Miv5Juf5q1LW2kcV0APTj5/hkCQZE6kCNvKr7glQDbVloa3PFdXTfKss3QBjNV9NXzUpa3PfFWZ9g5miJrnZFB+rJnzGpICTd4hM7N04P1ToiFIu0SfihaNAD33FojUEbnaZ0MdKcgVfkjKXdyQlofrAvY95zUgPi27lZnOv14NqfT5nAS0ByG66sm1jo/6RDaU/+ohhCY+Rx0V4amPLxOAwwfhBw5UBKG3rzV0Gah61yylxpJagr9gwpgELyJlXgCq7NYWV3T/VXqkgQzLDluvErfOMytXS4VqTHRVS4Tyv3tNMLAxB0q1tNtr1HhlibJhQAelzkKkA+dQDkfwPcKxAOr1ADlKqD8EghogWP6R6GlmeQ32UTuwjMb2j5eM+J0pG3AypS3lr3PmGznvFujCCPEkHRAhvJIaVIYv6CfxVmJCVa3Wriq0BhCjoJiARoF43M88KdJAdDEmbpcT7U2Ieexjjw5oUxjY6e/0+mqZFpWtix8nPqcCbRXPZwYaA/R9t+toy2X5aD+bd1eiTK4A9ubugcua4wJ5xa/UkVEj4kHjqRm9NZ9LKhT/ZoFlUuweuhNrdqy1gF1TDyP9m2IbD3sxjUddjTq8l0QuFMYCaabXTJro8zj+Ip6+bXtmqrEd1GWjJeQv1Z8xfZ8dG3+TOEhdL4zMmUiHvjvlMhmzzrh8r0M79EOV9WKlWf4aeDz877Ge+nBRlpu1ojCx822VLBekpQhtHLC6dl6X52jAff3d6kl8t1JPIyGmB+hCnbfsvAW4wiolIYCka/W2r4kqhyfXTLRnY0r7Uf8lUENvIl7QyHR4MtITLTZO4LaAy6Cbe86mckrqu0JwEhHemA1rF1UVBHyqnKruPpDGNYoJmzlHtB18EP1xtCJQ2zlysxbRVWEuyeyW+Gs9nAB0vwbviM/BiYzPFXHvpXLM7bUIaPrjRdEpGzye6Ilt7qIk61hZHquw5UH/idWpsExbqK2Xzgt/CCWLJxlyWwX0xN962MeVTD4FXR3mn6i6OCh02Tm84Le26UfDiXWCFV8XJU1ao9yB8qozd126dI211tb1sv7U30zLf2N9zWZ9KNE16ZQYrNb1FAe0ceIjM5RCdXdfvfov/+mU3kBj+v+X/kSxFraCqlOZNidEr5s5byc48a3ROHUHJzSkXTkCXzpzKIP/o/SE1u+XcC9YiiMB3COTsPrnU1iDGmCLkPjjxj+nc0ye1r4Kn1DlIECcNtwXJDwXZ4R0ilwes+5Obn0kHbbJBVy4jPpHNHyosqqJuIfYCH1j/l4Iw920wS1TZYuIE0n0dqocoPx1nlcUvxgCtYW/jknVGtGO9F/7nA81jWbRP03XQs1mmwijEIgC+c8Jm6vUAraq4uTrJByrR9eCddsYY33WG19PG5czBkzCVdrEa69czaI6yEMn8AUgXYAmkBGJqsUbv4JePZGvo1N6PKX2pvwTboWdcTNl4ZES7B4sHWStE9jzcrfXcoagZDpvuLc9gVQHiFL/WsQPOlVTYoDKAagXPo+mKloc5G4osjzuKsL4v9hU8NoQWwfJAf3XSYS+75Ce3YEWJTW3QRj75afeNxvecZW3G48L3Y2WCHt4mPz/P1RAGqzwZY/nUfDgN4HSd/OC7OMfaFzGleGL1iCuBmKT2bydkuhsu36vkgyOUjz9Ecq97TaHKUYn72Hph02g5T8w7nYG4dlxEpxDG5Hlo5v0mAurTxZrCi7GkbP31OiB8WB6zU7OC69lpcxMnXbTEr+S9IQ/PQ0zG9qfOoxUcdQJSirlrXxNivGnnAyQRxI4aYyHsGnWCYVWXq9W+if5hDj49oCvZFCu00SnB3bZAAAAAA2CrC63h/SpqmTQEhCnbsWZF6rdO9s5IhT4kvY3DcisIPrlz3rcnDtLjAAAAAAAAAAA==" alt="" draggable="false" /></button>
    <button type="submit" class="btn btn-ghost">Add</button></div>
   </form>
   <div id="c2c-lines" aria-live="polite">${C2C.lines.map(l=>`<p class="small" style="margin:.4rem 0 0">• ${esc(l)}</p>`).join("")}</div>
@@ -6587,7 +6624,7 @@ const EXPLAIN_TOPICS=[
  [/trial|free for|14 days|no card/,"Fourteen days free, no card, and nothing gets charged when it ends unless you pick a plan. I'll set you up myself — your industry, your library, your folders.","showcase-cta"]];
 const CHROME_EXPLAIN={
  "brand-home":["Uno Vault","Dashboard, from anywhere. Your clients, your calls, your chats, your meets, your texts, your emails, your files, your surveys, your architectural drawings, your proposals, your projects, your crews, your proof, your money. Everything has a vault.","showcase-opening-v2"],
- "vault-search":["Search the vault","One search for everything — clients, estimates, invoices, projects, surveys, calls, chats, emails, files and items, all at once. Or tap the mic and just talk to it.","tour-knowledge"],
+ "vault-search":["Search the vault","One search for everything — clients, estimates, invoices, projects, surveys, calls, chats, emails, files and items, all at once. Or tap the owl medallion and just talk to it.","tour-knowledge"],
  "mic-btn":["Search by talking","Tap and say it — a client, a project, a number. Voice search runs the same search your fingers would, hands free.","tour-knowledge"],
  "aria-voice-btn":["Talk to Aria","Run Uno Vault by talking. “Call Marcus.” “Take me to vendors.” “Add a task.” I do it, and the whole conversation is saved to Guide Sessions, transcript and all.","greeting-guide"],
  "access-btn":["Accessibility","High contrast, larger text, reduce motion — and every voice command I understand. If you can say it, I can do it.","greeting-guide"],
@@ -7455,12 +7492,16 @@ function askAria(raw,viaTalk){
    lands in the same place: paused, answered out loud, resumed */
 handleUserText=function(text,viaTalk){askAria(text,viaTalk)};
 /* ---- Aria's talk buttons: ONE Start/Stop control, same rule as the
-   field mics. Idle they say Talk (mic glyph); while she is listening
-   every talk button shows the STOP state — stop glyph, "Stop" word,
-   red listening state — and tapping any of them stops her listening.
-   Her narration Pause/Explain controls are NOT touched by this. ---- */
-const TALK_MIC_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.5a7.5 7.5 0 0 0 6.75 7.46V21h1.5v-2.54A7.5 7.5 0 0 0 19.5 11.5H18z"/></svg>';
-const TALK_STOP_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></svg>';
+   field buttons. ONE click starts her listening; clicking the SAME
+   control again stops her. Her card button is the Option B medallion
+   in both states — at rest the full emblem on navy with its thin
+   green ring; while listening the emblem stays, lit, the ring
+   flashing outward (.aria-talk-btn.listening) — no mic glyph and no
+   stop-square swap on her button, ever. Only its tooltip / aria-label
+   flips to Stop. The small Talk pills in her (hidden) guide/bar show
+   the "Stop" word while she listens. Her narration Pause/Explain
+   controls are NOT touched by this. ---- */
+const TALK_EMBLEM_HTML='<img src="data:image/webp;base64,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" alt="" draggable="false" />';
 function setTalkStopUI(on){
   ["bot-talk-btn","aria-bar-talk"].forEach(id=>{
     const b=document.getElementById(id); if(!b)return;
@@ -7471,7 +7512,7 @@ function setTalkStopUI(on){
     b.setAttribute("aria-label",on?"Stop listening":"Talk to Aria — ask out loud");
   });
   const card=document.getElementById("aria-card-talk");
-  if(card){card.classList.toggle("listening",on);card.innerHTML=on?TALK_STOP_SVG:TALK_MIC_SVG;
+  if(card){card.classList.toggle("listening",on);card.innerHTML=TALK_EMBLEM_HTML;
     card.title=on?"Stop listening":"Tap to talk — Aria";
     card.setAttribute("aria-label",on?"Stop listening":"Talk to Aria — tap to talk, she searches your whole vault")}
 }
@@ -8700,7 +8741,7 @@ function renderTrialsAdmin(){
   ${rows.length?rows.map(t=>{const d=trialDay(t),left=daysLeft(t),hot=t.opens>=4||missionCount(t)>=2;
     return `<div class="trial-admin-row"><div class="grow" style="min-width:230px"><strong>${esc(t.company)}</strong> ${hot?`<span class="hot-badge">🔥 Hot</span>`:""} ${t.kept?chip("green","Kept their vault"):""}<br />
     <span class="small dim">${esc(t.name)} · ${esc(t.email)}${t.username?" · signs in as "+esc(t.username)+(t.verified?" · both codes verified ✓":""):""}${t.main?" · main "+esc(t.main):""}${t.mobile?" · "+esc(t.mobile):""}${t.website?" · "+esc(t.website):""} · ${esc(modelByKey(t.trade).name)} · team ${esc(t.team||"—")}</span><br />
-    <span class="small">Started ${fmtDate(t.startedAt)} · <strong>Day ${Math.min(d,14)} of 14</strong> · ${d>14?"trial ended":left===0?"last day":left+" day"+(left===1?"":"s")+" left"} · last opened ${fmtDate(t.lastOpened)} · ${t.opens} open${t.opens===1?"":"s"} · missions ${missionCount(t)}/3 · walkthrough ${walkInit(t).finished?"complete ✓":"step "+walkInit(t).step+" of 7"}</span><br />
+    <span class="small">Started ${fmtDate(t.startedAt)} · <strong>Day ${Math.min(d,14)} of 14</strong> · ${d>14?"trial ended":left===0?"last day":left+" day"+(left===1?"":"s")+" left"} · last opened ${fmtDate(t.lastOpened)} · ${t.opens} open${t.opens===1?"":"s"} · missions ${missionCount(t)}/3 · tutorial ${walkInit(t).finished?"complete ✓":(walkInit(t).dismissed?"paused at lesson ":"lesson ")+walkInit(t).step+" of "+WALK_STEPS.length+" ("+WALK_STEPS.filter(s=>walkInit(t).done[s.key]).length+" done, "+Object.keys(walkInit(t).skipped||{}).length+" skipped)"}</span><br />
     <span class="small">Added in their vault: ${(t.addedClients||[]).length} client${(t.addedClients||[]).length===1?"":"s"} · ${(t.addedEstimates||[]).length} estimate${(t.addedEstimates||[]).length===1?"":"s"} · ${(t.addedProjects||[]).length} project${(t.addedProjects||[]).length===1?"":"s"} · ${(t.addedWalks||[]).length} survey${(t.addedWalks||[]).length===1?"":"s"}</span><br />
     <span class="small dim">Their link: <code>${esc(trialLink(t))}</code></span></div>
     <div class="toolbar" style="gap:.35rem"><button type="button" class="btn btn-ghost small" data-temail="1" data-slug="${esc(t.slug)}">Day 1 email</button><button type="button" class="btn ${d>=7?"btn-primary":"btn-ghost"} small" data-temail="7" data-slug="${esc(t.slug)}">Day 7${d>=7?" · due":""}</button><button type="button" class="btn ${d>=13?"btn-primary":"btn-ghost"} small" data-temail="13" data-slug="${esc(t.slug)}">Day 13${d>=13?" · due":""}</button></div></div>`}).join("")
@@ -8716,8 +8757,11 @@ function renderTrialBanner(){
   let html,btn="";
   if(d>14){html=`<span><strong>${esc(t.company)}</strong> · your 14-day free trial has ended — keep your vault and everything you entered carries into your real account.</span>`;btn=`<button type="button" class="btn btn-primary small" id="tb-keep">Keep my vault →</button>`}
   else{html=`<span><strong>${esc(t.company)}</strong> · Day ${d} of your 14-day free trial · ${left===0?"today is your last day":left+" day"+(left===1?"":"s")+" left"}</span><span class="tb-prog" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="small" style="color:#bcd2ea">Aria's missions ${missionCount(t)}/3</span>`;if(left<=2)btn=`<button type="button" class="btn btn-primary small" id="tb-keep">Keep my vault →</button>`}
-  b.innerHTML=html+btn;b.classList.remove("hidden");
+  const wkT=walkInit(t);
+  const tutBtn=`<button type="button" class="tb-tut" id="tb-tutorial" aria-label="Tutorial — resume or restart Aria's full tutorial any time">${wkT.finished?"🎓 Tutorial ✓ — restart":wkT.dismissed?"🎓 Resume tutorial · lesson "+wkT.step+" of "+WALK_STEPS.length:"🎓 Tutorial · lesson "+wkT.step+" of "+WALK_STEPS.length}</button>`;
+  b.innerHTML=html+tutBtn+btn;b.classList.remove("hidden");
   const k=$("#tb-keep");if(k)k.onclick=openKeepVault;
+  const tb=$("#tb-tutorial");if(tb)tb.onclick=()=>openTutorial();
 }
 function syncTrialCta(){
   const btn=$("#trial-cta-btn");if(!btn)return;
@@ -8732,7 +8776,7 @@ function missionsPanelHTML(){
   const t=MYTRIAL,m=t.missions;
   const row=(done,n,title,hint,btnHTML)=>`<div class="mission-row ${done?"done":""}"><span class="mission-ic" aria-hidden="true">${done?"✓":n}</span><span class="grow"><span class="mission-t" style="font-weight:600;display:block">${title}</span><span class="small dim" style="display:block">${hint}</span></span>${done?chip("green","Done"):btnHTML}</div>`;
   return `<section class="panel mission-panel" id="trial-missions" style="padding:1rem;margin-bottom:1rem">
-  <div class="toolbar" style="justify-content:space-between"><h3 style="font-size:1rem">🦉 Aria's missions for ${esc(t.company)}</h3><span style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap"><button type="button" class="btn btn-ghost small" id="mp-walk">↻ Aria's walkthrough</button>${chip("blue",missionCount(t)+" of 3 done")}</span></div>
+  <div class="toolbar" style="justify-content:space-between"><h3 style="font-size:1rem">🦉 Aria's missions for ${esc(t.company)}</h3><span style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap"><button type="button" class="btn btn-ghost small" id="mp-walk">${walkInit(t).finished?"🎓 Tutorial ✓ — restart it":walkInit(t).dismissed?"🎓 Resume tutorial":"🎓 Tutorial · lesson "+walkInit(t).step+" of "+WALK_STEPS.length}</button>${chip("blue",missionCount(t)+" of 3 done")}</span></div>
   <p class="small dim" style="margin:.3rem 0 .4rem">Three things and you've run a real piece of your business in here. Each one checks off as you do it — Aria's watching, in the good way.</p>
   ${row(m.client,1,"Add your first client","Put a real client in the vault — it takes a minute, and everything else hangs off it.",`<button type="button" class="btn btn-primary small" data-mission-go="client">Add a client</button>`)}
   ${row(m.estimate,2,"Build an estimate by voice","Tell Aria the client and the work — she builds the estimate while you talk.",`<button type="button" class="btn btn-primary small" data-mission-go="estimate">Build it with Aria</button>`)}
@@ -8761,7 +8805,7 @@ function bindMissionsPanel(){
     if(typeof guideSay==="function")guideSay("Invite ready for "+nm+" — send it from the missions panel and they walk into this same vault with you.","");
   };
   const kp=$("#mp-keep");if(kp)kp.onclick=openKeepVault;
-  const mw=$("#mp-walk");if(mw)mw.onclick=()=>{if(MYTRIAL&&walkInit(MYTRIAL).finished){walkRestart();return}const wp=$("#trial-walk");if(wp)wp.scrollIntoView({behavior:"smooth",block:"center"})};
+  const mw=$("#mp-walk");if(mw)mw.onclick=()=>openTutorial();
 }
 function refreshMissionsPanel(){const p=$("#trial-missions");if(!p)return;const tmp=document.createElement("div");tmp.innerHTML=missionsPanelHTML();p.replaceWith(tmp.firstElementChild);bindMissionsPanel()}
 function trialCompleteMission(key){
@@ -8809,7 +8853,7 @@ function openKeepVault(){
     <div class="lrow"><span class="grow"><strong>Clients you added</strong><span class="small dim" style="display:block">${t.addedClients.length?t.addedClients.map(c=>esc(c.name)).join(", "):"None yet — add one from Aria's missions"}</span></span>${chip(t.addedClients.length?"green":"gray",String(t.addedClients.length))}</div>
     <div class="lrow"><span class="grow"><strong>Estimates you built</strong><span class="small dim" style="display:block">${t.addedEstimates.length?t.addedEstimates.map(e=>esc(e.number)).join(", "):"None yet"}</span></span>${chip(t.addedEstimates.length?"green":"gray",String(t.addedEstimates.length))}</div>
     <div class="lrow"><span class="grow"><strong>Projects &amp; surveys you started</strong><span class="small dim" style="display:block">${(t.addedProjects||[]).length||(t.addedWalks||[]).length?[(t.addedProjects||[]).map(p=>esc(p.name)).join(", "),(t.addedWalks||[]).map(w=>esc(w.number)).join(", ")].filter(Boolean).join(" · "):"None yet"}</span></span>${chip((t.addedProjects||[]).length||(t.addedWalks||[]).length?"green":"gray",String((t.addedProjects||[]).length+(t.addedWalks||[]).length))}</div>
-    <div class="lrow"><span class="grow"><strong>Aria's walkthrough</strong><span class="small dim" style="display:block">${walkInit(t).finished?"Complete — all seven steps":("On step "+walkInit(t).step+" of 7")}</span></span>${chip(walkInit(t).finished?"green":"blue",walkInit(t).finished?"Done":"Step "+walkInit(t).step+"/7")}</div>
+    <div class="lrow"><span class="grow"><strong>Aria's tutorial</strong><span class="small dim" style="display:block">${walkInit(t).finished?"Complete — all "+WALK_STEPS.length+" lessons":("On lesson "+walkInit(t).step+" of "+WALK_STEPS.length+(walkInit(t).dismissed?" · paused — resume it any time from the Tutorial button":""))}</span></span>${chip(walkInit(t).finished?"green":"blue",walkInit(t).finished?"Done":"Lesson "+walkInit(t).step+"/"+WALK_STEPS.length)}</div>
     <div class="lrow"><span class="grow"><strong>Aria's missions</strong><span class="small dim" style="display:block">${missionCount(t)} of 3 complete</span></span>${chip(missionCount(t)===3?"green":"blue",missionCount(t)+"/3")}</div>
     <div class="lrow"><span class="grow"><strong>Crew invited</strong><span class="small dim" style="display:block">${t.invite?esc(t.invite.name)+" · "+esc(t.invite.email):"Not yet"}</span></span>${chip(t.invite?"green":"gray",t.invite?"Yes":"No")}</div>
   </div>
@@ -8869,99 +8913,146 @@ function activateTrial(t){
   const doGreet=()=>{if(greeted)return;greeted=true;
     if(left===2&&d<=14){setGuide("Two days left",greet+" Two days left — want me to keep your vault? Everything you put in it carries straight over.","",null);playAria("trial-2days")}
     else if(left<=1&&d<=14){setGuide(d>14?"Your trial has ended":"Tomorrow's your last day",greet+" Tomorrow's your last day — want me to keep your vault? Everything you put in it carries straight over.","",null);playAria("trial-1day")}
-    else if(resuming){setGuide("Welcome back — "+t.company,greet+" We left off at step "+wk.step+" of your walkthrough — it's waiting for you on the dashboard, right where you stopped.","",null);playAria("trial-walk-back")}
+    else if(resuming){setGuide("Welcome back — "+t.company,greet+" We left off at lesson "+wk.step+" of your tutorial — it's waiting for you on the dashboard, right where you stopped. Skip it, resume it, come back any time: the Tutorial button is always at the top.","",null);playAria("trial-walk-back")}
     else{setGuide("Welcome — "+t.company,greet,"",null);playAria("trial-greet")}};
   document.addEventListener("pointerdown",function h(){doGreet();document.removeEventListener("pointerdown",h)});
   setTimeout(doGreet,1200);
   const capT=$("#aria-card-cap-title"),capX=$("#aria-card-cap-text");
   if(capT)capT.textContent="Welcome to "+t.company+"'s vault.";
-  if(capX)capX.textContent="I'm Aria. This is day "+Math.min(d,14)+" of your free trial — your vault starts empty, my walkthrough is on the dashboard, and everything you enter saves to your page.";
+  if(capX)capX.textContent="I'm Aria. This is day "+Math.min(d,14)+" of your free trial — your vault starts empty, and my full tutorial is on the dashboard. It starts with talking to me. Skip it and come back any time — it resumes where you left off.";
   const vr=$("#view-root");
   if(vr){let trT=null;const tro=new MutationObserver(()=>{clearTimeout(trT);trT=setTimeout(()=>{trialSyncEntries();if(route.view==="home")ensureTrialPanels();renderTrialBanner()},250)});tro.observe(vr,{childList:true})}
   setInterval(()=>{if(MYTRIAL)trialSyncEntries()},3000);
   if(route.view==="home")ensureTrialPanels();
 }
-/* ================= Aria's step-by-step walkthrough =================
-   Seven steps, led by Aria in her recorded voice (one clip per step,
-   the words on screen in the panel). Progress lives on the trial
-   record (t.walk), so leaving and coming back resumes at the same
-   step. Action steps check themselves off when the thing actually
-   lands in the vault — the same sync that feeds Aria's missions —
-   and every step can be skipped. */
+/* ================= Aria's full tutorial (free trial) =================
+   The FULL tutorial for anyone who signs up from scratch: every
+   Main Menu section, step by step, Aria-led — Dashboard, Clients,
+   Surveys, Projects, Estimates, Invoices, Team, Settings — opening
+   with talking to Aria herself. The original seven starter steps are
+   folded in as its opening lessons (welcome, talk, client, project,
+   estimate, invite, finish keep their keys and their recorded clips,
+   so missions, sync and saved progress keep working). It opens with
+   John's words: "Here's where it all starts. Talking to Aria." —
+   then the locked line: "Meet Aria, your personal smart assistant.
+   Your fingers can retire now — you talk, she works." Lesson one,
+   right after the opening, teaches tap-to-talk in ANY field, and it
+   completes only when the visitor actually dictates into a field or
+   talks to Aria. Progress lives on the trial record (t.walk), so
+   leaving and coming back resumes at the same lesson; any lesson can
+   be skipped, the whole tutorial can be skipped (dismissed) and
+   resumed any time from the permanent Tutorial buttons — in the
+   trial banner, in Aria's missions panel, and in this panel itself.
+   Voice: only clips that already exist are referenced. The four new
+   section lessons (Dashboard, Invoices, Team, Settings) ride their
+   section's existing tour narration; their on-screen lesson text is
+   new and is flagged in the build report for recording. */
 const WALK_STEPS=[
- {n:1,key:"welcome",title:"Welcome to your vault",text:"This is your vault, and it starts empty — everything in here will be yours. I'll walk you through it, one step at a time.",clip:"trial-walk-1"},
- {n:2,key:"client",title:"Add your first client",text:"Let's add your first client. Tap Clients, then New, and put in a real client — everything else in your vault hangs off them.",clip:"trial-walk-2",action:"client",goLabel:"Go to Clients →"},
- {n:3,key:"project",title:"Start your first project or survey",text:"Now start your first project or survey for that client. Open the client, or tap Surveys and start one — that's where the work lives.",clip:"trial-walk-3",action:"project",goLabel:"Go to Surveys →"},
- {n:4,key:"estimate",title:"Build your first estimate by voice",text:"Time to build your first estimate. Tell me the client and the work out loud — tap Talk on my card — or build it in Estimates. Either way, I'll be right here.",clip:"trial-walk-4",action:"estimate",goLabel:"Go to Estimates →"},
- {n:5,key:"talk",title:"Talk instead of typing",text:"You don't have to type any of this. Tap Talk on my card and ask me out loud — or tap the little mic on any field and dictate it. Try it now.",clip:"trial-walk-5",action:"talk",goLabel:"🎙 Talk to Aria"},
- {n:6,key:"invite",title:"Bring in a crew member",text:"A vault works better with your crew in it. Invite one crew member from the panel on your dashboard — or skip this one and do it later.",clip:"trial-walk-6",action:"invite",goLabel:"Go to the invite ↓"},
- {n:7,key:"finish",title:"Your vault is live",text:"Your vault is live. Everything you add from here saves to your page — and I'm right here whenever you want me. Just ask.",clip:"trial-walk-7"}];
+ {n:1,key:"welcome",section:"Talking to Aria",title:"Here's where it all starts. Talking to Aria.",text:"Here's where it all starts. Talking to Aria. Meet Aria, your personal smart assistant. Your fingers can retire now — you talk, she works. This is your vault, and it starts empty — everything in here will be yours. I'll walk you through the whole vault, one lesson at a time. Skip any lesson, skip the whole tutorial and come back whenever you like — it always resumes where you left off.",clip:"trial-walk-1"},
+ {n:2,key:"talk",section:"Talking to Aria",title:"Lesson 1 — Tap to talk, in any field",text:"First lesson, and it's the one you'll use everywhere. Every field in your vault carries my medallion — the owl in the gold ring, at the end of the field. Tap it once: the ring flashes and I'm listening — just talk. Tap the same medallion again to stop, and your words stay in the field. Names, notes, searches — every field works this way. Passwords never get one; those are always typed. Try it right now: tap the medallion in any field and say something — or tap Talk on my card and ask me out loud. This lesson checks itself off the moment you do.",clip:"trial-walk-5",action:"talk",goLabel:"🎙 Talk to Aria"},
+ {n:3,key:"dashboard",section:"Dashboard",view:"home",title:"Dashboard — the whole business at a glance",text:"This is your Dashboard — the whole business at a glance. Open balance, overdue, estimates still out and money received, with who's on site right now underneath. Every number opens the records behind it, so you never run a report just to find something. In your trial it starts at zero — by the end of this tutorial you'll have put your own first numbers on it.",clip:"tour-home",goLabel:"Go to Dashboard →"},
+ {n:4,key:"client",section:"Clients",view:"clients",title:"Clients — where everything starts",text:"Clients — where everything starts. Let's add your first client. Tap Clients, then New, and put in a real client — everything else in your vault hangs off them: surveys, projects, estimates, invoices, calls, all on the one record.",clip:"trial-walk-2",action:"client",goLabel:"Go to Clients →"},
+ {n:5,key:"survey",section:"Surveys",view:"walks",title:"Surveys — walk it once, dictating",text:"Surveys are how work gets into the vault. Start one for your client, load the floor plan or start blank, then walk the site — glasses, phone or iPad — dictating as you go and dropping proof pins, photo, video and note, right where you're standing. And yes: every field on the survey takes your voice, medallion and all. That one survey is the record — the takeoff and the proposal follow from it.",clip:"tour-walks",goLabel:"Go to Surveys →"},
+ {n:6,key:"project",section:"Projects",view:"projects",title:"Projects — where the work lives",text:"Now start your first project or survey for that client. Open the client, or tap Surveys and start one — that's where the work lives: schedule, crews, daily logs, drawings and files, all in the project's own vault.",clip:"trial-walk-3",action:"project",goLabel:"Go to Projects →"},
+ {n:7,key:"estimate",section:"Estimates",view:"estimates",title:"Estimates — build your first one by voice",text:"Time to build your first estimate. Tell me the client and the work out loud — tap Talk on my card — or build it in Estimates, tapping pictures that price themselves. When the client accepts, the deposit lands and the estimate flips straight into a project. Either way, I'll be right here.",clip:"trial-walk-4",action:"estimate",goLabel:"Go to Estimates →"},
+ {n:8,key:"invoice",section:"Invoices",view:"invoices",title:"Invoices — bill the work, track every dollar",text:"Invoices are born from the estimate or the client record — you never retype a number you already priced. Open, paid, overdue and draft are always honest: pass the due date and an invoice turns overdue on its own. Record a payment against it — card, check, cash or ACH — and the method is written on the payment, forever.",clip:"tour-invoices",goLabel:"Go to Invoices →"},
+ {n:9,key:"team",section:"Team",view:"team",title:"Team — your crew, their permissions, payroll",text:"Your team lives here — and so do the rules. Admin, pro, standard, read-only, field installer: each person sees and touches only what their level allows. GPS runs while they're logged in, admin-controlled, so you can see who's at which site. And payroll runs from the same place: hours in, taxes out, stubs emailed and kept in each person's own vault.",clip:"tour-team",goLabel:"Go to Team →"},
+ {n:10,key:"invite",section:"Team",view:"home",title:"Bring in a crew member",text:"A vault works better with your crew in it. Invite one crew member from the panel on your dashboard — they walk into this same trial vault with you — or skip this one and do it later.",clip:"trial-walk-6",action:"invite",goLabel:"Go to the invite ↓"},
+ {n:11,key:"settings",section:"Settings",view:"settings",title:"Settings — your company, your defaults",text:"Last stop on the Main Menu: Settings. Your company profile, tax rate, deposit default, invoice terms and alerts — set once, used everywhere. That deposit default is what flips an accepted proposal into a project, so it's worth the minute. You can re-run the industry setup from here any time, too.",clip:"tour-settings",goLabel:"Go to Settings →"},
+ {n:12,key:"finish",section:"Your vault is live",title:"Your vault is live",text:"That's the whole vault — Dashboard to Settings, and you talk to all of it. Everything you add from here saves to your page, and the Tutorial button stays at the top whenever you want to run it again. I'm right here whenever you want me. Just ask.",clip:"trial-walk-7"}];
 function walkInit(t){
-  if(!t.walk||typeof t.walk!=="object")t.walk={step:1,done:{},skipped:{},finished:false};
+  if(!t.walk||typeof t.walk!=="object")t.walk={step:1,done:{},skipped:{},finished:false,dismissed:false};
   t.walk.done=t.walk.done||{};t.walk.skipped=t.walk.skipped||{};
-  if(!t.walk.step||t.walk.step<1||t.walk.step>7)t.walk.step=1;
+  if(t.walk.dismissed===undefined)t.walk.dismissed=false;
+  if(!t.walk.step||t.walk.step<1||t.walk.step>WALK_STEPS.length)t.walk.step=1;
   return t.walk;
 }
 function walkPanelHTML(){
   const t=MYTRIAL;if(!t)return "";
   const w=walkInit(t);
   if(w.finished)return `<section class="panel walk-panel" id="trial-walk" style="padding:.8rem 1rem">
-    <div class="walk-h"><span aria-hidden="true">🦉</span><h3 style="font-size:.98rem">Aria's walkthrough — complete ✓</h3><span class="small dim grow">Your vault is live, ${esc(firstName(t.name))}. Everything you add saves to your page.</span><button type="button" class="btn btn-ghost small" id="walk-restart">↻ Walk me through it again</button></div></section>`;
+    <div class="walk-h"><span aria-hidden="true">🦉</span><h3 style="font-size:.98rem">Aria's tutorial — complete ✓</h3><span class="small dim grow">Your vault is live, ${esc(firstName(t.name))}. Everything you add saves to your page.</span><button type="button" class="btn btn-ghost small" id="walk-restart">↻ Run the tutorial again</button></div></section>`;
+  if(w.dismissed)return `<section class="panel walk-panel" id="trial-walk" style="padding:.8rem 1rem">
+    <div class="walk-paused"><span aria-hidden="true">🎓</span><strong style="font-size:.95rem">Tutorial paused</strong><span class="small dim grow">You're on lesson ${w.step} of ${WALK_STEPS.length} — ${esc(WALK_STEPS[w.step-1].title)}. It resumes right there, whenever you're ready.</span><button type="button" class="btn btn-primary small" id="walk-resume">▶ Resume tutorial</button><button type="button" class="btn btn-ghost small" id="walk-restart">↻ Start over</button></div></section>`;
   const st=WALK_STEPS[w.step-1];
   const doneN=WALK_STEPS.filter(s=>w.done[s.key]).length, skipN=Object.keys(w.skipped).length;
   const canNext=!st.action||!!w.done[st.key];
-  return `<section class="panel walk-panel" id="trial-walk" aria-label="Aria's step-by-step walkthrough">
-   <div class="walk-h"><span aria-hidden="true">🦉</span><h3>Aria's walkthrough</h3>${chip("blue","Step "+w.step+" of 7")}<span class="small dim">${doneN} done${skipN?" · "+skipN+" skipped":""}</span></div>
+  return `<section class="panel walk-panel" id="trial-walk" aria-label="Aria's full tutorial — every section of the vault, step by step">
+   <div class="walk-h"><span aria-hidden="true">🦉</span><h3>Aria's tutorial</h3><span class="walk-sec">${esc(st.section||"")}</span>${chip("blue","Lesson "+w.step+" of "+WALK_STEPS.length)}<span class="small dim">${doneN} done${skipN?" · "+skipN+" skipped":""}</span><span class="sp" style="flex:1"></span><button type="button" class="btn btn-ghost small" id="walk-dismiss" title="Skip the whole tutorial — resume it any time from the Tutorial button">Skip tutorial ✕</button></div>
    <div class="walk-dots" aria-hidden="true">${WALK_STEPS.map(s=>`<i class="${w.done[s.key]||w.skipped[s.key]?"done":s.n===w.step?"cur":""}"></i>`).join("")}</div>
    <div class="walk-say"><span class="owl" aria-hidden="true">🦉</span><p><strong>${esc(st.title)}</strong>${esc(st.text)}</p></div>
    <div class="walk-btns">
-     <button type="button" class="btn btn-ghost small" id="walk-listen">🔊 Hear Aria</button>
+     ${st.clip?`<button type="button" class="btn btn-ghost small" id="walk-listen">🔊 Hear Aria</button>`:""}
      ${st.goLabel?`<button type="button" class="btn btn-ghost small" id="walk-go">${esc(st.goLabel)}</button>`:""}
      <span class="sp"></span>
-     ${w.step<7?`<button type="button" class="btn btn-ghost small" id="walk-skip">Skip this step</button>`:""}
-     <button type="button" class="btn btn-primary small" id="walk-next" ${canNext?"":"disabled"}>${w.step===1?"Let's start →":w.step===7?"Done — my vault is live ✓":"Next →"}</button>
+     ${w.step<WALK_STEPS.length?`<button type="button" class="btn btn-ghost small" id="walk-skip">Skip this lesson</button>`:""}
+     <button type="button" class="btn btn-primary small" id="walk-next" ${canNext?"":"disabled"}>${w.step===1?"Let's start →":w.step===WALK_STEPS.length?"Done — my vault is live ✓":"Next →"}</button>
    </div>
-   ${st.action&&!w.done[st.key]?`<p class="small dim" style="margin:.55rem 0 0">Next unlocks the moment this one lands in your vault — I check it off myself when I see it. Skipping is always fine too.</p>`:""}
+   ${st.action&&!w.done[st.key]?`<p class="small dim" style="margin:.55rem 0 0">${st.key==="talk"?"This one checks itself off the moment you dictate into any field or talk to me — that's the lesson.":"Next unlocks the moment this one lands in your vault — I check it off myself when I see it."} Skipping is always fine too.</p>`:`<p class="small dim" style="margin:.55rem 0 0">Skip any lesson, or skip the whole tutorial — it resumes where you left off, any time, from the Tutorial button at the top.</p>`}
   </section>`;
 }
 function bindWalkPanel(){
   const p=$("#trial-walk");if(!p||p.dataset.bound)return;p.dataset.bound="1";
   const t=MYTRIAL;if(!t)return;const w=walkInit(t);
-  const rs=$("#walk-restart");if(rs)rs.onclick=()=>walkRestart();
-  const st=WALK_STEPS[w.step-1];if(!st||w.finished)return;
-  const li=$("#walk-listen");if(li)li.onclick=()=>{audioUnlocked=true;playAria(st.clip)};
+  const rs=p.querySelector("#walk-restart");if(rs)rs.onclick=()=>walkRestart();
+  const rm=$("#walk-resume");if(rm)rm.onclick=()=>walkResumeTutorial();
+  if(w.finished||w.dismissed)return;
+  const st=WALK_STEPS[w.step-1];if(!st)return;
+  const li=$("#walk-listen");if(li&&st.clip)li.onclick=()=>{audioUnlocked=true;playAria(st.clip)};
   const nx=$("#walk-next");if(nx)nx.onclick=()=>walkNext();
   const sk=$("#walk-skip");if(sk)sk.onclick=()=>walkSkip();
+  const dm=$("#walk-dismiss");if(dm)dm.onclick=()=>walkDismiss();
   const gb=$("#walk-go");if(gb)gb.onclick=()=>walkGo(st);
 }
-function refreshWalkPanel(){const p=$("#trial-walk");if(!p)return;const tmp=document.createElement("div");tmp.innerHTML=walkPanelHTML();p.replaceWith(tmp.firstElementChild);bindWalkPanel()}
+function refreshWalkPanel(){const p=$("#trial-walk");if(!p)return;const tmp=document.createElement("div");tmp.innerHTML=walkPanelHTML();p.replaceWith(tmp.firstElementChild);bindWalkPanel();if(typeof renderTrialBanner==="function")renderTrialBanner()}
 function walkSayStep(n){const st=WALK_STEPS[n-1];if(st&&typeof guideSay==="function")guideSay(st.text,"",st.clip)}
 function walkAdvance(){
   const t=MYTRIAL;if(!t)return;const w=walkInit(t);
-  if(w.step>=7)return;
+  if(w.step>=WALK_STEPS.length)return;
   w.step++;saveTrials();refreshWalkPanel();walkSayStep(w.step);
 }
 function walkNext(){
   const t=MYTRIAL;if(!t)return;const w=walkInit(t);const st=WALK_STEPS[w.step-1];if(!st)return;
   if(st.action&&!w.done[st.key])return;
-  if(w.step>=7){w.finished=true;saveTrials();refreshWalkPanel();if(typeof guideSay==="function")guideSay("That's the walkthrough, "+firstName(t.name)+" — your vault is live, and it's all yours from here.","")}
-  else walkAdvance();
+  if(!st.action)w.done[st.key]=true; /* reading a lesson through counts as done */
+  delete w.skipped[st.key];
+  if(w.step>=WALK_STEPS.length){w.finished=true;w.dismissed=false;saveTrials();refreshWalkPanel();if(typeof guideSay==="function")guideSay("That's the tutorial, "+firstName(t.name)+" — your vault is live, and it's all yours from here.","")}
+  else{saveTrials();walkAdvance()}
 }
 function walkSkip(){
-  const t=MYTRIAL;if(!t)return;const w=walkInit(t);const st=WALK_STEPS[w.step-1];if(!st||w.step>=7)return;
+  const t=MYTRIAL;if(!t)return;const w=walkInit(t);const st=WALK_STEPS[w.step-1];if(!st||w.step>=WALK_STEPS.length)return;
   w.skipped[st.key]=true;saveTrials();walkAdvance();
+}
+function walkDismiss(){
+  const t=MYTRIAL;if(!t)return;const w=walkInit(t);
+  w.dismissed=true;saveTrials();refreshWalkPanel();
+  if(typeof guideSay==="function")guideSay("Tutorial skipped — no problem at all. It's saved right where you left it: lesson "+w.step+" of "+WALK_STEPS.length+". Tap Tutorial at the top, or in my missions panel, any time and we'll pick it back up together.","");
+}
+function walkResumeTutorial(){
+  const t=MYTRIAL;if(!t)return;const w=walkInit(t);
+  w.dismissed=false;saveTrials();
+  go({view:"home"});
+  setTimeout(()=>{refreshWalkPanel();const p=$("#trial-walk");if(p)p.scrollIntoView({behavior:"smooth",block:"center"});walkSayStep(w.step)},90);
+}
+function openTutorial(){
+  const t=MYTRIAL;if(!t)return;const w=walkInit(t);
+  if(w.finished){walkRestart();return}
+  if(w.dismissed){walkResumeTutorial();return}
+  go({view:"home"});
+  setTimeout(()=>{const p=$("#trial-walk");if(p)p.scrollIntoView({behavior:"smooth",block:"center"})},90);
 }
 function walkComplete(key){
   const t=MYTRIAL;if(!t)return;const w=walkInit(t);
   if(w.finished||w.done[key])return;
   w.done[key]=true;delete w.skipped[key];saveTrials();
   const st=WALK_STEPS[w.step-1];
-  if(st&&st.key===key&&w.step<7){w.step++;saveTrials();refreshWalkPanel();walkSayStep(w.step)}
+  if(st&&st.key===key&&w.step<WALK_STEPS.length&&!w.dismissed){w.step++;saveTrials();refreshWalkPanel();walkSayStep(w.step)}
   else refreshWalkPanel();
 }
 function walkSyncFromData(){
   const t=MYTRIAL;if(!t)return;
   if((t.addedClients||[]).length)walkComplete("client");
+  if((t.addedWalks||[]).length)walkComplete("survey");
   if((t.addedProjects||[]).length||(t.addedWalks||[]).length)walkComplete("project");
   if((t.addedEstimates||[]).length)walkComplete("estimate");
   if(t.invite)walkComplete("invite");
@@ -8969,15 +9060,18 @@ function walkSyncFromData(){
   if(window.__unoDictated)walkComplete("talk");
 }
 function walkGo(st){
-  if(st.key==="client"){go({view:"clients"});setTimeout(()=>{const b=$("#cust-new");if(b)b.click()},90)}
-  else if(st.key==="project"){go({view:"walks"});setTimeout(()=>{const b=$("#walk-new");if(b)b.click()},90)}
-  else if(st.key==="estimate"){go({view:"estimates"});setTimeout(()=>{if(typeof guideSay==="function")guideSay("Here's the builder. Tell me the client and the first item out loud — tap Talk on my card — or tap a picture item and it prices itself. The moment your estimate exists, this step checks off.","Try: “Estimate for my client — two dome cameras and a recorder.”")},120)}
-  else if(st.key==="talk"){const b=$("#aria-card-talk")||$("#bot-talk-btn");if(b)b.click()}
+  if(st.key==="talk"){const b=$("#aria-card-talk")||$("#bot-talk-btn");if(b)b.click()}
+  else if(st.key==="client"){go({view:"clients"});setTimeout(()=>{const b=$("#cust-new");if(b)b.click()},90)}
+  else if(st.key==="survey"){go({view:"walks"});setTimeout(()=>{const b=$("#walk-new");if(b)b.click()},90)}
+  else if(st.key==="project"){go({view:"projects"})}
+  else if(st.key==="estimate"){go({view:"estimates"});setTimeout(()=>{if(typeof guideSay==="function")guideSay("Here's the builder. Tell me the client and the first item out loud — tap Talk on my card — or tap a picture item and it prices itself. The moment your estimate exists, this lesson checks off.","Try: “Estimate for my client — two dome cameras and a recorder.”")},120)}
+  else if(st.key==="dashboard"){go({view:"home"});window.scrollTo({top:0,behavior:"smooth"})}
   else if(st.key==="invite"){go({view:"home"});setTimeout(()=>{const el=$("#inv-block")||$("#trial-missions");if(el)el.scrollIntoView({behavior:"smooth",block:"center"})},140)}
+  else if(st.view){go({view:st.view})}
 }
 function walkRestart(){
   const t=MYTRIAL;if(!t)return;
-  t.walk={step:1,done:{},skipped:{},finished:false};saveTrials();
+  t.walk={step:1,done:{},skipped:{},finished:false,dismissed:false};saveTrials();
   go({view:"home"});
   setTimeout(()=>{refreshWalkPanel();const p=$("#trial-walk");if(p)p.scrollIntoView({behavior:"smooth",block:"center"})},80);
   audioUnlocked=true;playAria(WALK_STEPS[0].clip);
@@ -9012,19 +9106,22 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    live filters see it exactly as if it had been typed. A
    MutationObserver covers fields rendered later (overlays, signup
    steps, detail views), and each field is marked so it never gets
-   two mics. Selects don't take dictation and are left alone, and
-   password fields never get a mic — credentials are always typed,
-   never spoken to a recognition service. The first mic tap on the
+   two buttons. Selects don't take dictation and are left alone, and
+   password/code fields never get a button — credentials are always
+   typed, never spoken to a recognition service. The first tap on the
    page explains that the browser's own speech service does the
-   transcribing and asks before anything is heard. Every mic here is
-   ONE control with two clear states: idle it is Start dictation
-   (Aria's emerald owl emblem — the owl IS the button, no mic glyph);
-   while listening it becomes Stop dictation (stop-square
-   glyph, green pulse) and tapping it ends dictation at once, words
-   kept. It also stops itself after ~4s of silence or ~60s total, and
-   typing a real key in the field stops it instantly — typing takes
-   over, dictated text stays. Aria's own talk buttons carry the same
-   Start/Stop states (see setTalkStopUI in the guide script). */
+   transcribing and asks before anything is heard. Every field button
+   here is ONE control with two clear states, and it is ALWAYS the
+   medallion — Aria's full emblem (emerald owl in the gold
+   combination-dial ring on navy) with a thin green ring; there is no
+   mic icon in any field or search box on this page, in either state.
+   Idle it is Start dictation; click it and she's listening — emblem
+   lit, green ring flashing outward — and clicking the SAME button
+   again is Stop dictation, ending it at once, words kept. It also
+   stops itself after ~4s of silence or ~60s total, and typing a real
+   key in the field stops it instantly — typing takes over, dictated
+   text stays. Aria's own talk button carries the same medallion and
+   the same Start/Stop rule (see setTalkStopUI in the guide script). */
 (function(){
 "use strict";
 /* Credential fields are never dictated: password inputs get no mic, so a
@@ -9182,11 +9279,13 @@ function startDictation(field,wrap,btn){
   active=s;
   wrap.classList.add("listening"); btn.classList.add("listening");
   btn.setAttribute("aria-pressed","true");
-  /* ONE control, two states: while listening the button IS the Stop
-     control — stop-square glyph, Stop tooltip, green pulse. Tapping it
-     (toggleDictation → stopActive) ends dictation immediately and the
-     words stay in the field. */
-  btn.innerHTML=glyph(STOP_PATH);
+  /* ONE control, two states: click starts listening, clicking the
+     SAME button again stops. While listening the medallion stays on
+     the button — emblem lit, green ring flashing outward (Option B,
+     the same treatment as Aria's own talk button) — no mic glyph and
+     no stop-square swap, ever; only the tooltip / aria-label flips to
+     Stop. Tapping it (toggleDictation → stopActive) ends dictation
+     immediately and the words stay in the field. */
   btn.title="Stop dictation";
   btn.setAttribute("aria-label","Stop dictation");
   s.startedAt=Date.now(); s.lastHeard=Date.now(); s.watch=null; s.onKey=null;
