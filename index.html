@@ -1054,6 +1054,9 @@ body.tour-live .aria-voice-row{display:none !important}
 .rev-tools{display:flex;gap:.85rem;align-items:center;flex-wrap:wrap}
 .rev-leg{display:inline-flex;gap:.35rem;align-items:center;font-size:.8rem;color:var(--dim);font-weight:600}
 .rev-leg i{width:.55rem;height:.55rem;border-radius:999px;display:inline-block}
+.rev-custom{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.15rem 0 .6rem}
+.rev-custom .rev-din{width:8.4rem;min-height:2.3rem;padding:.42rem .6rem;font-variant-numeric:tabular-nums}
+.rev-dlab{font-size:.8rem;font-weight:600;color:var(--dim)}
 .qa-list{display:grid}
 .qa-row{display:flex;gap:.75rem;align-items:center;width:100%;text-align:left;padding:.62rem .35rem;border-bottom:1px solid var(--border);min-height:3.4rem}
 .qa-row:last-child{border-bottom:none}
@@ -2400,15 +2403,27 @@ function buildNav(){
 /* =============== views =============== */
 function panel(title,body,action=""){return `<section class="panel"><div class="panel-h"><span>${title}</span>${action}</div>${body}</section>`}
 /* Revenue Overview chart — the locked dashboard's green area chart.
-   Monthly plots the twelve months; Quarterly rolls the same months up. */
-function revChartSVG(mode){
+   Monthly plots the twelve months; Quarterly rolls the same months up;
+   This Year plots the running year total; Custom plots the months inside
+   the viewer's own day-month-year (DD-MM-YYYY) date range. */
+function revChartSVG(mode,range){
   const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const fullMonths=["January","February","March","April","May","June","July","August","September","October","November","December"];
   const revM=[18.2,27.5,35.8,39.6,53.9,72.4,88.3,96.8,94.5,101.6,109.8,117.9];
   const expM=[8.1,10.4,12.2,13.1,15.8,18.6,20.9,22.4,23.1,24.8,26.5,28.9];
-  let labels,rev,exp,ymax,tipI,tipT,tipV;
+  let labels,rev,exp,ymax,tipI,tipT,tipV,aria="Revenue overview chart — revenue climbs through the year to about $118k in December while expenses stay low and flat; June revenue is $72,400";
   if(mode==="q"){
     const roll=a=>[0,1,2,3].map(q=>Math.round((a[q*3]+a[q*3+1]+a[q*3+2])*10)/10);
     labels=["Q1","Q2","Q3","Q4"]; rev=roll(revM); exp=roll(expM); ymax=360; tipI=1; tipT="Q2"; tipV="$"+Math.round(rev[1]*1000).toLocaleString("en-US");
+  }else if(mode==="y"){
+    const cum=a=>{let s=0;return a.map(v=>Math.round((s+=v)*10)/10)};
+    labels=months; rev=cum(revM); exp=cum(expM); ymax=900; tipI=11; tipT="Dec · Year total"; tipV="$"+Math.round(rev[11]*1000).toLocaleString("en-US");
+    aria="Revenue overview chart — cumulative revenue for this year climbs to "+tipV+" by December while cumulative expenses stay far lower";
+  }else if(mode==="c"&&Array.isArray(range)&&range.length){
+    labels=range.map(i=>months[i]); rev=range.map(i=>revM[i]); exp=range.map(i=>expM[i]);
+    ymax=Math.max(60,Math.ceil((Math.max(...rev)*1.15)/60)*60);
+    tipI=rev.indexOf(Math.max(...rev)); tipT=fullMonths[range[tipI]]; tipV="$"+Math.round(rev[tipI]*1000).toLocaleString("en-US");
+    aria="Revenue overview chart for the custom dates selected — highest month shown is "+tipT+" at "+tipV+" with expenses low and flat";
   }else{
     labels=months; rev=revM; exp=expM; ymax=120; tipI=5; tipT="June"; tipV="$72,400";
   }
@@ -2419,8 +2434,13 @@ function revChartSVG(mode){
   const xl=labels.map((m,i)=>`<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" style="fill:var(--dim)">${m}</text>`).join("");
   const cx=X(tipI),cy=Y(rev[tipI]);let bx=Math.min(Math.max(cx-49,pl),W-pr-98),by=cy-60;if(by<pt)by=cy+16;
   const tip=`<g><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="98" height="42" rx="8" style="fill:var(--surface);stroke:var(--border)"/><text x="${(bx+49).toFixed(1)}" y="${(by+16).toFixed(1)}" text-anchor="middle" font-size="11" style="fill:var(--dim)">${tipT}</text><text x="${(bx+43).toFixed(1)}" y="${(by+34).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--text)">${tipV}</text><circle cx="${(bx+86).toFixed(1)}" cy="${(by+29).toFixed(1)}" r="3.5" fill="#2ca01c"/></g><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="#2ca01c" stroke="#fff" stroke-width="2"/>`;
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Revenue overview chart — revenue climbs through the year to about $118k in December while expenses stay low and flat; June revenue is $72,400"><defs><linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ca01c" stop-opacity=".32"/><stop offset="1" stop-color="#2ca01c" stop-opacity=".04"/></linearGradient></defs>${grid.join("")}<path d="${smooth(exp)}" fill="none" stroke="#b9c6d2" stroke-width="2"/><path d="${smooth(rev)} L ${X(n-1).toFixed(1)} ${Y(0).toFixed(1)} L ${X(0).toFixed(1)} ${Y(0).toFixed(1)} Z" fill="url(#revGrad)"/><path d="${smooth(rev)}" fill="none" stroke="#2ca01c" stroke-width="2.5"/>${xl}${tip}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${aria}"><defs><linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ca01c" stop-opacity=".32"/><stop offset="1" stop-color="#2ca01c" stop-opacity=".04"/></linearGradient></defs>${grid.join("")}<path d="${smooth(exp)}" fill="none" stroke="#b9c6d2" stroke-width="2"/><path d="${smooth(rev)} L ${X(n-1).toFixed(1)} ${Y(0).toFixed(1)} L ${X(0).toFixed(1)} ${Y(0).toFixed(1)} Z" fill="url(#revGrad)"/><path d="${smooth(rev)}" fill="none" stroke="#2ca01c" stroke-width="2.5"/>${xl}${tip}</svg>`;
 }
+/* Custom range helpers: a date typed day-month-year (DD-MM-YYYY) is valid
+   only as a real calendar date; the range maps to the chart's month indexes,
+   wrapping across a year end (e.g. 01-11-2026 to 28-02-2027 → Nov–Feb). */
+function parseDMY(s){const m=/^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(String(s||"").trim());if(!m)return null;const d=+m[1],mo=+m[2],y=+m[3];if(mo<1||mo>12||d<1||d>31)return null;const dt=new Date(y,mo-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;return{d,mo,y}}
+function revCustomIndices(fs,ts){const a=parseDMY(fs),b=parseDMY(ts);if(!a||!b)return null;const sa=a.y*12+(a.mo-1),sb=b.y*12+(b.mo-1);if(sb<sa)return null;const span=sb-sa+1;if(span>=12)return[0,1,2,3,4,5,6,7,8,9,10,11];const out=[];for(let k=0;k<span;k++)out.push((sa+k)%12);return out}
 function vHome(){
   const kIco=(paths,color,bg)=>`<span class="kpi-ic" style="color:${color};background:${bg}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg></span>`;
   const IC_DOLLAR=`<line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>`;
@@ -2431,7 +2451,7 @@ function vHome(){
   const IC_CLIPB=`<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/>`;
   const IC_NEW=`<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>`;
   const IC_RCPT=`<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/>`;
-  const revPanel=`<section class="panel dpanel"><div class="dpanel-h"><div><h3>Revenue Overview</h3><p class="small dim" style="margin:.15rem 0 0">Total revenue vs expenses</p></div><div class="rev-tools"><span class="rev-leg"><i style="background:#2ca01c"></i>Revenue</span><span class="rev-leg"><i style="background:#c3ced8"></i>Expenses</span><select id="rev-range" class="dash-select" aria-label="Revenue chart grouping"><option value="m">Monthly</option><option value="q">Quarterly</option></select></div></div><div id="rev-chart">${revChartSVG("m")}</div></section>`;
+  const revPanel=`<section class="panel dpanel"><div class="dpanel-h"><div><h3>Revenue Overview</h3><p class="small dim" style="margin:.15rem 0 0">Total revenue vs expenses</p></div><div class="rev-tools"><span class="rev-leg"><i style="background:#2ca01c"></i>Revenue</span><span class="rev-leg"><i style="background:#c3ced8"></i>Expenses</span><select id="rev-range" class="dash-select" aria-label="Revenue chart range"><option value="m">Monthly</option><option value="q">Quarterly</option><option value="y">This Year</option><option value="c">Custom</option></select></div></div><div id="rev-custom" class="rev-custom hidden"><label class="rev-dlab" for="rev-from">From</label><input id="rev-from" class="input rev-din" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="DD-MM-YYYY" value="01-03-2026" aria-label="Custom start date, day month year" /><label class="rev-dlab" for="rev-to">To</label><input id="rev-to" class="input rev-din" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="DD-MM-YYYY" value="31-08-2026" aria-label="Custom end date, day month year" /><button type="button" class="btn btn-primary" id="rev-apply" style="min-height:2.3rem;padding:.42rem .9rem">Apply</button><span class="small dim">Day-month-year — e.g. 01-03-2026 to 31-08-2026</span><span id="rev-custom-msg" class="small hidden" role="alert" style="color:var(--danger);font-weight:600"></span></div><div id="rev-chart">${revChartSVG("m")}</div></section>`;
   const qaPanel=`<section class="panel dpanel"><div class="dpanel-h"><h3>Quick Actions</h3></div><div class="qa-list">${[
     ["clients",IC_ADD,"#2ca01c","#e4f5dd","Add New Client","Create a client profile"],
     ["walks",IC_CLIPB,"#2f7fd0","#e1ecfb","Create Survey","Start a new survey"],
@@ -2481,7 +2501,7 @@ function vHome(){
   <p class="small dim mt">Sample books — generic, made-up clients, items and paperwork, loaded so every flow can be walked. In the working app every row is editable.</p>`;
 }
 function bHome(){ bindOnsite(); $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go({view:b.dataset.go}))); $$("[data-client]").forEach(b=>b.addEventListener("click",()=>go({view:"client",id:+b.dataset.client})));
-  const rr=$("#rev-range"); if(rr)rr.addEventListener("change",()=>{const c=$("#rev-chart"); if(c)c.innerHTML=revChartSVG(rr.value)});
+  const rr=$("#rev-range"); if(rr){const rc=$("#rev-custom"),rmsg=$("#rev-custom-msg"),setChart=h=>{const c=$("#rev-chart"); if(c)c.innerHTML=h},applyCustom=()=>{const fi=$("#rev-from"),ti=$("#rev-to"),idx=revCustomIndices(fi?fi.value:"",ti?ti.value:"");if(!idx){if(rmsg){rmsg.textContent="Enter both dates as day-month-year (DD-MM-YYYY), with the end date on or after the start date.";rmsg.classList.remove("hidden")}return}if(rmsg){rmsg.textContent="";rmsg.classList.add("hidden")}setChart(revChartSVG("c",idx))};rr.addEventListener("change",()=>{if(rr.value==="c"){if(rc)rc.classList.remove("hidden");applyCustom()}else{if(rc)rc.classList.add("hidden");setChart(revChartSVG(rr.value))}});const ab=$("#rev-apply"); if(ab)ab.addEventListener("click",applyCustom);["#rev-from","#rev-to"].forEach(s=>{const inp=$(s); if(!inp)return; inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyCustom()}}); inp.addEventListener("change",()=>{if(rr.value==="c")applyCustom()})})}
   const dr=$("#dash-range"); if(dr)dr.addEventListener("change",()=>{const t=dr.value==="90"?"vs prior 90 days":dr.value==="365"?"vs last year":"vs last month"; $$(".k-vs").forEach(s=>s.textContent=t)});
 }
 
