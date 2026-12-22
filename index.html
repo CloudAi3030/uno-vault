@@ -941,6 +941,10 @@ body.tour-live .aria-voice-row{display:none !important}
 .aria-card-cap strong{display:block;font-size:.79rem;color:#7ee2a0;margin-bottom:.15rem}
 .aria-card-cap span{font-size:.82rem;line-height:1.38;color:#eef4fa}
 .aria-card-controls{display:flex;gap:.4rem;margin-top:.6rem}
+/* Pause / Resume and Explain section sit side by side directly under Aria,
+   above her transcription (John, Dec 22) */
+.aria-card-resume-row{display:flex;gap:.4rem;margin:0 0 .55rem}
+.aria-card-resume-row .ac-btn{flex:1 1 0;min-width:0;font-size:.82rem}
 .ac-btn{flex:1;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:.45rem .25rem;font-size:.75rem;font-weight:700;min-height:2.35rem;white-space:nowrap}
 .ac-btn:hover{border-color:var(--gold-bright)}
 .ac-btn.ac-start{background:var(--accent);border-color:var(--accent)}
@@ -1562,17 +1566,15 @@ body.tour-live .aria-voice-row{display:none !important}
       <img src="data:image/webp;base64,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" alt="" draggable="false" />
     </button>
     <p class="aria-card-line">Tap to talk — I search your whole vault.</p>
+    <div class="aria-card-resume-row">
+      <button type="button" class="ac-btn ac-resume" id="aria-card-pause">⏸ Pause</button>
+      <button type="button" class="ac-btn" id="aria-card-explain">Explain section</button>
+    </div>
     <div class="aria-card-cap" id="aria-card-cap"><strong id="aria-card-cap-title">Welcome to Uno Vault. This is Uno Trade — the vault built for tradesmen.</strong><span id="aria-card-cap-text">I'm Aria. Start the showcase and I'll walk you through Uno Trade — or click into any section and I'll talk you through it, right from here.</span></div>
     <div class="aria-card-controls">
       <button type="button" class="ac-btn ac-start" id="aria-card-start">▶ Start showcase</button>
-      <button type="button" class="ac-btn" id="aria-card-pause">⏸ Pause</button>
-      <button type="button" class="ac-btn" id="aria-card-explain">Explain section</button>
       <button type="button" class="ac-btn" id="aria-card-voice">🗣 Voice</button>
     </div>
-    <form id="aria-card-form" class="aria-card-form">
-      <input class="aria-card-input" id="aria-card-input" type="search" placeholder="Type to search..." aria-label="Type to search your whole vault" autocomplete="off" />
-      <button type="submit" class="ac-go" aria-label="Search the vault">Go</button>
-    </form>
     <p class="aria-card-count" id="aria-card-count" role="status"></p>
     <button type="button" id="aria-min-bar" class="aria-min-bar" aria-label="Restore Aria — tap to bring her card back" title="Restore Aria"><span class="amb-dot" aria-hidden="true"></span><span class="amb-name">ARIA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </aside>
@@ -7950,8 +7952,6 @@ document.addEventListener("DOMContentLoaded",()=>{
       pauseBtn=document.getElementById("aria-card-pause"),
       explainBtn=document.getElementById("aria-card-explain"),
       voiceBtn=document.getElementById("aria-card-voice"),
-      form=document.getElementById("aria-card-form"),
-      input=document.getElementById("aria-card-input"),
       guide=document.getElementById("guide"),
       gTitle=document.getElementById("guide-title"),
       gText=document.getElementById("guide-text"),
@@ -8027,24 +8027,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   function toggleExp(){userExpanded=!userExpanded;syncChrome()}
   if(nm)nm.addEventListener("click",toggleExp);
   if(ln)ln.addEventListener("click",toggleExp);
-  /* Type to search — slim field under the button: runs the vault search in
-     the header; if nothing matches, Aria answers it herself in her panel. */
-  form.addEventListener("submit",function(ev){
-    ev.preventDefault();
-    var q=input.value.trim(); if(!q)return;
-    var vs=document.getElementById("vault-search");
-    if(vs){vs.value=q;vs.dispatchEvent(new Event("input",{bubbles:true}));vs.dispatchEvent(new Event("change",{bubbles:true}))}
-    setTimeout(function(){
-      var res=document.getElementById("search-results");
-      var has=res&&!res.classList.contains("hidden")&&res.querySelector("button");
-      if(!has){
-        if(guide&&guide.classList.contains("hidden")&&typeof openGuide==="function")openGuide();
-        var bi=document.getElementById("bot-input"), bf=document.getElementById("bot-form");
-        if(bi&&bf){bi.value=q;bf.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))}
-      }
-      positionGuide();
-    },320);
-  });
+  /* No type-to-search field on Aria's card — it and its Go button were
+     removed (John, Dec 22); talking to her is the way in. */
   /* Dashboard "+ New Project": a project starts with the client — pick an
      existing client or create a new one, then the estimate; an accepted
      estimate becomes the project automatically. */
@@ -9121,7 +9105,16 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    stops itself after ~4s of silence or ~60s total, and typing a real
    key in the field stops it instantly — typing takes over, dictated
    text stays. Aria's own talk button carries the same medallion and
-   the same Start/Stop rule (see setTalkStopUI in the guide script). */
+   the same Start/Stop rule (see setTalkStopUI in the guide script).
+   SPACING RULE for these fillable fields (John, Dec 22): dictated text
+   lands with NO spaces in it — the recognizer's spaces between words
+   are stripped — unless the person says the word "space" while
+   dictating; each spoken "space" becomes exactly one real space in
+   the field. No separator space is auto-added where the dictated
+   text meets what was already in the field, either. This rule is
+   ONLY for dictating into a fillable field: talking to Aria herself
+   (her Talk button, voice search, call-note dictation) keeps natural
+   spacing, because those are conversations and commands, not fields. */
 (function(){
 "use strict";
 /* Credential fields are never dictated: password inputs get no mic, so a
@@ -9190,12 +9183,27 @@ var active=null;
 function fire(field,what){
   try{field.dispatchEvent(new Event(what,{bubbles:true}))}catch(e){}
 }
+/* Fillable-field spacing rule: strip every space the recognizer puts
+   between words; a space lands in the field ONLY where the person
+   said the word "space" out loud (each one becomes a single space).
+   Runs over the whole dictated string on every result — final and
+   interim alike — so the field never flashes spaced text mid-word. */
+function dictationNoSpaces(text){
+  if(!text)return "";
+  var HOLD="\u0001";
+  var t=String(text).replace(/\bspace\b/gi,HOLD);
+  t=t.replace(/\s+/g,"");
+  t=t.split(HOLD).join(" ");
+  t=t.replace(/ {2,}/g," ");
+  return t;
+}
 function applyText(s){
-  var said=s.final+s.interim;
-  var sepB=s.before&&said&&!/\s$/.test(s.before)?" ":"";
-  var sepA=s.after&&said&&!/^\s/.test(s.after)?" ":"";
-  s.field.value=s.before+sepB+said+sepA+s.after;
-  var pos=(s.before+sepB+said).length;
+  var said=dictationNoSpaces(s.final+s.interim);
+  /* no auto separator spaces: dictated text joins whatever was already
+     in the field exactly as transformed — a gap appears only where
+     the person said "space" */
+  s.field.value=s.before+said+s.after;
+  var pos=(s.before+said).length;
   try{s.field.setSelectionRange(pos,pos)}catch(e){}
   fire(s.field,"input");
 }
@@ -9239,7 +9247,7 @@ function ensureConsent(){
   d.className="mic-consent"; d.id="mic-consent";
   d.setAttribute("role","dialog"); d.setAttribute("aria-label","About dictation");
   d.innerHTML='<div class="mic-consent-card"><strong>Dictate this field?</strong>'
-    +'<p>Dictation uses your browser\u2019s built-in speech service \u2014 in Chrome your voice is processed on Google\u2019s servers, in Safari on Apple\u2019s. What you say lands only in this field, and password fields never get a mic, so credentials are always typed.</p>'
+    +'<p>Dictation uses your browser\u2019s built-in speech service \u2014 in Chrome your voice is processed on Google\u2019s servers, in Safari on Apple\u2019s. What you say lands only in this field, and password fields never get a mic, so credentials are always typed. In a field, your words land with no spaces between them \u2014 say \u201cspace\u201d out loud wherever you want one.</p>'
     +'<div class="mic-consent-row"><button type="button" class="btn btn-ghost small" data-mc="no">Not now</button>'
     +'<button type="button" class="btn btn-primary small" data-mc="yes">Use dictation</button></div></div>';
   d.addEventListener("click",function(e){
