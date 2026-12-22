@@ -7562,5 +7562,42 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
 })();
 </script>
+
+<script>
+/* Uno Vault GitHub demo — pause hardening (Dec 22, 2026).
+   The Aria card Pause button must always stop/resume her voice, in every mode:
+   showcase, guided tour, or a lone clip — including an early tap during the
+   opening. After the page's own handlers run, this enforces the state the
+   button promises against the real audio element. */
+(function(){
+  var snippetPaused=false;
+  function audio(){return document.getElementById("aria-audio");}
+  function cam(on){try{if(window.TourCamera&&TourCamera.setPaused)TourCamera.setPaused(on);}catch(e){}}
+  function enforce(){
+    var btn=document.getElementById("aria-card-pause");
+    var a=audio(); if(!btn||!a)return;
+    var label=btn.textContent||"";
+    setTimeout(function(){
+      try{
+        if(window.__showcaseActive){
+          if(/Resume/.test(label) && !a.paused && !a.ended){a.pause();cam(true);}
+          else if(!/Resume/.test(label) && a.paused && !a.ended){var p=a.play();if(p&&p.catch)p.catch(function(){});cam(false);}
+        }else{
+          if(!a.paused && !a.ended){a.pause();snippetPaused=true;btn.textContent="\u25B6 Resume";cam(true);}
+          else if(snippetPaused && a.paused){var p2=a.play();if(p2&&p2.catch)p2.catch(function(){});snippetPaused=false;btn.textContent="\u23F8 Pause";cam(false);}
+        }
+      }catch(e){}
+    },90);
+  }
+  function bind(){
+    var btn=document.getElementById("aria-card-pause");
+    if(btn&&!btn.__pauseFix){btn.__pauseFix=true;btn.addEventListener("click",enforce);}
+    var sp=document.getElementById("show-pause");
+    if(sp&&!sp.__pauseFix){sp.__pauseFix=true;sp.addEventListener("click",enforce);}
+  }
+  document.addEventListener("DOMContentLoaded",bind);
+  setInterval(bind,1500); bind();
+})();
+</script>
 </body>
 </html>
