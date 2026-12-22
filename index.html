@@ -1538,6 +1538,10 @@ body.tour-live .aria-voice-row{display:none !important}
 .cat-box .cat-desc-txt{margin:0;font-size:.84rem;line-height:1.5}
 .cat-box .cat-desc-pitch{margin:.45rem 0 0;font-size:.84rem;line-height:1.5;font-weight:600}
 .cat-box .cat-mail{margin:.5rem 0 0;font-size:.86rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .45rem}
+/* The email line is NOT inside the hover-only description: it is always
+   visible and always clickable on every box, touch included. */
+.cat-box > .cat-mail{margin-top:auto;padding-top:.65rem}
+.cat-box > .cat-mail a.cat-mail-link{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .45rem;white-space:normal;padding:.3rem 0;min-height:2rem}
 .cat-box .cat-mail-label{font-weight:700;color:var(--dim);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
 .cat-box .cat-mail-addr{white-space:normal;overflow-wrap:anywhere;font-size:.92rem}
 /* The custom-build pitch Aria adds after a category description (only
@@ -1569,10 +1573,11 @@ body.tour-live .aria-voice-row{display:none !important}
 .brand-name{font-size:2.3rem;letter-spacing:.05em;line-height:1.02}
 .brand-tag{font-size:.78rem;letter-spacing:.3em;margin-top:.38rem}
 .brand-pill{font-size:.68rem;padding:.22rem .7rem;margin-top:.5rem}
-.brand-built{color:#3ddc68;font-size:.95rem;font-weight:700;letter-spacing:.01em;line-height:1.1;margin-top:.45rem}
-/* "Built for EVERY tradesman" (John, Dec 22): EVERY is all caps and green,
-   capitals only — not bold — the rest of the line stays exactly as it was. */
-.brand-built .brand-every{color:#3ddc68;font-weight:400}
+.brand-built{color:#3ddc68;font-size:.95rem;font-weight:400;letter-spacing:.01em;line-height:1.1;margin-top:.45rem}
+/* "Built for EVERY tradesman" (John, Dec 22): emphasis flipped — EVERY is
+   bold (all caps and green), "Built for" and "tradesman" are non-bold.
+   The whole line stays green; only the bold moves to EVERY. */
+.brand-built .brand-every{color:#3ddc68;font-weight:700}
 /* trial modals (signup + Global Admin trial flows) carry the same door */
 .trial-modal-h img{height:56px;width:56px;border-radius:9px;border:1px solid var(--gold);object-fit:cover;flex:none}
 @media(min-width:1024px) and (max-width:1279px){
@@ -1690,8 +1695,8 @@ body.tour-live .aria-voice-row{display:none !important}
         <div class="cat-desc">
           <p class="cat-desc-txt">Uno Design is the standalone vault for the design side — not a corner of Trade. Architects by specialty and engineers by discipline each get their own sections, with their own drawings, their own legends and their own contacts, so a design practice runs its whole book the way Trade runs a contractor's.</p>
           <p class="cat-desc-pitch">Don't see your industry listed? We can custom build one for you.</p>
-          <p class="cat-mail"><span class="cat-mail-label">Click to email</span> <a class="cat-mail-link cat-mail-addr" href="mailto:team@unovault.ai" title="Email us at team@unovault.ai" aria-label="Click to email team@unovault.ai">team@unovault.ai</a></p>
         </div>
+        <p class="cat-mail"><a class="cat-mail-link cat-mail-addr" href="mailto:team@unovault.ai" title="Email us at team@unovault.ai" aria-label="Click to email team@unovault.ai"><span class="cat-mail-label">Click to email</span> team@unovault.ai</a></p>
         <span class="cat-hint">🦉 Hover — Aria describes it</span>
       </article>
       <article class="cat-box" tabindex="0" data-cat="command" aria-label="Uno Command — Aria describes it when you hover or tap">
@@ -1704,8 +1709,8 @@ body.tour-live .aria-voice-row{display:none !important}
         <div class="cat-desc">
           <p class="cat-desc-txt">Uno Command is all of Uno Vault plus the large-portfolio layer: instead of one client at a time, you drill down through a whole portfolio — sites, buildings, departments — and everything rolls up to the top.</p>
           <p class="cat-desc-pitch">Don't see your industry listed? We can custom build one for you.</p>
-          <p class="cat-mail"><span class="cat-mail-label">Click to email</span> <a class="cat-mail-link cat-mail-addr" href="mailto:team@unovault.ai" title="Email us at team@unovault.ai" aria-label="Click to email team@unovault.ai">team@unovault.ai</a></p>
         </div>
+        <p class="cat-mail"><a class="cat-mail-link cat-mail-addr" href="mailto:team@unovault.ai" title="Email us at team@unovault.ai" aria-label="Click to email team@unovault.ai"><span class="cat-mail-label">Click to email</span> team@unovault.ai</a></p>
         <span class="cat-hint">🦉 Hover — Aria describes it</span>
       </article>
       <article class="cat-box" tabindex="0" data-cat="wrench" aria-label="Uno Wrench — Aria describes it when you hover or tap">
@@ -1718,8 +1723,8 @@ body.tour-live .aria-voice-row{display:none !important}
         <div class="cat-desc">
           <p class="cat-desc-txt">Uno Wrench is the vault built for mechanics and the shops they work in — vehicles and equipment, bays, work orders, parts and proof, all on the one record, with the same talk-to-it Aria you have here.</p>
           <p class="cat-desc-pitch">Don't see your industry listed? We can custom build one for you.</p>
-          <p class="cat-mail"><span class="cat-mail-label">Click to email</span> <a class="cat-mail-link cat-mail-addr" href="mailto:team@unovault.ai" title="Email us at team@unovault.ai" aria-label="Click to email team@unovault.ai">team@unovault.ai</a></p>
         </div>
+        <p class="cat-mail"><a class="cat-mail-link cat-mail-addr" href="mailto:team@unovault.ai" title="Email us at team@unovault.ai" aria-label="Click to email team@unovault.ai"><span class="cat-mail-label">Click to email</span> team@unovault.ai</a></p>
         <span class="cat-hint">🦉 Hover — Aria describes it</span>
       </article>
       <article class="cat-box" tabindex="0" data-cat="civic" aria-label="Uno Civic — Aria describes it when you hover or tap">
@@ -1732,8 +1737,8 @@ body.tour-live .aria-voice-row{display:none !important}
         <div class="cat-desc">
           <p class="cat-desc-txt">Uno Civic is the vault for towns and the departments that run them — records, assets, crews and work, department by department, all under the town's one vault, with permissions set for each department.</p>
           <p class="cat-desc-pitch">Don't see your industry listed? We can custom build one for you.</p>
-          <p class="cat-mail"><span class="cat-mail-label">Click to email</span> <a class="cat-mail-link cat-mail-addr" href="mailto:team@unovault.ai" title="Email us at team@unovault.ai" aria-label="Click to email team@unovault.ai">team@unovault.ai</a></p>
         </div>
+        <p class="cat-mail"><a class="cat-mail-link cat-mail-addr" href="mailto:team@unovault.ai" title="Email us at team@unovault.ai" aria-label="Click to email team@unovault.ai"><span class="cat-mail-label">Click to email</span> team@unovault.ai</a></p>
         <span class="cat-hint">🦉 Hover — Aria describes it</span>
       </article>
       <article class="cat-box" tabindex="0" data-cat="fleet" aria-label="Uno Fleet — Aria describes it when you hover or tap">
@@ -1746,8 +1751,8 @@ body.tour-live .aria-voice-row{display:none !important}
         <div class="cat-desc">
           <p class="cat-desc-txt">Uno Fleet is the vault for work that never sits still — calls, drivers and trucks tracked on the phones your people already carry, with every job, photo and proof filed back to the one record.</p>
           <p class="cat-desc-pitch">Don't see your industry listed? We can custom build one for you.</p>
-          <p class="cat-mail"><span class="cat-mail-label">Click to email</span> <a class="cat-mail-link cat-mail-addr" href="mailto:team@unovault.ai" title="Email us at team@unovault.ai" aria-label="Click to email team@unovault.ai">team@unovault.ai</a></p>
         </div>
+        <p class="cat-mail"><a class="cat-mail-link cat-mail-addr" href="mailto:team@unovault.ai" title="Email us at team@unovault.ai" aria-label="Click to email team@unovault.ai"><span class="cat-mail-label">Click to email</span> team@unovault.ai</a></p>
         <span class="cat-hint">🦉 Hover — Aria describes it</span>
       </article>
     </div>
@@ -3567,8 +3572,10 @@ const FOLDERS_BY_MODEL={contractors:["Drawings","Photos","Videos","Contracts","P
 /* =============== speech (Aria's voice out, your voice in) =============== */
 let talkMode=false;
 /* Aria's real recorded voice — pre-recorded clips in assets/aria/, one shared player.
-   Never browser speech synthesis. Free-form answers that can't be pre-recorded stay
-   as chat text here; her live voice rides the CloudOne layer in production. */
+   Tour narration and pre-recorded answers use those clips. Talk-back answers
+   ALWAYS speak (John, Dec 22): clip first, then the CloudOne bridge when one
+   is configured, then the device voice for the exact answer text — see
+   ariaSpeakAnswer in the Ask Aria script. Never text-only. */
 let ariaClip="welcome", ariaTimer=null;
 /* iPad/iPhone (and every modern browser) refuse to play sound until the person
    has tapped something. So the tour opens ON with one big "Start tour — hear
@@ -3833,7 +3840,7 @@ function handleUserText(text,viaTalk){
   if(!session)startSession(viaTalk?"Talk 🎙":"Message 💬", route&&route.view?("Guide — "+(TITLES[route.view]||"the vault")):"Sign-up with Aria");
   botBubble("You",text); logLine("You",text);
   const r=botAnswer(text);
-  setTimeout(()=>{botBubble("Aria",r.text);logLine("Guide",r.text);if((viaTalk||talkMode||audioUnlocked)&&r.clip)playAria(r.clip); /* explicit chat/talk: tour switch never mutes an answer */ /* no clip = free-form answer: chat text here, live voice via CloudOne in production */
+  setTimeout(()=>{botBubble("Aria",r.text);logLine("Guide",r.text);if((viaTalk||talkMode||audioUnlocked)&&r.clip)playAria(r.clip); /* explicit chat/talk: tour switch never mutes an answer */ /* NOTE: this legacy path is superseded — handleUserText is reassigned to askAria(), whose talk-back engine speaks every answer */
     if(r.action==="kb"){const log=$("#bot-log");const b=document.createElement("button");b.type="button";b.className="btn btn-ghost small";b.textContent="🖥 Show me the screen";b.addEventListener("click",()=>showScreen(r.pid,0));log.appendChild(b);log.scrollTop=log.scrollHeight}
   },300);
 }
@@ -7605,6 +7612,7 @@ function scheduleResume(ms){
 }
 function cancelAnswer(){
   if(askCleanup){askCleanup();askCleanup=null}
+  if(typeof ariaTalkCancel==="function")ariaTalkCancel();
   askBusy=false;
   if(typeof askHotClear==="function")askHotClear();  /* a new question lets the old light go */
 }
@@ -7640,24 +7648,86 @@ function askCurated(q){
   });
   return bestScore>=3?best:null;
 }
+/* ================= SCOPE — UNO VAULT / THIS DEMO ONLY =================
+   Aria answers questions about Uno Vault and what is inside this demo —
+   its sections, its six categories and how the vault works — and nothing
+   else. Anything else gets one polite redirect, spoken out loud like
+   every other answer, and an offer of a demo question instead. Demo
+   actions (navigate, call, chat, meet, add a task, search the vault,
+   start the trial, dictate a name / company / industry onto the signup
+   form) are part of the demo, so they stay in scope by definition. */
+const ARIA_REDIRECT="That's outside what I can help with here — I only answer questions about Uno Vault and what's inside this demo: the sections, the categories — Trade, Design, Command, Wrench, Civic and Fleet — pricing, the free trial, and how the vault works. Ask me about any of those and I'll take you right to it and talk you through it.";
+const DEMO_VOCAB=("uno vault aria demo showcase tour guide section category categories module dashboard home client clients customer ledger estimate estimates proposal invoice invoices payment payments recurring billing subscription project projects survey surveys walk walks drawing drawings takeoff legend legends symbol symbols bom library items catalog vendor vendors subcontractor subcontractors subs team gps payroll permission permissions reports report pricing price prices cost seat seats trial signup sign-up free cloudone voice assistant provision sync crm salesforce hubspot dynamics stripe paypal square authorize clover adyen braintree processor files file folders folder drive onedrive dropbox upload calls call calling chat unochat callme text texting meeting meetings calendar task tasks settings setup wizard industry industries model trade trades tradesman tradesmen contractor security electrical plumbing hvac maintenance camera alarm access control stuck screen uno view lens glasses identify nameplate firmware manual knowledge base sessions transcript recording voicemail office number proof service rfi submittal gantt schedule punch daily log change order budget geofence on site check-in fence hours design command wrench civic fleet architect architects engineer engineers interior hospital hospitals university universities school district facility tow roadside marine aviation mechanic mechanics shop shops town towns municipal fire police public works portfolio portfolios vaults").split(/\s+/);
+function isDemoScope(q){
+  if(/^(hi|hello|hey|good (morning|afternoon|evening)|thanks|thank you|bye|goodbye|yes|no|okay|ok|please|help|help me|can you hear me|are you there|talk to me|test|testing)\b/.test(q))return true;
+  if(/my name is|company (is|called)|business (is|called)|we (are|run)|i (am|run|do)\b/.test(q))return true;
+  const words=q.replace(/[^a-z0-9$ ]+/g," ").split(/\s+/).filter(Boolean);
+  return words.some(w=>DEMO_VOCAB.indexOf(w)>=0)
+      || DEMO_VOCAB.some(v=>v.length>3&&words.some(w=>w.length>3&&(w.indexOf(v)===0||v.indexOf(w)===0)));
+}
+/* ================= CATEGORIES — TAKE THEM THERE, SPEAK IN DEPTH =========
+   A question about any of the six categories lands the visitor on that
+   exact area and Aria speaks about it in more depth: Trade is this demo
+   itself (she brings you back to the Dashboard, its home); the other
+   five live in the Additional vaults row at the bottom of the page —
+   she scrolls that box into view, lights it solid green, and speaks
+   the longer description while it is lit. */
+const CATEGORY_INFO={
+  trade:{name:"Uno Trade",text:"Uno Trade is the vault built for tradesmen and contractors — and it is the demo you are standing in right now. Everything starts with the client: open one and you get their whole ledger. Walk a survey once, dictating, with proof pins dropped on the floor plan; drag symbols on a drawing and the takeoff prices itself into the estimate; when the client accepts, the deposit lands and the estimate flips into a project with the invoice already open. Service calls will not close without both audio and video proof, calls are answered on your office number and filed to the record, and your team, GPS, payroll, files and reports all live in the same vault. Name any section in the menu and I will take you straight into it."},
+  design:{name:"Uno Design",text:"Uno Design is the standalone vault for the design side — not a corner of Trade. Architects by specialty and engineers by discipline each get their own sections, with their own drawings, their own legends and their own contacts, so a design practice runs its whole book the way Trade runs a contractor's. Drawings, revisions and project records stay with the client they belong to, and the same talk-to-it Aria runs through all of it — dictate, ask, and it is done. It is relevant for architects, engineers, interior designers and design firms."},
+  command:{name:"Uno Command",text:"Uno Command is all of Uno Vault plus the large-portfolio layer. Instead of one client at a time, you drill down through a whole portfolio — sites, buildings, departments — and everything rolls up to the top: balances, projects, service and proof across every location, with permissions set for each level. It is built for hospitals, universities, school districts, building owners, facility managers and large general contractors — anywhere the work is spread across more places than one person can hold in their head."},
+  wrench:{name:"Uno Wrench",text:"Uno Wrench is the vault built for mechanics and the shops they work in. Vehicles and equipment, bays, work orders, parts and proof — all on the one record, so the history of a truck or a machine is never in somebody's notebook. The same talk-to-it Aria you have here runs it: dictate the work order, ask for the history, file the photo proof from the bay. It is relevant for auto, truck and bus shops, heavy equipment, marine and aviation."},
+  civic:{name:"Uno Civic",text:"Uno Civic is the vault for towns and the departments that run them. Records, assets, crews and work, department by department, all under the town's one vault — with permissions set for each department, so fire sees fire's records, police see police's, and public works sees its own, while the town keeps the whole picture. It is relevant for towns and municipalities, fire, police and public works."},
+  fleet:{name:"Uno Fleet",text:"Uno Fleet is the vault for work that never sits still. Calls, drivers and trucks are tracked on the phones your people already carry — GPS during scheduled work hours — and every job, photo and proof files itself back to the one record, so dispatch, the driver and the customer are all looking at the same truth. It is relevant for tow, roadside assistance, auto glass fleets and mobile service fleets."}
+};
+function demoCategoryFor(q){
+  /* audience words count too — "what do hospitals use?" is a Command
+     question — but a plain section question still wins its own section
+     unless a category is actually named or its audience is the subject. */
+  if(/\buno fleet\b|\bfleet(s)?\b.*\b(vault|category|module)\b|tow(ing)?\b|roadside|auto glass fleet|mobile service fleet/.test(q))return"fleet";
+  if(/\buno civic\b|\bcivic\b|municipal|towns?\b.*\b(vault|department)|\bfire\b.*\bdepartment|\bpolice\b|public works/.test(q))return"civic";
+  if(/\buno wrench\b|\bwrench\b|mechanic|auto (shop|repair)|truck shop|bus shop|heavy equipment|\bmarine\b|aviation/.test(q))return"wrench";
+  if(/\buno command\b|\bcommand\b|portfolio|hospitals?|universit(y|ies)|school district|facility manager|building owner|large (gc|general contractor)/.test(q))return"command";
+  if(/\buno design\b|\bdesign\b.*\b(vault|firm|category|module)|architect|interior designer|design firm/.test(q))return"design";
+  if(/\buno trade\b|tradesman|tradesmen|\btrade\b.*\b(vault|category|module|demo)/.test(q))return"trade";
+  if(/\bengineers?\b/.test(q)&&/\b(design|architect|firm|vault|category)/.test(q))return"design";
+  if(/\bfleets?\b/.test(q))return"fleet";
+  return null;
+}
 function askAnswer(raw){
   const q=String(raw||"").toLowerCase().trim();
+  /* 1 — a category question: take them to that exact area and speak
+     about it in depth (handled in askAria via r.cat). */
+  const cat=demoCategoryFor(q);
+  if(cat)return{text:CATEGORY_INFO[cat].text,clip:null,cat:cat};
+  /* 2 — "explain this / what is this screen": this section, in depth. */
   if(/\bexplain\b|what am i looking at|what is this|what'?s this|this section|this page|this screen/.test(q)
      &&!/explain (salesforce|hubspot|dynamics)/.test(q)){
     const c=askCurated(q);
     return c&&q.length>26?c:askSectionAnswer();
   }
-  /* Explicit commands still run — outside the showcase. Mid-tour a
-     question never yanks the screen somewhere else. */
+  /* 3 — greetings get a demo-framed hello (recorded clip exists). */
+  if(/^(hi|hello|hey|good (morning|afternoon|evening))\b/.test(q)&&q.length<60)
+    return{text:"Hey! I'm Aria, the Uno Vault owl. Ask me anything about Uno Vault or what's in this demo — any section, any category — and I'll take you there and talk you through it. You can also tell me to fill something in, or say \u201ctake me to\u201d anywhere in the vault.",clip:"answer-hello"};
+  /* 4 — explicit demo commands still run — outside the showcase.
+     Mid-tour a question never yanks the screen somewhere else. */
   if(!window.__showcaseActive&&typeof voiceCommand==="function"){
     const vc=voiceCommand(raw); if(vc)return vc;
   }
+  /* 5 — curated section answers (each with its recorded clip). */
   const c=askCurated(q); if(c)return c;
-  if(!window.__showcaseActive){
-    const r=botAnswer(raw);
-    if(r&&r.clip!=="answer-help")return r;
+  /* 6 — the wider demo brain (processors, industries, trial, Uno View,
+     money, proof…) — but only for questions that are actually about
+     the demo. Its generic fallback ("answer-help") is not an answer. */
+  if(isDemoScope(q)){
+    if(!window.__showcaseActive){
+      const r=botAnswer(raw);
+      if(r&&r.clip!=="answer-help")return r;
+    }
+    return askSectionAnswer();
   }
-  return askSectionAnswer();
+  /* 7 — anything else: polite redirect back to the demo, spoken. */
+  return{text:ARIA_REDIRECT,clip:null,redirect:true};
 }
 /* ---- she doesn't just answer — she brings you to the section the answer
    lives in and lights it up. Ask her from the main page (or anywhere
@@ -7671,11 +7741,14 @@ function askAnswer(raw){
    her voice is the answer, not two clips fighting. ---- */
 const ASK_NAV_KEY={client:"clients"};   /* every other ARIA_QA key IS its view */
 const ASK_NAV_CLIP={"answer-proof":"service","answer-voice":"sync",
-  "answer-money":"home","answer-walk":"walks","showcase-legends":"drawing"};
+  "answer-money":"home","answer-walk":"walks","showcase-legends":"drawing",
+  "tour-unoview":"unoview","showcase-unoview":"unoview",
+  "showcase-keepcrm-v2":"keepcrm","showcase-keepcrm":"keepcrm",
+  "tour-pricing":"pricing","tour-projects":"projects","tour-pm":"projects"};
 let askNavMute=false, askHotEl=null;
 const _guideShowAsk=guideShow;
 guideShow=function(){ if(askNavMute)return; return _guideShowAsk.apply(null,arguments); };
-function askHotClear(){ if(askHotEl){askHotEl.classList.remove("show-hot"); askHotEl=null} }
+function askHotClear(){ if(askHotEl){askHotEl.classList.remove("show-hot"); askHotEl=null} if(typeof askCatClear==="function")askCatClear() }
 function askHotLight(){
   askHotClear();
   const root=$("#view-root");
@@ -7692,6 +7765,132 @@ function askTakeTo(dest){
   setNavHot(dest);   /* narration rule: the section she is talking about is the lit one */
   askHotLight();
 }
+/* ================= TALK-BACK — SHE ALWAYS SPEAKS THE ANSWER =========
+   John (Dec 22): tap to talk to Aria and she TALKS BACK — a spoken
+   answer, never text only — and he authorized wiring his CloudOne / AI
+   engines behind it. Order of engines for every answer:
+     1. CloudOne live voice, IF a bridge endpoint is configured in
+        window.ARIA_TALKBACK.endpoint below. The endpoint is a small
+        hosted bridge that holds the CloudOne credentials server-side
+        and returns {audioUrl} (or an audio blob) for {text}; NO key
+        ever lives in this page. Empty by default on this static demo.
+     2. Her recorded clip, when the answer is one of the pre-recorded
+        ones (curated / section / category clips) — her real voice,
+        words matching the clip.
+     3. The device voice (speechSynthesis) speaking the EXACT answer
+        text — this is what makes free-form answers, voice-command
+        results, category deep-dives and the out-of-scope redirect
+        spoken instead of silent. (The old rule — no clip, no voice —
+        is exactly why Talk felt like she wasn't answering.)
+   However she speaks, finish() runs exactly once, when she stops. */
+window.ARIA_TALKBACK=window.ARIA_TALKBACK||{provider:"cloudone-ready",endpoint:""};
+let ariaTTSUtter=null, ariaTTSTimer=null;
+function ariaTalkCancel(){
+  if(ariaTTSTimer){clearTimeout(ariaTTSTimer);ariaTTSTimer=null}
+  ariaTTSUtter=null;
+  try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
+  const card=document.getElementById("aria-card"); if(card)card.classList.remove("speaking");
+}
+function ariaSpeakTTS(text,onDone){
+  let done=false; const finish=()=>{if(done)return;done=true;
+    if(ariaTTSTimer){clearTimeout(ariaTTSTimer);ariaTTSTimer=null}
+    ariaTTSUtter=null;
+    const card=document.getElementById("aria-card"); if(card)card.classList.remove("speaking");
+    if(onDone)onDone()};
+  if(!("speechSynthesis" in window)){setTimeout(finish,1200);return}
+  try{speechSynthesis.cancel()}catch(e){}
+  const speak=()=>{
+    if(done)return;
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US"; u.rate=1; u.pitch=1.05;
+    try{
+      const vs=speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang||""));
+      const pick=vs.find(v=>/aria|jenny|samantha|zira|google us english/i.test(v.name))||vs.find(v=>/female|samantha|zira/i.test(v.name))||vs[0];
+      if(pick)u.voice=pick;
+    }catch(e){}
+    ariaTTSUtter=u;
+    u.onend=finish; u.onerror=finish;
+    const card=document.getElementById("aria-card"); if(card)card.classList.add("speaking");
+    /* safety: some engines never fire onend for long text */
+    ariaTTSTimer=setTimeout(finish,Math.min(90000,4000+text.length*95));
+    try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){finish()}
+  };
+  if(speechSynthesis.getVoices().length)speak();
+  else{
+    let waited=false;
+    const onV=()=>{if(waited)return;waited=true;
+      try{speechSynthesis.removeEventListener("voiceschanged",onV)}catch(e){}
+      speak()};
+    try{speechSynthesis.addEventListener("voiceschanged",onV)}catch(e){}
+    setTimeout(onV,450);   /* voices never arrived — speak with the default */
+  }
+}
+function ariaSpeakAnswer(r,onDone){
+  let done=false; const finish=()=>{if(done)return;done=true;if(onDone)onDone()};
+  const text=String((r&&r.text)||"");
+  const clip=r&&r.clip;
+  /* 1 — CloudOne bridge, when configured */
+  const ep=window.ARIA_TALKBACK&&window.ARIA_TALKBACK.endpoint;
+  if(ep){
+    try{
+      fetch(ep,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({text:text,scope:"uno-vault-demo"})})
+      .then(res=>{if(!res.ok)throw new Error("bridge");const ct=res.headers.get("content-type")||"";
+        return ct.indexOf("json")>=0?res.json().then(j=>j.audioUrl||null):res.blob().then(b=>URL.createObjectURL(b))})
+      .then(url=>{if(done)return;
+        if(!url)throw new Error("no-audio");
+        const a=$("#aria-audio"); if(!a)throw new Error("no-player");
+        const oe=()=>{cleanup();finish()}, orr=()=>{cleanup();ariaSpeakTTS(text,finish)};
+        const cleanup=()=>{a.removeEventListener("ended",oe);a.removeEventListener("error",orr)};
+        askCleanup=cleanup;
+        a.addEventListener("ended",oe); a.addEventListener("error",orr);
+        ariaClip="cloudone-live"; a.pause(); a.src=url; a.muted=false; a.volume=1;
+        const pr=a.play(); if(pr&&pr.catch)pr.catch(()=>{cleanup();ariaSpeakTTS(text,finish)});
+      })
+      .catch(()=>{if(!done)ariaSpeakClipOrTTS()});
+      return;
+    }catch(e){/* fall through to clip / device voice */}
+  }
+  ariaSpeakClipOrTTS();
+  function ariaSpeakClipOrTTS(){
+    if(done)return;
+    /* 2 — her recorded clip, with device-voice fallback if it can't play */
+    if(clip){
+      const a=$("#aria-audio");
+      if(a){
+        const onEnd=()=>{if(ariaClip===clip){cleanup();finish()}};
+        const onErr=()=>{cleanup();ariaSpeakTTS(text,finish)};
+        const safety=setTimeout(()=>{cleanup();finish()},60000);
+        const cleanup=()=>{clearTimeout(safety);
+          a.removeEventListener("ended",onEnd);a.removeEventListener("error",onErr)};
+        askCleanup=cleanup;
+        a.addEventListener("ended",onEnd); a.addEventListener("error",onErr);
+        playAria(clip);
+        return;
+      }
+    }
+    /* 3 — device voice speaks the exact answer text */
+    ariaSpeakTTS(text,finish);
+  }
+}
+let askCatEl=null;
+function askCatClear(){ if(askCatEl){askCatEl.classList.remove("cat-hot"); askCatEl=null} }
+function askTakeToCategory(cat){
+  if(cat==="trade"){
+    /* Trade IS this demo — its home is the Dashboard at the top. */
+    askNavMute=true; try{ go({view:"home"}) }catch(e){} askNavMute=false;
+    setNavHot("home");
+    window.scrollTo({top:0,behavior:"smooth"});
+    askStatus("🦉 Taking you to Uno Trade — here's your answer…");
+    return;
+  }
+  const box=document.querySelector('#cat5 .cat-box[data-cat="'+cat+'"]');
+  if(!box)return;
+  askCatClear();
+  box.classList.add("cat-hot"); askCatEl=box;
+  askStatus("🦉 Taking you to "+(CATEGORY_INFO[cat]?CATEGORY_INFO[cat].name:cat)+" — here's your answer…");
+  setTimeout(()=>{ if(document.contains(box))box.scrollIntoView({block:"center",behavior:"smooth"}) },60);
+}
 function askAria(raw,viaTalk){
   const text=String(raw||"").trim(); if(!text)return;
   openGuide(); audioUnlocked=true;
@@ -7704,12 +7903,13 @@ function askAria(raw,viaTalk){
   /* The answer belongs to a section: bring the visitor to it and light
      the area while she talks the answer back — released in finish(). */
   let tookTo=null;
-  if(!window.__showcaseActive){
+  if(!window.__showcaseActive&&r.cat){askTakeToCategory(r.cat);tookTo=r.cat}
+  else if(!window.__showcaseActive){
     const dest=r.key?(ASK_NAV_KEY[r.key]||r.key):(r.clip?ASK_NAV_CLIP[r.clip]:null);
     if(dest&&TITLES[dest]&&dest!==route.view){askTakeTo(dest);tookTo=dest}
   }
   if(route.view!==viewBefore)ariaHold=null;  /* she took you somewhere — no going back */
-  if(tookTo)askStatus("🦉 Taking you to "+(TITLES[tookTo]||tookTo)+" — here's your answer…");
+  if(tookTo&&!r.cat)askStatus("🦉 Taking you to "+(TITLES[tookTo]||tookTo)+" — here's your answer…");
   setTimeout(()=>{
     botBubble("Aria",r.text); logLine("Guide",r.text);
     const finish=()=>{askBusy=false;askCleanup=null;askHotClear();  /* answer satisfied — the light lets go, you stay in the section */
@@ -7717,16 +7917,10 @@ function askAria(raw,viaTalk){
         askStatus(ariaHold.kind==="showcase"?"▶ Back to the tour…":"▶ Picking it back up…");
         scheduleResume(1200);
       }else askChrome()};
-    if(!r.clip){setTimeout(finish,2600);return}
-    const a=$("#aria-audio");
-    playAria(r.clip);
-    const onEnd=()=>{if(ariaClip===r.clip){cleanup();finish()}};
-    const onErr=()=>{cleanup();finish()};
-    const safety=setTimeout(()=>{cleanup();finish()},60000);
-    const cleanup=()=>{clearTimeout(safety);
-      a.removeEventListener("ended",onEnd);a.removeEventListener("error",onErr)};
-    askCleanup=cleanup;
-    a.addEventListener("ended",onEnd); a.addEventListener("error",onErr);
+    /* She TALKS BACK, every time: recorded clip when the answer has
+       one, the CloudOne bridge when configured, otherwise the device
+       voice speaking the exact answer text. Never text-only. */
+    ariaSpeakAnswer(r,finish);
     if(r.action==="kb"){const log=$("#bot-log");const b=document.createElement("button");
       b.type="button";b.className="btn btn-ghost small";b.textContent="🖥 Show me the screen";
       b.addEventListener("click",()=>showScreen(r.pid,0));log.appendChild(b);
@@ -8259,7 +8453,11 @@ document.addEventListener("DOMContentLoaded",()=>{
      her listening (askListen's own toggle). */
   talk.addEventListener("click",function(){
     try{
-      if(window.__showcaseActive){var sp=document.getElementById("show-pause");if(sp){sp.click();return}}
+      /* Even mid-showcase, a tap on Talk means TALK TO HER: askListen()
+         pauses the tour on the exact second, listens, answers out loud
+         and then resumes it. (This button used to just pause/resume the
+         showcase and swallow the tap, so Talk felt dead — she never
+         listened and never answered.) */
       if(audio&&!audio.paused&&!audio.ended){if(typeof stopAria==="function")stopAria();card.classList.remove("speaking")}
       if(guide&&guide.classList.contains("hidden")&&typeof openGuide==="function")openGuide();
       var b=document.getElementById("bot-talk-btn"); if(b)b.click();
@@ -10014,6 +10212,11 @@ if(window.MutationObserver){
       box.querySelectorAll("a.cat-mail-addr").forEach(function(a){
         a.addEventListener("click",function(e){e.stopPropagation()});
       });
+      /* The box's own handlers must never see a click or key press that
+         lands on the email link (or any link/button inside the box):
+         Enter/Space on a focused link has to activate the mailto, not
+         re-trigger Aria's description. */
+      var onLink=function(e){return !!(e.target&&e.target.closest&&e.target.closest("a,button,input,select,textarea"))};
       box.addEventListener("mouseenter",function(){
         hot();
         if(window.__showcaseActive)return;
@@ -10029,8 +10232,9 @@ if(window.MutationObserver){
         timer=setTimeout(function(){describe(key)},260);
       });
       box.addEventListener("blur",function(){clearTimeout(timer);cold()});
-      box.addEventListener("click",function(){hot();describe(key)});
+      box.addEventListener("click",function(e){if(onLink(e))return;hot();describe(key)});
       box.addEventListener("keydown",function(e){
+        if(onLink(e))return;
         if(e.key==="Enter"||e.key===" "){e.preventDefault();hot();describe(key)}
       });
     });
