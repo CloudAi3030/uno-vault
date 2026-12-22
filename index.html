@@ -9699,8 +9699,8 @@ function renderTrialSuccess(t){
   <div class="toolbar" style="margin-top:.8rem"><a class="btn btn-primary" href="${mailtoHref(t.email,em)}">✉ Send my welcome email</a><button type="button" class="btn btn-ghost" id="ts-copy-em">Copy email text</button></div>
   <h4 style="margin:1.1rem 0 .5rem;font-size:.98rem">Team notifications — fired by this completed signup</h4>
   <p class="small dim" style="margin:0 0 .6rem;max-width:56ch">Because the signup <strong>completed</strong> — both verification steps passed — the team gets told, two ways. A started form, a partial step, or a failed try fires nothing.</p>
-  <div class="email-card"><div class="em-h"><strong>✉ Notification email</strong> · to team@unovault.ai<br /><strong>Subject:</strong> ${esc(teamEm.subject)}</div><div class="email-body">${esc(teamEm.body)}</div></div>
-  <div class="toolbar" style="margin-top:.6rem"><a class="btn btn-primary small" href="${mailtoHref("team@unovault.ai",teamEm)}">✉ Send the team notification</a></div>
+  <div class="email-card"><div class="em-h"><strong>✉ Notification email</strong> · to johnd@tel-one.com<br /><strong>Subject:</strong> ${esc(teamEm.subject)}</div><div class="email-body">${esc(teamEm.body)}</div></div>
+  <div class="toolbar" style="margin-top:.6rem"><a class="btn btn-primary small" href="${mailtoHref("johnd@tel-one.com",teamEm)}">✉ Send the team notification</a></div>
   <div style="margin-top:.7rem">${johnWhatsAppCard(t,"signup")}</div>
   <p class="small dim" style="margin:.8rem 0 0">Reminder emails ride the same timer: day 7 — “halfway, here's what you haven't tried”; day 13 — “tomorrow's your last day.” Each one states what day of the trial you're on, carries this same personal link, and ends ready to sign up now.</p>`);
   $("#ts-copy").onclick=e=>copyText(link,e.target);
