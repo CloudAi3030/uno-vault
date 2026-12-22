@@ -8173,7 +8173,6 @@ function trialInitials(n){return String(n||"?").trim().split(/\s+/).slice(0,2).m
 function fmtDate(iso){const d=new Date(iso);return d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})+" · "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
 function trialClientId(t){let h=0;for(let i=0;i<t.slug.length;i++)h=(h*31+t.slug.charCodeAt(i))>>>0;return 100000+(h%800000)}
 function copyText(txt,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent="Copied ✓";setTimeout(()=>{btn.textContent=o},1600)}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(done);else done()}
-function trialSpeak(text){try{if(!("speechSynthesis" in window))return;const u=new SpeechSynthesisUtterance(text);const vs=speechSynthesis.getVoices();const v=vs.find(x=>/^en[-_]US/i.test(x.lang)&&/female|zira|samantha|jenny|aria/i.test(x.name))||vs.find(x=>/^en[-_]US/i.test(x.lang))||vs[0];if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- reminder emails: day 1 welcome, day 7 halfway, day 13 last day ---------- */
 function trialUntried(t){const m=[];if(!t.missions.client)m.push("add your first client");if(!t.missions.estimate)m.push("build an estimate by voice");if(!t.missions.talk)m.push("talk to Aria instead of typing");return m}
@@ -8433,15 +8432,16 @@ function activateTrial(t){
   TRIAL_BASE={clients:new Set(CLIENTS.map(c=>c.id)),estimates:new Set(ESTIMATES.map(e=>e.id))};
   const tc=$("#trial-chip");if(tc)tc.textContent="FREE TRIAL · DAY "+Math.min(trialDay(t),14)+" OF 14 · NO CARD";
   renderTrialBanner();syncTrialCta();render();
-  /* Aria greets them by company name — her words carry the name, so this
-     one line is spoken live; the fixed lines stay on her recorded clips. */
+  /* The guide text greets them by company name on screen; Aria's voice
+     plays her recorded clips — the generic trial-greet for the normal case,
+     and the fixed day-left clips when the trial is almost over. */
   const d=trialDay(t),left=daysLeft(t);
   const greet="Welcome to "+t.company+"'s vault, "+firstName(t.name)+". This is day "+Math.min(d,14)+" of your 14-day free trial. Everything you put in here saves to your page — play, pause, come back, and it's all still here.";
   let greeted=false;
   const doGreet=()=>{if(greeted)return;greeted=true;
     if(left===2&&d<=14){setGuide("Two days left",greet+" Two days left — want me to keep your vault? Everything you put in it carries straight over.","",null);playAria("trial-2days")}
     else if(left<=1&&d<=14){setGuide(d>14?"Your trial has ended":"Tomorrow's your last day",greet+" Tomorrow's your last day — want me to keep your vault? Everything you put in it carries straight over.","",null);playAria("trial-1day")}
-    else{setGuide("Welcome — "+t.company,greet,"",null);trialSpeak(greet)}};
+    else{setGuide("Welcome — "+t.company,greet,"",null);playAria("trial-greet")}};
   document.addEventListener("pointerdown",function h(){doGreet();document.removeEventListener("pointerdown",h)});
   setTimeout(doGreet,1200);
   const capT=$("#aria-card-cap-title"),capX=$("#aria-card-cap-text");
