@@ -1383,6 +1383,34 @@ body.tour-live .aria-voice-row{display:none !important}
 .trial-admin-row{display:flex;gap:.8rem;align-items:flex-start;padding:.75rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .trial-admin-row:last-child{border-bottom:0}
 .hot-badge{background:#d64541;color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.05em;border-radius:99px;padding:.14rem .55rem;text-transform:uppercase}
+/* ============ per-field dictation mics ============
+   A small mic sits at the right end of every fillable field (text-like
+   inputs + textareas) so the field can be dictated instead of typed.
+   The shared helper script at the end of the body wraps each field in
+   .mic-wrap so the button rides inside the field without touching any
+   existing layout. C1 look: dark navy button, gold mic glyph. */
+.mic-wrap{position:relative;display:block}
+.mic-field{padding-right:2.2rem !important}
+.mic-dict{position:absolute;right:.34rem;top:50%;transform:translateY(-50%);width:1.62rem;height:1.62rem;border-radius:999px;border:1px solid rgba(201,162,75,.6);background:#10283f;color:#e6cb85;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer;z-index:4;flex:none;-webkit-tap-highlight-color:transparent}
+.mic-dict svg{width:.92rem;height:.92rem;fill:currentColor;display:block;pointer-events:none}
+.mic-dict:hover{border-color:#e6cb85;background:#16324f}
+.mic-dict:focus-visible{outline:2px solid #e6cb85;outline-offset:1px}
+.mic-wrap.ta .mic-dict{top:.4rem;transform:none}
+.mic-wrap.has-kbd .mic-dict{right:2.62rem}
+#vault-search.mic-field{padding-right:4.7rem !important}
+.mic-dict.listening{background:#2ca01c;border-color:#2ca01c;color:#fff;animation:mic-dict-pulse 1.15s ease-in-out infinite}
+.mic-wrap.listening .mic-field{outline:2px solid #2ca01c;outline-offset:0;border-color:#2ca01c}
+@keyframes mic-dict-pulse{0%,100%{box-shadow:0 0 0 0 rgba(44,160,28,.45)}55%{box-shadow:0 0 0 7px rgba(44,160,28,0)}}
+@media (prefers-reduced-motion:reduce){.mic-dict.listening{animation:none}}
+.mic-note{position:absolute;left:0;bottom:calc(100% + .35rem);z-index:60;background:#10283f;color:#fff;border:1px solid rgba(201,162,75,.6);border-radius:8px;padding:.45rem .6rem;font-size:.78rem;line-height:1.35;max-width:min(19rem,80vw);box-shadow:0 8px 20px rgba(0,0,0,.28)}
+/* First dictation tap asks first: a plain note that the browser's own
+   speech service does the transcribing, before any recognition starts. */
+.mic-consent{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(8,14,20,.45);padding:1rem}
+.mic-consent.open{display:flex}
+.mic-consent-card{background:var(--surface);color:var(--text);border:1px solid var(--border);border-top:3px solid #c9a24b;border-radius:12px;max-width:24rem;width:100%;padding:1rem 1.1rem;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.mic-consent-card strong{font-size:.98rem}
+.mic-consent-card p{font-size:.86rem;line-height:1.5;margin:.5rem 0 .85rem;color:var(--dim)}
+.mic-consent-row{display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -8460,6 +8488,201 @@ function trialInit(){
   ["bot-talk-btn","aria-card-talk","aria-bar-talk"].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener("click",()=>trialCompleteMission("talk"))});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",trialInit);else trialInit();
+</script>
+<script>
+/* =============== per-field dictation mics ===============
+   One shared helper: every fillable field (text-like inputs and
+   textareas, everywhere in the app — dashboard forms, Settings,
+   search boxes, Aria's message boxes, and the free-trial signup in
+   both its self-serve and Aria-guided modes) gets a small mic at its
+   right end. Tap it and the field is dictated with the browser's
+   built-in speech recognition; the transcript lands in the field and
+   the normal input/change events fire, so drafts, validation and
+   live filters see it exactly as if it had been typed. A
+   MutationObserver covers fields rendered later (overlays, signup
+   steps, detail views), and each field is marked so it never gets
+   two mics. Selects don't take dictation and are left alone, and
+   password fields never get a mic — credentials are always typed,
+   never spoken to a recognition service. The first mic tap on the
+   page explains that the browser's own speech service does the
+   transcribing and asks before anything is heard. Aria's own talk
+   buttons and recorded clips are untouched. */
+(function(){
+"use strict";
+/* Credential fields are never dictated: password inputs get no mic, so a
+   spoken password can never be sent to a speech-recognition service. */
+var TYPES={text:1,email:1,tel:1,search:1,url:1,number:1};
+var MIC_PATH="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.5a7.5 7.5 0 0 0 6.75 7.46V21h1.5v-2.54A7.5 7.5 0 0 0 19.5 11.5H18z";
+function eligible(el){
+  if(!el||el.nodeType!==1)return false;
+  if(el.dataset&&el.dataset.micDone)return false;
+  if(el.disabled||el.readOnly)return false;
+  if(el.classList&&(el.classList.contains("visually-hidden")||el.classList.contains("hidden")))return false;
+  if(el.tagName==="TEXTAREA")return true;
+  if(el.tagName!=="INPUT")return false;
+  var t=(el.getAttribute("type")||"text").toLowerCase();
+  return !!TYPES[t];
+}
+function addMic(el){
+  el.dataset.micDone="1";
+  var parent=el.parentNode; if(!parent)return;
+  var wrap=document.createElement("span");
+  wrap.className="mic-wrap"+(el.tagName==="TEXTAREA"?" ta":"");
+  /* If the field is a flex child that grows (search rows, Aria's
+     message boxes), the wrapper takes over its flex role so widths
+     and layout stay exactly as they were. */
+  try{
+    var pd=getComputedStyle(parent).display;
+    if(pd==="flex"||pd==="inline-flex"){
+      var cs=getComputedStyle(el);
+      if(cs.flexGrow&&cs.flexGrow!=="0"){
+        wrap.style.flex=cs.flexGrow+" "+cs.flexShrink+" "+cs.flexBasis;
+        if(cs.minWidth)wrap.style.minWidth=cs.minWidth;
+        if(cs.maxWidth&&cs.maxWidth!=="none")wrap.style.maxWidth=cs.maxWidth;
+      }
+    }
+  }catch(e){}
+  if(el.id==="vault-search")wrap.classList.add("has-kbd");
+  parent.insertBefore(wrap,el);
+  wrap.appendChild(el);
+  el.classList.add("mic-field");
+  var btn=document.createElement("button");
+  btn.type="button";
+  btn.className="mic-dict";
+  btn.setAttribute("aria-label","Dictate this field");
+  btn.setAttribute("aria-pressed","false");
+  btn.title="Dictate this field";
+  btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+MIC_PATH+'"/></svg>';
+  btn.addEventListener("mousedown",function(e){e.preventDefault()});
+  btn.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();toggleDictation(el,wrap,btn)});
+  wrap.appendChild(btn);
+}
+function scan(root){
+  if(!root||root.nodeType!==1)return;
+  if(eligible(root))addMic(root);
+  if(!root.querySelectorAll)return;
+  var list=root.querySelectorAll("input,textarea");
+  for(var i=0;i<list.length;i++)if(eligible(list[i]))addMic(list[i]);
+}
+/* ---- dictation ---- */
+var active=null;
+function fire(field,what){
+  try{field.dispatchEvent(new Event(what,{bubbles:true}))}catch(e){}
+}
+function applyText(s){
+  var said=s.final+s.interim;
+  var sepB=s.before&&said&&!/\s$/.test(s.before)?" ":"";
+  var sepA=s.after&&said&&!/^\s/.test(s.after)?" ":"";
+  s.field.value=s.before+sepB+said+sepA+s.after;
+  var pos=(s.before+sepB+said).length;
+  try{s.field.setSelectionRange(pos,pos)}catch(e){}
+  fire(s.field,"input");
+}
+function endSession(s){
+  if(!s||s.done)return; s.done=true;
+  if(active===s)active=null;
+  s.wrap.classList.remove("listening");
+  s.btn.classList.remove("listening");
+  s.btn.setAttribute("aria-pressed","false");
+  if(s.field.value!==s.startValue)fire(s.field,"change");
+}
+function stopActive(){
+  if(!active)return;
+  var s=active;
+  try{s.rec.stop()}catch(e){}
+  endSession(s);
+}
+function note(wrap,msg){
+  if(typeof showToast==="function"){try{showToast(msg);return}catch(e){}}
+  var old=wrap.querySelector(".mic-note"); if(old)old.remove();
+  var n=document.createElement("span");
+  n.className="mic-note"; n.setAttribute("role","status"); n.textContent=msg;
+  wrap.appendChild(n);
+  setTimeout(function(){if(n.parentNode)n.remove()},4200);
+}
+/* First tap on any mic, the person is told — before anything is heard —
+   that the browser's own speech service does the transcribing (in Chrome
+   the audio is processed on Google's servers, in Safari on Apple's), and
+   nothing is dictated until they agree. The yes is kept for this session
+   only; nothing is stored. */
+var micConsented=false, micPending=null;
+function ensureConsent(){
+  if(document.getElementById("mic-consent"))return;
+  var d=document.createElement("div");
+  d.className="mic-consent"; d.id="mic-consent";
+  d.setAttribute("role","dialog"); d.setAttribute("aria-label","About dictation");
+  d.innerHTML='<div class="mic-consent-card"><strong>Dictate this field?</strong>'
+    +'<p>Dictation uses your browser\u2019s built-in speech service \u2014 in Chrome your voice is processed on Google\u2019s servers, in Safari on Apple\u2019s. What you say lands only in this field, and password fields never get a mic, so credentials are always typed.</p>'
+    +'<div class="mic-consent-row"><button type="button" class="btn btn-ghost small" data-mc="no">Not now</button>'
+    +'<button type="button" class="btn btn-primary small" data-mc="yes">Use dictation</button></div></div>';
+  d.addEventListener("click",function(e){
+    var b=e.target&&e.target.closest?e.target.closest("[data-mc]"):null;
+    if(!b&&e.target!==d)return;
+    var yes=!!b&&b.getAttribute("data-mc")==="yes";
+    d.classList.remove("open");
+    var p=micPending; micPending=null;
+    if(yes){micConsented=true; if(p)startDictation(p.field,p.wrap,p.btn)}
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&d.classList.contains("open")){d.classList.remove("open");micPending=null}
+  });
+  document.body.appendChild(d);
+}
+function toggleDictation(field,wrap,btn){
+  if(active&&active.field===field){stopActive();return}
+  if(active)stopActive();
+  if(!micConsented){
+    micPending={field:field,wrap:wrap,btn:btn};
+    ensureConsent();
+    document.getElementById("mic-consent").classList.add("open");
+    return;
+  }
+  startDictation(field,wrap,btn);
+}
+function startDictation(field,wrap,btn){
+  var Ctor=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Ctor){note(wrap,"Dictation isn't available in this browser — type the field instead.");return}
+  var rec;
+  try{rec=new Ctor()}catch(e){note(wrap,"Dictation isn't available in this browser — type the field instead.");return}
+  var startValue=field.value||"";
+  var s0=(typeof field.selectionStart==="number")?field.selectionStart:startValue.length;
+  var s1=(typeof field.selectionEnd==="number")?field.selectionEnd:s0;
+  var s={rec:rec,field:field,wrap:wrap,btn:btn,startValue:startValue,
+    before:startValue.slice(0,s0),after:startValue.slice(s1),final:"",interim:"",done:false,denied:false};
+  active=s;
+  wrap.classList.add("listening"); btn.classList.add("listening");
+  btn.setAttribute("aria-pressed","true");
+  rec.lang="en-US"; rec.interimResults=true; rec.continuous=true; rec.maxAlternatives=1;
+  rec.onresult=function(ev){
+    var fin="",inter="";
+    for(var i=ev.resultIndex;i<ev.results.length;i++){
+      var r=ev.results[i];
+      if(r.isFinal)fin+=r[0].transcript; else inter+=r[0].transcript;
+    }
+    if(fin)s.final+=fin;
+    s.interim=inter;
+    applyText(s);
+  };
+  rec.onerror=function(ev){
+    if(ev&&(ev.error==="not-allowed"||ev.error==="service-not-allowed"||ev.error==="audio-capture"))s.denied=true;
+    endSession(s);
+    if(s.denied)note(wrap,"The mic is blocked in this view — type the field, or tap the 🎙 key on your keyboard.");
+  };
+  rec.onend=function(){endSession(s)};
+  try{rec.start()}catch(e){endSession(s);note(wrap,"Dictation isn't available in this browser — type the field instead.")}
+}
+scan(document.body);
+if(window.MutationObserver){
+  var mo=new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++){
+      var m=muts[i];
+      if(m.type==="attributes"){if(eligible(m.target))addMic(m.target)}
+      else for(var j=0;j<m.addedNodes.length;j++)scan(m.addedNodes[j]);
+    }
+  });
+  mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["disabled","readonly"]});
+}
+})();
 </script>
 
 <script>
