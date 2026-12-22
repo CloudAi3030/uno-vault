@@ -737,12 +737,12 @@ body.tour-live #guide-text{overflow-wrap:break-word}
   body{font-size:14px}
   .shell{flex-direction:column}
   .sidenav{flex:none;width:100%;border-right:none;border-bottom:1px solid var(--border);max-height:19dvh}
-  .sidenav nav{display:flex;flex-wrap:wrap;gap:.2rem;padding:.4rem .45rem .5rem;overflow:visible}
-  .nav-group{flex:0 0 100%;padding:.45rem .3rem .05rem;font-size:.62rem}
+  .sidenav nav{display:flex;flex-wrap:wrap;gap:.2rem;padding:.3rem .45rem .35rem;overflow:visible}
+  .nav-group{flex:0 0 100%;padding:.35rem .3rem .05rem;font-size:.62rem}
   .nav-item{display:inline-flex;width:auto;padding:.32rem .55rem;min-height:2rem;font-size:.82rem;gap:.35rem}
   .nav-item .ic{width:1rem}
   main{padding:0 .7rem 5rem}
-  .view-title{font-size:1.08rem;padding:.55rem 0 .4rem}
+  .view-title{font-size:1.08rem;padding:.3rem 0 .25rem}
   .topbar-in{padding:.4rem .55rem;gap:.4rem;flex-wrap:wrap}
   .brand img{height:32px}
   .brand{font-size:.98rem;padding:0}
@@ -1284,7 +1284,7 @@ body.tour-live .aria-voice-row{display:none !important}
   /* Phone: the strip runs compact — title only, smaller thumbs, no sub-line —
      so it takes the least vertical room and its first thumbnails sit clear
      above Aria's fixed card at load; the dashboard keeps the rest. */
-  .chapters{padding:.4rem .55rem .45rem;margin:-.2rem 0 .7rem}
+  .chapters{padding:.4rem .55rem .45rem;margin:-.7rem 0 .7rem}
   .chapters-h{margin-bottom:.3rem}
   .chapters-h strong{font-size:.84rem}
   .chapters-h .ch-hint{display:none}
@@ -1336,10 +1336,11 @@ body.tour-live .aria-voice-row{display:none !important}
   .topbar-in .searchbox{flex:1 1 calc(100% - 166px);min-width:0}
   .trial-cta{order:4;padding:.32rem .6rem}
 }
-.trial-banner{display:flex;flex-wrap:wrap;gap:.45rem .9rem;align-items:center;background:#0a0a0c;color:#fff;border:1px solid var(--gold);border-radius:10px;padding:.5rem .85rem;margin:0 0 .85rem;font-size:.87rem}
+.trial-banner{display:flex;flex-wrap:wrap;gap:.45rem .9rem;align-items:center;justify-content:center;text-align:center;background:#0a0a0c;color:#fff;border:none;border-bottom:1px solid var(--gold);border-radius:0;padding:.5rem .85rem;margin:0;font-size:.87rem;width:100%;flex:none;position:relative;z-index:41}
 .trial-banner.hidden{display:none}
 .trial-banner strong{color:var(--gold-bright)}
-.trial-banner .tb-prog{flex:1 1 110px;min-width:90px;height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.trial-banner .tb-prog{flex:1 1 110px;min-width:90px;max-width:220px;height:6px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+@media(max-width:640px){.trial-banner{font-size:.76rem;line-height:1.25;padding:.24rem .6rem}}
 .trial-banner .tb-prog i{display:block;height:100%;background:var(--uno-green);border-radius:99px}
 .trial-banner .btn{flex:none}
 .trial-ava{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#171106;font-weight:800;font-size:.8rem;flex:none}
@@ -1380,6 +1381,11 @@ body.tour-live .aria-voice-row{display:none !important}
 
 <!-- ================= THE VAULT (app) ================= -->
 <div id="app-screen">
+  <!-- Free-trial banner: first element on the page, above the header.
+       Default text is the FREE TRIAL · DAY 1 OF 14 · NO CARD strip;
+       renderTrialBanner() replaces it with the personalized countdown
+       (company name, day count, progress) on a prospect's trial page. -->
+  <div id="trial-banner" class="trial-banner" role="status"><span><strong>FREE TRIAL</strong> · DAY 1 OF 14 · NO CARD</span></div>
   <header class="topbar">
     <div class="topbar-in">
       <button type="button" class="brand" id="brand-home" aria-label="Uno Trade dashboard">
@@ -1428,7 +1434,6 @@ body.tour-live .aria-voice-row{display:none !important}
         </div>
         <div class="chap-rail" id="chap-rail" role="list"></div>
       </section>
-      <div id="trial-banner" class="trial-banner hidden" role="status"></div>
       <div id="view-root"></div>
     </main>
   </div>
