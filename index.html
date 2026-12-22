@@ -8167,14 +8167,16 @@ const TS_STEPS=[
  {key:"company",label:"Company",clip:"trial-su-2",prompt:"And what's your company called? That's the name that goes on your vault, your estimates and your invoices.",ph:"e.g. Miller Electric LLC",type:"text",req:1},
  {key:"trade",label:"Trade / category",clip:"trial-su-3",prompt:"What trade are you in? Pick the one that fits best — it sets up your whole vault: your symbols, your folders, your words.",type:"select",req:1},
  {key:"email",label:"Email",clip:"trial-su-4",prompt:"What's the best email for you? Your personal trial link goes there — and your trial reminders, so you always know what day you're on.",ph:"name@company.com",type:"email",req:1},
- {key:"mobile",label:"Mobile",clip:"trial-su-5",prompt:"And your mobile number — that's how your trial check-ins reach you.",ph:"(555) 014-2200",type:"tel"},
+ {key:"main",label:"Main number",clip:"trial-su-8",prompt:"What's your company's main number — the office line your clients call? That one is required, and it goes right on your vault.",ph:"(555) 014-2100",type:"tel",req:1},
+ {key:"mobile",label:"Mobile",clip:"trial-su-5",prompt:"And your mobile number — that's how your trial check-ins reach you.",ph:"(555) 014-2200",type:"tel",req:1},
+ {key:"website",label:"Website",clip:"trial-su-7",prompt:"And what's your company website? It goes on your vault and your estimates, so clients can find you.",ph:"www.yourcompany.com",type:"text"},
  {key:"team",label:"Team size",clip:"trial-su-6",prompt:"Last one. How big is your team — just you, or a whole crew?",type:"teamselect",req:1}];
 const TEAM_SIZES=["Just me","2–5","6–15","16–50","50+"];
 let tsState={mode:"self",step:0,draft:{trade:"security_lv_av",team:"Just me"}};
 function tsFieldHTML(st){
   if(st.type==="select")return `<select class="input" id="ts-f-${st.key}">${MODELS.map(m=>`<option value="${m.key}" ${tsState.draft.trade===m.key?"selected":""}>${esc(m.name)}</option>`).join("")}</select>`;
   if(st.type==="teamselect")return `<select class="input" id="ts-f-${st.key}">${TEAM_SIZES.map(x=>`<option ${tsState.draft.team===x?"selected":""}>${x}</option>`).join("")}</select>`;
-  return `<input class="input" id="ts-f-${st.key}" type="${st.type}" placeholder="${esc(st.ph||"")}" value="${esc(tsState.draft[st.key]||"")}" autocomplete="${st.key==="email"?"email":st.key==="mobile"?"tel":st.key==="name"?"name":"organization"}" />`;
+  return `<input class="input" id="ts-f-${st.key}" type="${st.type}" placeholder="${esc(st.ph||"")}" value="${esc(tsState.draft[st.key]||"")}" autocomplete="${st.key==="email"?"email":st.key==="mobile"||st.key==="main"?"tel":st.key==="name"?"name":st.key==="website"?"url":"organization"}" />`;
 }
 function tsReadDraft(){TS_STEPS.forEach(st=>{const el=$("#ts-f-"+st.key);if(el)tsState.draft[st.key]=el.value})}
 function renderSignup(){
@@ -8216,6 +8218,8 @@ function tsValidateStep(st){
   if(st.key==="name"&&!v)return "Aria needs your name for the account — it's the name on your profile chip.";
   if(st.key==="company"&&!v)return "Your company name goes on the vault — it's also the name in your personal trial link.";
   if(st.key==="email"&&!/.+@.+\..+/.test(v))return "That email doesn't look complete — your personal trial link and your day-count reminders go there.";
+  if(st.key==="main"&&!v)return "Your main number is required — the signup can't be completed without it. It's your company's office line, and it goes right on your vault.";
+  if(st.key==="mobile"&&!v)return "A mobile number is required — the signup can't be completed without it. It's how your trial check-ins and reminders reach you.";
   return "";
 }
 function openTrialSignup(guided){
@@ -8228,7 +8232,7 @@ function submitTrial(){
   const d=tsState.draft;
   let slug=slugify(d.company),base=slug,n=2;
   while(TRIALS.some(t=>t.slug===slug)){slug=base+"-"+n;n++}
-  const t={id:Date.now(),slug,name:String(d.name||"").trim(),company:String(d.company||"").trim(),trade:d.trade||"general",email:String(d.email||"").trim(),mobile:String(d.mobile||"").trim(),team:d.team||"Just me",startedAt:new Date().toISOString(),lastOpened:new Date().toISOString(),opens:1,missions:{client:false,estimate:false,talk:false},addedClients:[],addedEstimates:[],invite:null,kept:false};
+  const t={id:Date.now(),slug,name:String(d.name||"").trim(),company:String(d.company||"").trim(),trade:d.trade||"general",email:String(d.email||"").trim(),main:String(d.main||"").trim(),mobile:String(d.mobile||"").trim(),website:String(d.website||"").trim(),team:d.team||"Just me",startedAt:new Date().toISOString(),lastOpened:new Date().toISOString(),opens:1,missions:{client:false,estimate:false,talk:false},addedClients:[],addedEstimates:[],invite:null,kept:false};
   TRIALS.push(t);saveTrials();
   renderTrialSuccess(t);
   audioUnlocked=true;playAria("trial-su-done");
@@ -8266,7 +8270,7 @@ function renderTrialsAdmin(){
   <p class="small dim" style="margin:0">Every trial signup, newest first. <strong>Hot</strong> = opened their page 4+ times or finished 2+ of Aria's missions — those are the ones to call.</p>
   ${rows.length?rows.map(t=>{const d=trialDay(t),left=daysLeft(t),hot=t.opens>=4||missionCount(t)>=2;
     return `<div class="trial-admin-row"><div class="grow" style="min-width:230px"><strong>${esc(t.company)}</strong> ${hot?`<span class="hot-badge">🔥 Hot</span>`:""} ${t.kept?chip("green","Kept their vault"):""}<br />
-    <span class="small dim">${esc(t.name)} · ${esc(t.email)}${t.mobile?" · "+esc(t.mobile):""} · ${esc(modelByKey(t.trade).name)} · team ${esc(t.team||"—")}</span><br />
+    <span class="small dim">${esc(t.name)} · ${esc(t.email)}${t.main?" · main "+esc(t.main):""}${t.mobile?" · "+esc(t.mobile):""}${t.website?" · "+esc(t.website):""} · ${esc(modelByKey(t.trade).name)} · team ${esc(t.team||"—")}</span><br />
     <span class="small">Started ${fmtDate(t.startedAt)} · <strong>Day ${Math.min(d,14)} of 14</strong> · ${d>14?"trial ended":left===0?"last day":left+" day"+(left===1?"":"s")+" left"} · last opened ${fmtDate(t.lastOpened)} · ${t.opens} open${t.opens===1?"":"s"} · missions ${missionCount(t)}/3</span><br />
     <span class="small dim">Their link: <code>${esc(trialLink(t))}</code></span></div>
     <div class="toolbar" style="gap:.35rem"><button type="button" class="btn btn-ghost small" data-temail="1" data-slug="${esc(t.slug)}">Day 1 email</button><button type="button" class="btn ${d>=7?"btn-primary":"btn-ghost"} small" data-temail="7" data-slug="${esc(t.slug)}">Day 7${d>=7?" · due":""}</button><button type="button" class="btn ${d>=13?"btn-primary":"btn-ghost"} small" data-temail="13" data-slug="${esc(t.slug)}">Day 13${d>=13?" · due":""}</button></div></div>`}).join("")
