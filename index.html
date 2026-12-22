@@ -1427,6 +1427,24 @@ body.tour-live .aria-voice-row{display:none !important}
 .demo-code-note .dcn-code{font-size:1.45rem;font-weight:800;letter-spacing:.18em;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.3rem .6rem;flex:none}
 .demo-code-note .dcn-txt{font-size:.85rem;line-height:1.45;color:var(--dim);flex:1;min-width:220px}
 .demo-code-note .dcn-txt strong{color:var(--text)}
+/* ---------- login security: passkeys, second-step choice, alerts, lockout, trusted device ---------- */
+.sec-cards{display:grid;gap:.55rem;margin:.2rem 0 .4rem}
+@media(min-width:560px){.sec-cards{grid-template-columns:1fr 1fr}}
+.sec-card{border:1px solid var(--border);border-radius:10px;padding:.75rem .85rem;background:var(--surface);text-align:left;display:flex;gap:.65rem;align-items:flex-start;width:100%;min-height:3.4rem}
+.sec-card:hover{border-color:var(--accent)}
+.sec-card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sec-card .sec-ic{font-size:1.3rem;line-height:1.25;flex:none}
+.sec-card strong{display:block;font-size:.95rem}
+.sec-card small{color:var(--dim);display:block;margin-top:.15rem;line-height:1.45}
+.trust-row{display:flex;gap:.55rem;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:.65rem .8rem;font-size:.88rem;background:var(--surface)}
+.trust-row input{width:1.05rem;height:1.05rem;margin-top:.15rem;accent-color:var(--accent);flex:none}
+.pk-box{display:flex;gap:.8rem;align-items:flex-start;flex-wrap:wrap;background:var(--surface2);border:1px dashed var(--gold-deep);border-radius:10px;padding:.7rem .85rem}
+.pk-box .pk-ic{font-size:1.5rem;line-height:1.2;flex:none}
+.pk-box .pk-txt{font-size:.88rem;line-height:1.5;color:var(--dim);flex:1;min-width:220px}
+.pk-box .pk-txt strong{color:var(--text)}
+.alert-cards{display:grid;gap:.6rem;margin-top:.6rem;text-align:left}
+.sec-list{margin:.35rem 0 0;padding-left:1.1rem;display:grid;gap:.22rem;font-size:.86rem;color:var(--dim)}
+.sec-list strong{color:var(--text)}
 /* Aria's talk button while she is LISTENING — the flashing state from
    the Option B rendition John picked ("the one on the right with the
    listening"): the emblem stays on the button, lit brighter, and the
@@ -8557,7 +8575,7 @@ function trialUntried(t){const m=[];if(!t.missions.client)m.push("add your first
 function trialEmail(t,kind){
   const link=trialLink(t),fn=firstName(t.name);
   if(kind===1)return{subject:"Day 1 of 14 — your Uno Vault trial is live, "+t.company,body:
-"Hi "+fn+",\n\nYour Uno Vault free trial starts today — this is day 1 of 14, and no card is on file.\n\nThis link is yours alone — "+t.company+"'s own trial page:\n"+link+"\n\nOpen it any time: everything you enter is saved on your page, so you can play, pause, and pick up right where you left off. Aria greets you by company name and walks you through your first three missions."+(t.username?"\n\nYour sign-in: username "+t.username+" — plus the password you created. Your page asks for both before it opens. Forgot either one? The sign-in page runs the two-code rule: email code first, then text code.":"")+"\n\nReady to make it permanent? Sign up now:\n"+TRIAL_SITE+"\n\n— Aria, for Uno Vault\nEveryone needs a vault."};
+"Hi "+fn+",\n\nYour Uno Vault free trial starts today — this is day 1 of 14, and no card is on file.\n\nThis link is yours alone — "+t.company+"'s own trial page:\n"+link+"\n\nOpen it any time: everything you enter is saved on your page, so you can play, pause, and pick up right where you left off. Aria greets you by company name and walks you through your first three missions."+(t.username?"\n\nYour sign-in: username "+t.username+" — plus the password you created. Your page asks for both before it opens, and a new device runs both verification steps. Forgot either one? The sign-in page runs the two-step rule: email code first, then your second step — text code or authenticator app.":"")+"\n\nReady to make it permanent? Sign up now:\n"+TRIAL_SITE+"\n\n— Aria, for Uno Vault\nEveryone needs a vault."};
   if(kind===7){const un=trialUntried(t);return{subject:"Day 7 of 14 — you're halfway, "+t.company,body:
 "Hi "+fn+",\n\nYou're on day 7 of your 14-day Uno Vault trial — halfway there.\n\nYour personal trial page:\n"+link+"\n"+(un.length?"\nHere's what you haven't tried yet:\n"+un.map(u=>"• "+u).join("\n")+"\n\nEach one takes about a minute, and Aria walks you through it.":"\nYou've finished all three of Aria's missions — you've run a real piece of your business inside the vault.")+"\n\nReady to sign up now? Everything you entered carries straight into your real account — nothing re-typed:\n"+TRIAL_SITE+"\n\n— Aria, for Uno Vault"}};
   return{subject:"Day 13 of 14 — tomorrow's your last day, "+t.company,body:
@@ -8589,7 +8607,7 @@ const TS_STEPS=[
  {key:"team",label:"Team size",clip:"trial-su-6",prompt:"How big is your team — just you, or a whole crew?",type:"teamselect",req:1},
  {key:"username",label:"Choose a username",clip:null,prompt:"Now your account login — every trial gets one. Pick a username: at least 4 characters, letters and numbers. You'll sign in with it every time you come back to your page.",ph:"e.g. dana.miller",type:"text",req:1},
  {key:"password",label:"Create a password",clip:null,prompt:"And a password — at least 8 characters. Type this one: passwords never get a dictation mic, and yours is never shown anywhere, not even to Global Admin.",ph:"8+ characters",type:"password",req:1},
- {key:"password2",label:"Confirm password",clip:null,prompt:"Once more, exactly the same, so we know it's the password you meant. After this, I send a code to your email, then one to your mobile — both have to pass before your vault opens.",ph:"Repeat your password",type:"password",req:1}];
+ {key:"password2",label:"Confirm password",clip:null,prompt:"Once more, exactly the same, so we know it's the password you meant. After this, I send a code to your email, then you pick your second step — a text code or an authenticator app. Both have to pass, and then I'll offer you a passkey before your vault opens.",ph:"Repeat your password",type:"password",req:1}];
 const TEAM_SIZES=["Just me","2–5","6–15","16–50","50+"];
 /* Trial signup trade list: John's order — Security-Low Voltage first,
    then General / Electrical / Plumbing / HVAC Contractor. MEP and the
@@ -8661,57 +8679,203 @@ function openTrialSignup(guided){
   if(guided){audioUnlocked=true;playAria(TS_STEPS[0].clip)}
 }
 /* ---------- trial accounts: forced username + password, then EMAIL MFA,
-   then TEXT MFA — both must pass, in that order, before a trial exists.
+   then a SECOND STEP the owner picks — TEXT code or AUTHENTICATOR app —
+   both steps must pass, in that order, before a trial exists. Then a
+   passkey (Face ID / fingerprint) is offered before the vault opens.
    This page is static, so it cannot send a real email or text: each code
    is a fresh per-signup random shown in a clearly labeled on-screen demo
    notice, and becomes a real emailed / texted code when the hosted
-   backend lands. Wrong code = error, no advance; resend retires the old
-   code. The welcome email fires the moment both codes pass (see
+   backend lands. Codes expire in 10 minutes and work once; resend
+   retires the old code; wrong tries count toward the lockout. The
+   welcome email fires the moment both codes pass (see
    renderTrialSuccess). Passwords live only on the trial record in this
    browser and are NEVER shown in the Global Admin trials view. ------- */
 let tsMfa=null;
 function demoCode(){return String(Math.floor(100000+Math.random()*900000))}
 function codeDigits(v){return String(v||"").replace(/\D/g,"")}
-function codeNoticeHTML(code,channel,dest){
-  return `<div class="demo-code-note" role="status"><span class="dcn-code">${esc(code.slice(0,3))} ${esc(code.slice(3))}</span><span class="dcn-txt"><strong>Demo code</strong> — on the live system this arrives by ${channel} at ${esc(dest)}. This demo page can't send real email or texts yet, so the code is shown here to walk the flow end to end.</span></div>`;
+/* ---------- login security rules (demo + trial only) ----------
+   Codes live 10 minutes and work ONCE; resending rotates the code and
+   retires the old one. Five wrong tries in a row (password or code)
+   locks sign-in for a 5-minute cooldown and prepares an owner alert.
+   The second step is the owner's pick: a text code or an authenticator
+   app code — the email code always comes first. A trusted device may
+   skip the second step; a new device always gets both steps. Every
+   successful sign-in prepares an email + text alert to the owner.
+   Passkeys (Face ID / fingerprint) are offered at signup and sign-in:
+   WebAuthn where the browser supports it, a clearly labeled demo
+   stand-in ceremony on this static page. An open trial vault signs
+   itself out after 15 minutes idle. */
+const CODE_TTL_MS=10*60*1000, LOCK_MS=5*60*1000, MAX_TRIES=5, IDLE_MS=15*60*1000;
+function newCode(){return {v:demoCode(),exp:Date.now()+CODE_TTL_MS,used:false,prev:null}}
+function rotateCode(o){const n=newCode();if(o)n.prev=o.v;return n}
+function fmtMS(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+let CODE_TIMER=null;
+function startCodeCountdown(){
+  if(CODE_TIMER)clearInterval(CODE_TIMER);
+  const tick=()=>{const el=document.getElementById("dcn-exp");if(!el){if(CODE_TIMER)clearInterval(CODE_TIMER);CODE_TIMER=null;return}
+    const left=+el.dataset.exp-Date.now();
+    el.textContent=left<=0?"This code has expired — resend for a fresh one.":("Expires in "+fmtMS(left)+" · single-use — it works once, then it's dead.");};
+  tick();CODE_TIMER=setInterval(tick,500);
 }
+/* Returns {ok:true} or {err:"…"}; "wrong" is returned bare so each flow
+   can count the try toward its lockout in its own words. */
+function checkCode(input,o){
+  if(!o)return {err:"No code is active right now — resend for a fresh one."};
+  if(o.used)return {err:"That code already did its job — codes work once only. Resend for a fresh code."};
+  if(Date.now()>o.exp)return {err:"That code expired — codes live for 10 minutes. Resend for a fresh one."};
+  const v=codeDigits(input);
+  if(o.prev&&v===o.prev)return {err:"That was the previous code — resending retired it. Use the fresh code shown now."};
+  if(v!==o.v)return {err:"wrong"};
+  o.used=true;return {ok:true};
+}
+function codeNoticeHTML(o,channel,dest,authMode){
+  const code=o?o.v:"------";
+  const txt=authMode
+    ?`<strong>Demo authenticator code</strong> — on the live system you open your authenticator app (Microsoft Authenticator or similar) and type the 6-digit code it shows for Uno Vault; nothing travels by text, so there is no SIM-swap to hijack. This demo can't pair a real app yet, so the current code is shown here. <strong id="dcn-exp" data-exp="${o?o.exp:0}"></strong>`
+    :`<strong>Demo code</strong> — on the live system this arrives by ${channel} at ${esc(dest)}. This demo page can't send real email or texts yet, so the code is shown here to walk the flow end to end. <strong id="dcn-exp" data-exp="${o?o.exp:0}"></strong>`;
+  return `<div class="demo-code-note" role="status"><span class="dcn-code">${esc(code.slice(0,3))} ${esc(code.slice(3))}</span><span class="dcn-txt">${txt}</span></div>`;
+}
+function authSetupHTML(secret){
+  if(!secret)return "";
+  return `<p class="small dim" style="margin:.55rem 0 0">First time with an authenticator? Add Uno Vault in the app with this setup key (demo stand-in — the live system pairs by QR code): <strong class="mono">${esc(secret)}</strong></p>`;
+}
+function secondMethodChoiceHTML(mobile){
+  return `<div class="sec-cards" role="group" aria-label="Choose how your second code reaches you">
+  <button type="button" class="sec-card" data-method="text"><span class="sec-ic" aria-hidden="true">💬</span><span><strong>Text message</strong><small>A 6-digit code texted to your mobile ${esc(mobile||"")} — expires in 10 minutes, works once.</small></span></button>
+  <button type="button" class="sec-card" data-method="auth"><span class="sec-ic" aria-hidden="true">🔐</span><span><strong>Authenticator app</strong><small>Microsoft Authenticator or similar. The code never travels by text, so a SIM swap can't steal it.</small></span></button></div>`;
+}
+function passkeySupportLine(){
+  const ok=!!(window.PublicKeyCredential&&navigator.credentials&&window.isSecureContext);
+  return ok
+    ?"Your browser supports WebAuthn passkeys — on the live system the next step opens Face ID / fingerprint. This static demo runs the stand-in ceremony instead: no real credential is created or stored here."
+    :"This browser isn't offering WebAuthn here, so the demo stand-in stands in for the Face ID / fingerprint prompt — on the live system, a supporting browser opens the real one.";
+}
+function secState(t){if(!t.sec||typeof t.sec!=="object")t.sec={fails:0,lockedUntil:0};return t.sec}
+function lockLeftMs(t){return Math.max(0,(secState(t).lockedUntil||0)-Date.now())}
+/* Count one wrong try against a trial account. Returns true when that
+   try trips the lockout (cooldown starts, counter resets). */
+function noteFail(t){const s=secState(t);s.fails=(s.fails||0)+1;if(s.fails>=MAX_TRIES){s.lockedUntil=Date.now()+LOCK_MS;s.fails=0;saveTrials();return true}saveTrials();return false}
+function clearFails(t){const s=secState(t);s.fails=0;if(lockLeftMs(t)<=0)s.lockedUntil=0;saveTrials()}
+/* ---------- sign-in & lockout alerts: prepared on every sign-in, in the
+   same ready-to-send style as the trial reminder emails ---------- */
+function alertMsgs(t,kind,how){
+  const when=new Date().toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+  const link=trialLink(t);
+  if(kind==="locked")return{
+    email:{subject:"Security alert — sign-in locked on "+t.company+"'s Uno Vault",body:"Hi "+firstName(t.name)+",\n\nSign-in to "+t.company+"'s Uno Vault trial was just locked for "+(LOCK_MS/60000)+" minutes after "+MAX_TRIES+" wrong tries in a row (password or code).\n\nWhen: "+when+"\nYour page: "+link+"\n\nIf that was you, wait out the cooldown and sign in again. If it wasn't you, your password and codes are still required for every sign-in — and a password reset takes both codes again, email first, then your second step. Nothing was opened.\n\n— Aria, for Uno Vault\nEveryone needs a vault."},
+    text:{body:"Uno Vault security alert: sign-in to "+t.company+"'s vault was locked for "+(LOCK_MS/60000)+" min after repeated wrong tries. If that wasn't you, no entry was made — every sign-in still needs your password and both codes."}};
+  return{
+    email:{subject:"New sign-in to your vault — "+t.company,body:"Hi "+firstName(t.name)+",\n\nYour vault was just signed in to.\n\nWhen: "+when+"\nHow: "+how+"\nYour page: "+link+"\n\nWe prepare this alert on every successful sign-in. If this was you, there's nothing to do.\n\nIf it wasn't you: reset your password from the sign-in page — a reset takes both codes again, email code first, then your second step. There is no shorter way in.\n\n— Aria, for Uno Vault\nEveryone needs a vault."},
+    text:{body:"Uno Vault: new sign-in to "+t.company+"'s vault just now ("+how+"). If that wasn't you, reset your password from your trial sign-in page — it takes both codes again."}};
+}
+function alertCardsHTML(t,kind,how){
+  const a=alertMsgs(t,kind,how);
+  const smsHref="sms:"+codeDigits(t.mobile)+"?&body="+encodeURIComponent(a.text.body);
+  return `<div class="alert-cards">
+  <div class="email-card"><div class="em-h"><strong>✉ Email alert</strong> · to ${esc(t.email)}<br /><strong>Subject:</strong> ${esc(a.email.subject)}</div><div class="email-body">${esc(a.email.body)}</div></div>
+  <div class="toolbar"><a class="btn btn-primary small" href="${mailtoHref(t.email,a.email)}">✉ Send the email alert</a></div>
+  <div class="email-card"><div class="em-h"><strong>💬 Text alert</strong> · to ${esc(t.mobile||"")}</div><div class="email-body">${esc(a.text.body)}</div></div>
+  <div class="toolbar"><a class="btn btn-primary small" href="${smsHref}">💬 Send the text alert</a><button type="button" class="btn btn-ghost small" data-copy-alert="${esc(a.text.body)}">Copy text</button></div>
+  </div>`;
+}
+function wireAlertCards(scope){
+  $$( (scope||"")+" [data-copy-alert]").forEach(b=>b.onclick=e=>copyText(b.dataset.copyAlert,e.target));
+}
+/* ---------- trusted devices ("Remember this device") ---------- */
+const TRUST_KEY="uno-vault-trusted-devices-v1";
+function trustMap(){try{return JSON.parse(localStorage.getItem(TRUST_KEY))||{}}catch(e){return{}}}
+function isTrusted(t){const m=trustMap();return !!(t&&t.trustedToken&&m[t.slug]===t.trustedToken)}
+function trustThisDevice(t){const tok="d"+Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36);t.trustedToken=tok;const m=trustMap();m[t.slug]=tok;try{localStorage.setItem(TRUST_KEY,JSON.stringify(m))}catch(e){}saveTrials()}
 function submitTrial(){
   /* The form (username + password included) is complete — but no trial
      exists yet. Email code first. */
-  tsMfa={stage:"email",emailCode:demoCode(),textCode:null};
+  tsMfa={stage:"email",emailCode:newCode(),secondCode:null,secondMethod:null,authSecret:null,fails:0,lockedUntil:0};
+  tsState.passkeyEnrolled=false;
   renderMfa();
+}
+function renderMfaLocked(){
+  const d=tsState.draft,m=tsMfa;if(!m)return;
+  const left=Math.max(0,m.lockedUntil-Date.now());
+  const fakeT={name:d.name,company:d.company,email:d.email,mobile:d.mobile,slug:slugify(d.company)};
+  trialOverlay(`
+  <div style="font-size:1.6rem" aria-hidden="true">🔒</div>
+  <h3 style="margin:.25rem 0 .35rem;font-size:1.08rem">Locked — too many wrong codes</h3>
+  <p class="dim" style="margin:0 0 .6rem;max-width:56ch">Five wrong tries in a row locks verification for <strong>${LOCK_MS/60000} minutes</strong> — about <strong>${fmtMS(left)}</strong> left. That's deliberate: it's what stops someone grinding codes against your account. An alert to the account owner is prepared below, the same as on sign-in lockouts.</p>
+  ${alertCardsHTML(fakeT,"locked")}
+  <div class="toolbar" style="margin-top:.8rem"><button type="button" class="btn btn-primary" id="mfa-locked-retry">Try again</button></div>
+  <p class="small dim" style="margin:.7rem 0 0">Demo note: the alerts above are ready-to-send stand-ins — this page can't send real email or texts yet.</p>
+  `,"Verification locked","Cooldown running · owner alert prepared");
+  wireAlertCards();
+  $("#mfa-locked-retry").onclick=()=>{if(Date.now()<m.lockedUntil){renderMfaLocked();return}m.stage="email";m.emailCode=newCode();renderMfa("Cooldown over — a fresh email code is ready. The old one is dead.",true)};
 }
 function renderMfa(msg,ok){
   const d=tsState.draft,m=tsMfa;if(!m)return;
-  const emailStage=m.stage==="email";
-  const code=emailStage?m.emailCode:m.textCode;
-  trialOverlay(`
-  <div class="ts-dots" aria-hidden="true"><i class="on"></i><i class="${emailStage?"":"on"}"></i></div>
-  <h3 style="margin:.1rem 0 .35rem;font-size:1.08rem">${emailStage?"Step 1 of 2 — check your email":"Step 2 of 2 — now check your texts"}</h3>
+  if(m.lockedUntil&&Date.now()<m.lockedUntil){renderMfaLocked();return}
+  const emailStage=m.stage==="email", choiceStage=m.stage==="choice";
+  const authMode=m.secondMethod==="auth";
+  const code=emailStage?m.emailCode:m.secondCode;
+  const step2Done=!emailStage;
+  let body="";
+  if(choiceStage){
+    body=`
+  <div class="ts-dots" aria-hidden="true"><i class="on"></i><i></i></div>
+  <h3 style="margin:.1rem 0 .35rem;font-size:1.08rem">Step 2 of 2 — pick your second step</h3>
+  <p class="dim" style="margin:0 0 .8rem;max-width:56ch">Email verified ✓ — one step left, and this one is <strong>your choice</strong>. A text code is familiar; an authenticator app code never travels by text, so a SIM swap can't steal it. Either way the code expires in 10 minutes and works once.</p>
+  ${secondMethodChoiceHTML(d.mobile)}
+  <p class="note ${ok?"note-ok":"note-err"} ${msg?"":"hidden"}" role="alert" style="margin:.4rem 0">${esc(msg||"")}</p>
+  <p class="small dim" style="margin:.7rem 0 0">Both steps have to pass — there is no way around either one, and no trial exists until they do.</p>`;
+  }else{
+    body=`
+  <div class="ts-dots" aria-hidden="true"><i class="on"></i><i class="${step2Done?"on":""}"></i></div>
+  <h3 style="margin:.1rem 0 .35rem;font-size:1.08rem">${emailStage?"Step 1 of 2 — check your email":(authMode?"Step 2 of 2 — open your authenticator app":"Step 2 of 2 — now check your texts")}</h3>
   <p class="dim" style="margin:0 0 .8rem;max-width:56ch">${emailStage
-    ?`Almost there, ${esc(firstName(d.name))}. Your username and password are set — now prove the email is yours. Enter the 6-digit code for <strong>${esc(d.email)}</strong>. Email first, then a text code; both have to pass before your trial opens.`
-    :`Email verified ✓ — one code left. Enter the 6-digit code texted to your mobile <strong>${esc(d.mobile)}</strong>. Pass this one and your vault opens, your personal link is created, and your welcome email goes out.`}</p>
-  ${codeNoticeHTML(code,emailStage?"email":"text message",emailStage?d.email:d.mobile)}
-  <div class="ts-step cur" style="margin-top:.8rem"><label class="lbl" for="mfa-code">${emailStage?"Email code":"Text code"}</label>
+    ?`Almost there, ${esc(firstName(d.name))}. Your username and password are set — now prove the email is yours. Enter the 6-digit code for <strong>${esc(d.email)}</strong>. Email first, then your choice of second step; both have to pass before your trial opens.`
+    :`Email verified ✓ — one code left. Enter the 6-digit code ${authMode?"shown in your authenticator app for Uno Vault":`texted to your mobile <strong>${esc(d.mobile)}</strong>`}. Pass this one and you'll be offered a passkey — then your vault opens, your personal link is created, and your welcome email goes out.`}</p>
+  ${codeNoticeHTML(code,emailStage?"email":"text message",emailStage?d.email:d.mobile,authMode)}
+  ${!emailStage&&authMode?authSetupHTML(m.authSecret):""}
+  <div class="ts-step cur" style="margin-top:.8rem"><label class="lbl" for="mfa-code">${emailStage?"Email code":(authMode?"Authenticator code":"Text code")}</label>
   <input class="input" id="mfa-code" data-nomic="1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="6-digit code" style="letter-spacing:.25em;font-size:1.05rem" /></div>
   <p class="note ${ok?"note-ok":"note-err"} ${msg?"":"hidden"}" role="alert" style="margin:.4rem 0">${esc(msg||"")}</p>
-  <div class="toolbar" style="margin-top:.6rem"><button type="button" class="btn btn-primary" id="mfa-verify">${emailStage?"Verify email code →":"Verify text code — open my vault →"}</button><button type="button" class="btn btn-ghost" id="mfa-resend">Resend code</button></div>
-  <p class="small dim" style="margin:.7rem 0 0">Wrong code, no entry — there is no way around either code, and no trial exists until both pass.</p>
-  `,"Verify it's you — two codes, in order","Email code first · then text code · both must pass");
+  <div class="toolbar" style="margin-top:.6rem"><button type="button" class="btn btn-primary" id="mfa-verify">${emailStage?"Verify email code →":"Verify code — almost there →"}</button><button type="button" class="btn btn-ghost" id="mfa-resend">Resend code</button>${!emailStage?`<button type="button" class="btn btn-ghost" id="mfa-switch">Use a different method</button>`:""}</div>
+  <p class="small dim" style="margin:.7rem 0 0">Wrong code, no entry — and wrong tries count: ${MAX_TRIES} in a row locks verification for ${LOCK_MS/60000} minutes and alerts the account owner.</p>`;
+  }
+  trialOverlay(body,"Verify it's you — two steps, in order","Email code first · then text or authenticator · both must pass");
+  if(choiceStage){
+    $$("#trial-slot [data-method]").forEach(b=>b.onclick=()=>{m.secondMethod=b.dataset.method;m.secondCode=newCode();m.authSecret=m.secondMethod==="auth"?("UV-"+demoCode()):null;m.stage="second";renderMfa()});
+    return;
+  }
+  startCodeCountdown();
   const inp=$("#mfa-code");if(inp)inp.focus();
   $("#mfa-verify").onclick=()=>{
-    if(codeDigits(inp.value)!==code){renderMfa("That code doesn't match the one for "+(emailStage?"your email":"your mobile")+" — check it and try again, or resend for a fresh code.");return}
-    if(emailStage){tsMfa.stage="text";tsMfa.textCode=demoCode();renderMfa()}
-    else finishSignup();
+    const r=checkCode(inp.value,code);
+    if(!r.ok){
+      if(r.err==="wrong"){m.fails=(m.fails||0)+1;
+        if(m.fails>=MAX_TRIES){m.lockedUntil=Date.now()+LOCK_MS;m.fails=0;renderMfaLocked();return}
+        renderMfa("That code doesn't match — check it and try again, or resend for a fresh code. "+(MAX_TRIES-m.fails)+" tries left before a "+(LOCK_MS/60000)+"-minute lockout.");return}
+      renderMfa(r.err);return}
+    if(emailStage){m.stage="choice";renderMfa()}
+    else renderPasskeyOffer();
   };
-  $("#mfa-resend").onclick=()=>{if(emailStage)tsMfa.emailCode=demoCode();else tsMfa.textCode=demoCode();renderMfa("Fresh code issued — the previous one no longer works.",true)};
+  $("#mfa-resend").onclick=()=>{if(emailStage)m.emailCode=rotateCode(m.emailCode);else m.secondCode=rotateCode(m.secondCode);renderMfa("Fresh code issued — the previous one no longer works, and this one expires in 10 minutes.",true)};
+  const sw=$("#mfa-switch");if(sw)sw.onclick=()=>{m.secondCode=null;m.secondMethod=null;m.stage="choice";renderMfa()};
   if(inp)inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#mfa-verify").click()}});
+}
+/* ---------- passkey offer: the last thing before a new vault opens ---------- */
+function renderPasskeyOffer(){
+  const d=tsState.draft;
+  trialOverlay(`
+  <div class="pk-box"><span class="pk-ic" aria-hidden="true">🔑</span><span class="pk-txt"><strong>Add a passkey — the strongest way in.</strong><br />Both codes passed ✓. A passkey signs you in with Face ID or your fingerprint instead of a password — nothing to phish, nothing to forget. ${esc(passkeySupportLine())}</span></div>
+  <div class="toolbar" style="margin-top:.85rem"><button type="button" class="btn btn-primary" id="pk-create">Create my passkey (demo)</button><button type="button" class="btn btn-ghost" id="pk-skip">Skip for now</button></div>
+  <p class="small dim" style="margin:.7rem 0 0">Skip it and you're still protected by password + both steps — and you'll be offered a passkey again at sign-in. Passwords and codes never get a dictation button, here or anywhere.</p>
+  `,"One more thing — your passkey","Face ID / fingerprint · offered at signup and at sign-in");
+  $("#pk-create").onclick=()=>{tsState.passkeyEnrolled=true;finishSignup()};
+  $("#pk-skip").onclick=()=>{tsState.passkeyEnrolled=false;finishSignup()};
 }
 function finishSignup(){
   const d=tsState.draft;
   let slug=slugify(d.company),base=slug,n=2;
   while(TRIALS.some(t=>t.slug===slug)){slug=base+"-"+n;n++}
-  const t={id:Date.now(),slug,name:String(d.name||"").trim(),company:String(d.company||"").trim(),trade:d.trade||"general",email:String(d.email||"").trim(),main:String(d.main||"").trim(),mobile:String(d.mobile||"").trim(),website:String(d.website||"").trim(),team:d.team||"Just me",username:String(d.username||"").trim(),password:String(d.password||""),verified:true,startedAt:new Date().toISOString(),lastOpened:new Date().toISOString(),opens:1,missions:{client:false,estimate:false,talk:false},addedClients:[],addedEstimates:[],addedProjects:[],addedWalks:[],addedInvoices:[],addedPayments:[],invite:null,kept:false,walk:null};
+  const t={id:Date.now(),slug,name:String(d.name||"").trim(),company:String(d.company||"").trim(),trade:d.trade||"general",email:String(d.email||"").trim(),main:String(d.main||"").trim(),mobile:String(d.mobile||"").trim(),website:String(d.website||"").trim(),team:d.team||"Just me",username:String(d.username||"").trim(),password:String(d.password||""),verified:true,passkey:!!tsState.passkeyEnrolled,secondMethod:tsMfa?tsMfa.secondMethod:null,sec:{fails:0,lockedUntil:0},trustedToken:null,startedAt:new Date().toISOString(),lastOpened:new Date().toISOString(),opens:1,missions:{client:false,estimate:false,talk:false},addedClients:[],addedEstimates:[],addedProjects:[],addedWalks:[],addedInvoices:[],addedPayments:[],invite:null,kept:false,walk:null};
   TRIALS.push(t);saveTrials();
   tsMfa=null;
   renderTrialSuccess(t);
@@ -8721,7 +8885,8 @@ function renderTrialSuccess(t){
   const em=trialEmail(t,1),link=trialLink(t);
   trialOverlay(`<div style="text-align:center;padding:.2rem 0 .4rem"><div style="font-size:2rem" aria-hidden="true">🗝️</div>
   <h3 style="font-size:1.2rem;margin:.3rem 0">You're in, ${esc(firstName(t.name))} — ${esc(t.company)}'s vault is ready.</h3>
-  <p class="note note-ok" role="status" style="margin:.2rem auto .6rem;max-width:56ch">✅ Email code passed · ✅ Text code passed — your account is verified. You sign in as <strong>${esc(t.username)}</strong>; when you come back to your page, it asks for that username and your password before it opens.</p>
+  <p class="note note-ok" role="status" style="margin:.2rem auto .6rem;max-width:56ch">✅ Email code passed · ✅ ${t.secondMethod==="auth"?"Authenticator code":"Text code"} passed — your account is verified. You sign in as <strong>${esc(t.username)}</strong>; when you come back to your page, it asks for that username and your password before it opens, and a new device gets both verification steps again.</p>
+  <p class="small" style="margin:.2rem auto .6rem;max-width:56ch">${t.passkey?"🔑 <strong>Passkey created (demo enrollment)</strong> — next time, Face ID / fingerprint can sign you in. ":"No passkey yet — you'll be offered one at sign-in. "}Every sign-in prepares an email + text alert to you, codes expire in 10 minutes and work once, ${MAX_TRIES} wrong tries locks sign-in for ${LOCK_MS/60000} minutes, and your vault signs itself out after ${IDLE_MS/60000} minutes idle.</p>
   <p class="dim" style="margin:.2rem auto .9rem;max-width:52ch">Day 1 of your 14-day free trial starts now — and your welcome email is ready to send, right below. This is your personal trial page — it's yours alone, and everything you enter on it saves and waits for you.</p></div>
   <div class="trial-link-box"><code>${esc(link)}</code><button type="button" class="btn btn-ghost small" id="ts-copy">Copy link</button><a class="btn btn-primary small" href="?trial=${encodeURIComponent(t.slug)}">Open my trial page →</a></div>
   <h4 style="margin:1rem 0 .5rem;font-size:.98rem">You're in — your welcome email is ready to send to ${esc(t.email)}</h4>
@@ -8754,38 +8919,145 @@ function gateOverlay(bodyHTML,title,sub){
 }
 function renderSigninGate(msg,prefillUser,isInfo){
   const t=GATE_TRIAL;if(!t)return;
-  const left=daysLeft(t);
+  if(lockLeftMs(t)>0){renderLockedGate();return}
+  const left=daysLeft(t),trusted=isTrusted(t);
   gateOverlay(`
   <p class="dim" style="margin:0 0 .85rem;max-width:56ch">Welcome back. This is <strong>${esc(t.company)}</strong>'s own trial page — sign in with the username and password you created, and your vault opens right where you left it.</p>
+  ${t.passkey?`<div class="pk-box" style="margin-bottom:.8rem"><span class="pk-ic" aria-hidden="true">🔑</span><span class="pk-txt"><strong>Passkey on this account.</strong> Skip the password — sign in with Face ID / fingerprint. ${esc(passkeySupportLine())}</span><button type="button" class="btn btn-primary" id="gate-passkey">Sign in with a passkey (demo)</button></div>`
+  :`<p class="small dim" style="margin:0 0 .8rem">No passkey on this account yet — sign in below and you'll be offered one. It's the strongest way in: Face ID / fingerprint, nothing to phish.</p>`}
   <form id="gate-form">
   <div class="ts-step"><label class="lbl" for="gate-user">Username</label><input class="input" id="gate-user" type="text" autocomplete="username" value="${esc(prefillUser||"")}" /></div>
   <div class="ts-step"><label class="lbl" for="gate-pass">Password</label><input class="input" id="gate-pass" type="password" autocomplete="current-password" /></div>
+  ${trusted?`<p class="note note-ok" role="status" style="margin:.4rem 0">✓ This is a trusted device — after your password, the second step is skipped, as you asked. A new device always gets both steps.</p>`
+  :`<label class="trust-row" style="margin:.4rem 0"><input type="checkbox" id="gate-remember" /><span><strong>Remember this device</strong> — trust it, and next time it skips the second step after your password. Only do this on a device that's yours. A new device always gets both steps: email code first, then text or authenticator.</span></label>`}
   <p class="note ${isInfo?"note-ok":"note-err"} ${msg?"":"hidden"}" role="alert" style="margin:.4rem 0">${esc(msg||"")}</p>
-  <div class="toolbar" style="margin-top:.6rem"><button type="submit" class="btn btn-primary">Sign in — open my vault →</button>
+  <div class="toolbar" style="margin-top:.6rem"><button type="submit" class="btn btn-primary">${trusted?"Sign in — open my vault →":"Sign in →"}</button>
   <button type="button" class="btn btn-ghost" id="gate-forgot">Forgot username or password?</button></div>
   </form>
+  <ul class="sec-list">
+    <li><strong>New device?</strong> Both steps run — email code, then text or authenticator code. Codes expire in 10 minutes and work once.</li>
+    <li><strong>${MAX_TRIES} wrong tries</strong> locks sign-in for ${LOCK_MS/60000} minutes and alerts the account owner.</li>
+    <li><strong>Every sign-in</strong> prepares an email + text alert to the owner, and the vault signs out after ${IDLE_MS/60000} minutes idle.</li>
+  </ul>
   <p class="small dim" style="margin:.75rem 0 0">Day ${Math.min(trialDay(t),14)} of your 14-day free trial · ${trialDay(t)>14?"trial ended — sign in to see your vault and keep it":left===0?"today is your last day":left+" day"+(left===1?"":"s")+" left"}</p>
   `,"Sign in to "+t.company+"'s vault","This page stays locked until you sign in");
+  const pk=$("#gate-passkey");if(pk)pk.onclick=()=>renderPasskeySignin();
   $("#gate-form").addEventListener("submit",e=>{e.preventDefault();
     const u=($("#gate-user").value||"").trim(),p=$("#gate-pass").value||"";
     if(u.toLowerCase()===String(t.username||"").toLowerCase()&&p===String(t.password||"")){
-      AUTH_GATE=false;GATE_TRIAL=null;GATE_FLOW=null;closeTrialOverlay();activateTrial(t);
-    }else renderSigninGate("That username and password don't match this account — check them and try again. There's no entry without them.",u);
+      clearFails(t);
+      if(isTrusted(t)){renderSigninAlert(t,"password on a trusted device — the second step was skipped, as the owner chose; a new device would get both steps")}
+      else{GATE_FLOW={kind:"signin",stage:"emailcode",emailCode:newCode(),secondCode:null,secondMethod:null,authSecret:null,remember:!!($("#gate-remember")&&$("#gate-remember").checked)};renderSigninCode()}
+    }else{
+      if(noteFail(t)){renderLockedGate();return}
+      renderSigninGate("That username and password don't match this account — check them and try again. There's no entry without them. "+(MAX_TRIES-secState(t).fails)+" tries left before a "+(LOCK_MS/60000)+"-minute lockout.",u);
+    }
   });
   $("#gate-forgot").onclick=()=>renderForgotChoice();
   const pu=$("#gate-pass");if(pu)pu.focus();
 }
+/* ---------- passkey sign-in (demo stand-in for the WebAuthn ceremony) ---------- */
+function renderPasskeySignin(){
+  const t=GATE_TRIAL;if(!t)return;
+  if(lockLeftMs(t)>0){renderLockedGate();return}
+  gateOverlay(`
+  <div class="pk-box"><span class="pk-ic" aria-hidden="true">🔑</span><span class="pk-txt"><strong>Your passkey is your face or your fingerprint.</strong><br />${esc(passkeySupportLine())} No password is typed, and nothing about the passkey ever leaves your device — that's what makes it unphishable.</span></div>
+  <div class="toolbar" style="margin-top:.85rem"><button type="button" class="btn btn-primary" id="pk-verify">Verify it's me (demo passkey)</button><button type="button" class="btn btn-ghost" id="pk-back">‹ Use password instead</button></div>
+  `,"Sign in with your passkey","Face ID / fingerprint · no password needed");
+  $("#pk-verify").onclick=()=>{clearFails(t);renderSigninAlert(t,"passkey — Face ID / fingerprint (demo stand-in for WebAuthn); no password was typed")};
+  $("#pk-back").onclick=()=>renderSigninGate();
+}
+/* ---------- sign-in second steps: email code, then text OR authenticator.
+   Runs on every NEW device after the password passes; a trusted device
+   skips straight to the sign-in alert. ---------- */
+function renderSigninCode(err,info){
+  const t=GATE_TRIAL,f=GATE_FLOW;if(!t||!f)return;
+  if(lockLeftMs(t)>0){renderLockedGate();return}
+  if(f.stage==="choice"){
+    gateOverlay(`
+  <p class="dim" style="margin:0 0 .8rem;max-width:56ch">Email code passed ✓. One step left — <strong>your pick</strong>, the same choice you made at signup. A text can be hijacked with a SIM swap; an authenticator code can't.</p>
+  ${secondMethodChoiceHTML(t.mobile)}
+  <div class="toolbar" style="margin-top:.6rem"><button type="button" class="btn btn-ghost" id="si-back">‹ Back to sign in</button></div>
+  `,"Sign in — step 3 of 3: pick your second step","Email first · then your choice · both must pass");
+    $$("#trial-slot [data-method]").forEach(b=>b.onclick=()=>{f.secondMethod=b.dataset.method;f.secondCode=newCode();f.authSecret=f.secondMethod==="auth"?("UV-"+demoCode()):null;f.stage="secondcode";renderSigninCode()});
+    $("#si-back").onclick=()=>{GATE_FLOW=null;renderSigninGate()};
+    return;
+  }
+  const emailStage=f.stage==="emailcode";
+  const authMode=f.secondMethod==="auth";
+  const code=emailStage?f.emailCode:f.secondCode;
+  gateOverlay(`
+  <p class="dim" style="margin:0 0 .8rem;max-width:56ch">${emailStage?`This device isn't trusted yet, so both steps run. Enter the 6-digit code for <strong>${esc(t.email)}</strong>.`:`Email code passed ✓. Now enter the 6-digit code ${authMode?"shown in your authenticator app for Uno Vault":`texted to your mobile <strong>${esc(t.mobile)}</strong>`}.`}</p>
+  ${codeNoticeHTML(code,emailStage?"email":"text message",emailStage?t.email:t.mobile,authMode)}
+  ${!emailStage&&authMode?authSetupHTML(f.authSecret):""}
+  <div class="ts-step cur" style="margin-top:.8rem"><label class="lbl" for="si-code">${emailStage?"Email code":(authMode?"Authenticator code":"Text code")}</label>
+  <input class="input" id="si-code" data-nomic="1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="6-digit code" style="letter-spacing:.25em;font-size:1.05rem" /></div>
+  <p class="note ${info?"note-ok":"note-err"} ${err||info?"":"hidden"}" role="alert" style="margin:.4rem 0">${esc(err||info||"")}</p>
+  <div class="toolbar" style="margin-top:.6rem"><button type="button" class="btn btn-primary" id="si-verify">Verify code →</button><button type="button" class="btn btn-ghost" id="si-resend">Resend code</button>${!emailStage?`<button type="button" class="btn btn-ghost" id="si-switch">Use a different method</button>`:""}<button type="button" class="btn btn-ghost" id="si-back2">‹ Back</button></div>
+  <p class="small dim" style="margin:.7rem 0 0">Codes expire in 10 minutes and work once. Wrong tries count toward the ${MAX_TRIES}-try lockout, same as wrong passwords.</p>
+  `,emailStage?"Sign in — step 2 of 3: email code":"Sign in — step 3 of 3: "+(authMode?"authenticator code":"text code"),emailStage?"New device · both steps run":"One code left");
+  startCodeCountdown();
+  const inp=$("#si-code");if(inp)inp.focus();
+  $("#si-verify").onclick=()=>{
+    const r=checkCode(inp.value,code);
+    if(!r.ok){
+      if(r.err==="wrong"){if(noteFail(t)){renderLockedGate();return}renderSigninCode("That code doesn't match — check it and try again, or resend for a fresh code. "+(MAX_TRIES-secState(t).fails)+" tries left before a "+(LOCK_MS/60000)+"-minute lockout.");return}
+      renderSigninCode(r.err);return}
+    clearFails(t);
+    if(emailStage){f.stage="choice";renderSigninCode()}
+    else{
+      if(f.remember)trustThisDevice(t);
+      renderSigninAlert(t,"password + email code + "+(authMode?"authenticator code":"text code")+(f.remember?" — and this device is now remembered, so it skips the second step next time":""));
+    }
+  };
+  $("#si-resend").onclick=()=>{if(emailStage)f.emailCode=rotateCode(f.emailCode);else f.secondCode=rotateCode(f.secondCode);renderSigninCode(null,"Fresh code issued — the previous one no longer works, and this one expires in 10 minutes.")};
+  const sw=$("#si-switch");if(sw)sw.onclick=()=>{f.secondCode=null;f.secondMethod=null;f.stage="choice";renderSigninCode()};
+  $("#si-back2").onclick=()=>{if(emailStage){GATE_FLOW=null;renderSigninGate()}else{f.stage="choice";renderSigninCode()}};
+  if(inp)inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#si-verify").click()}});
+}
+/* ---------- every successful sign-in prepares its owner alerts ---------- */
+function renderSigninAlert(t,how){
+  gateOverlay(`
+  <p class="note note-ok" role="status" style="margin:0 0 .8rem">✅ You're signed in, ${esc(firstName(t.name))} — by ${esc(how)}.</p>
+  <h3 style="margin:.1rem 0 .3rem;font-size:1.05rem">Your sign-in alerts — ready to send</h3>
+  <p class="dim" style="margin:0;max-width:56ch">Every successful sign-in prepares an email <em>and</em> a text to the account owner: “New sign-in to your vault.” On the live system both send themselves; in this demo they're prepared here, ready to send, like the other demo emails.</p>
+  ${alertCardsHTML(t,"signin",how)}
+  ${t.passkey?`<p class="small dim" style="margin:.8rem 0 0">🔑 Passkey is on for this account — Face ID / fingerprint works at sign-in.</p>`
+  :`<div class="pk-box" style="margin-top:.85rem"><span class="pk-ic" aria-hidden="true">🔑</span><span class="pk-txt"><strong>No passkey yet.</strong> Add one now and next time Face ID / fingerprint replaces the password. ${esc(passkeySupportLine())}</span><button type="button" class="btn btn-primary" id="sa-passkey">Create my passkey (demo)</button></div>`}
+  <div class="toolbar" style="margin-top:.9rem"><button type="button" class="btn btn-primary" id="sa-open">Open my vault →</button></div>
+  <p class="small dim" style="margin:.7rem 0 0">Your vault signs itself out after ${IDLE_MS/60000} minutes with no activity.</p>
+  `,"Signed in — alerts prepared","Email + text · sent on every sign-in");
+  wireAlertCards();
+  const sp=$("#sa-passkey");if(sp)sp.onclick=()=>{t.passkey=true;saveTrials();sp.disabled=true;sp.textContent="✓ Passkey created (demo)"};
+  $("#sa-open").onclick=()=>{AUTH_GATE=false;GATE_TRIAL=null;GATE_FLOW=null;closeTrialOverlay();activateTrial(t)};
+}
+/* ---------- lockout: cooldown + owner alert, no way around it ---------- */
+function renderLockedGate(){
+  const t=GATE_TRIAL;if(!t)return;
+  const left=lockLeftMs(t);
+  gateOverlay(`
+  <div style="font-size:1.6rem" aria-hidden="true">🔒</div>
+  <h3 style="margin:.25rem 0 .35rem;font-size:1.08rem">Sign-in is locked for a bit</h3>
+  <p class="dim" style="margin:0 0 .6rem;max-width:56ch">${MAX_TRIES} wrong tries in a row — password or code — locks this account for <strong>${LOCK_MS/60000} minutes</strong>. About <strong>${fmtMS(left)}</strong> left. There is no override and no back door; that's the point. The account owner was alerted — the prepared alerts are below.</p>
+  ${alertCardsHTML(t,"locked")}
+  <div class="toolbar" style="margin-top:.85rem"><button type="button" class="btn btn-primary" id="lk-retry">Back to sign in</button></div>
+  <p class="small dim" style="margin:.7rem 0 0">Demo note: the alerts above are ready-to-send stand-ins — this page can't send real email or texts yet. The cooldown itself is real, right here in the page.</p>
+  `,"Sign-in locked","Cooldown running · owner alerted");
+  wireAlertCards();
+  $("#lk-retry").onclick=()=>{if(lockLeftMs(t)>0)renderLockedGate();else{GATE_FLOW=null;renderSigninGate("Cooldown over — sign in again. A fresh start, same rules.","",true)}};
+}
 function renderForgotChoice(){
   const t=GATE_TRIAL;if(!t)return;
+  if(lockLeftMs(t)>0){renderLockedGate();return}
   gateOverlay(`
-  <p class="dim" style="margin:0 0 .85rem;max-width:56ch">It happens — and here's the rule, with no way around it. A password reset takes <strong>both codes again, in the signup order</strong>: the email code first, then the text code, and only then a new password. A forgotten username takes the email code alone, and it goes only to the email on file.</p>
+  <p class="dim" style="margin:0 0 .85rem;max-width:56ch">It happens — and here's the rule, with no way around it. A password reset takes <strong>both steps again, in the signup order</strong>: the email code first, then your second step — text code or authenticator app, your pick — and only then a new password. A forgotten username takes the email code alone, and it goes only to the email on file.</p>
   <div style="display:grid;gap:.5rem">
   <button type="button" class="btn btn-primary" id="fg-pw" style="justify-content:center">I forgot my password</button>
   <button type="button" class="btn btn-ghost" id="fg-un" style="justify-content:center">I forgot my username</button>
   <button type="button" class="btn btn-ghost" id="fg-back" style="justify-content:center">‹ Back to sign in</button>
   </div>`,"Forgot username or password?","The two-code rule — no shortcuts, no back door");
-  $("#fg-pw").onclick=()=>{GATE_FLOW={kind:"password",stage:"email",emailCode:null,textCode:null};renderForgotEmail()};
-  $("#fg-un").onclick=()=>{GATE_FLOW={kind:"username",stage:"email",emailCode:null,textCode:null};renderForgotEmail()};
+  $("#fg-pw").onclick=()=>{GATE_FLOW={kind:"password",stage:"email",emailCode:null,secondCode:null,secondMethod:null,authSecret:null};renderForgotEmail()};
+  $("#fg-un").onclick=()=>{GATE_FLOW={kind:"username",stage:"email",emailCode:null,secondCode:null,secondMethod:null,authSecret:null};renderForgotEmail()};
   $("#fg-back").onclick=()=>renderSigninGate();
 }
 function renderForgotEmail(err){
@@ -8799,34 +9071,53 @@ function renderForgotEmail(err){
   $("#fg-send").onclick=()=>{
     const v=($("#fg-email").value||"").trim();
     if(v.toLowerCase()!==String(t.email||"").toLowerCase()){renderForgotEmail("That email doesn't match the one on this account — codes can only go to the email on file.");return}
-    f.emailCode=demoCode();f.stage="emailcode";renderForgotCode();
+    f.emailCode=newCode();f.secondCode=null;f.secondMethod=null;f.authSecret=null;f.stage="emailcode";renderForgotCode();
   };
   $("#fg-back2").onclick=()=>renderForgotChoice();
   const i=$("#fg-email");if(i)i.focus();
 }
 function renderForgotCode(err,info){
   const t=GATE_TRIAL,f=GATE_FLOW;if(!t||!f)return;
+  if(lockLeftMs(t)>0){renderLockedGate();return}
+  if(f.kind==="password"&&f.stage==="choice"){
+    gateOverlay(`
+  <p class="dim" style="margin:0 0 .8rem;max-width:56ch">Email code passed ✓. Now the second step — <strong>your pick</strong>, same as signup: a text code, or the authenticator app. Both steps, in order, no skipping — that's what a reset takes.</p>
+  ${secondMethodChoiceHTML(t.mobile)}
+  <div class="toolbar" style="margin-top:.6rem"><button type="button" class="btn btn-ghost" id="fg-backc">‹ Back</button></div>
+  `,"Reset your password — step 3 of 4","Then your second step — the rule, in order");
+    $$("#trial-slot [data-method]").forEach(b=>b.onclick=()=>{f.secondMethod=b.dataset.method;f.secondCode=newCode();f.authSecret=f.secondMethod==="auth"?("UV-"+demoCode()):null;f.stage="secondcode";renderForgotCode()});
+    $("#fg-backc").onclick=()=>{f.stage="emailcode";renderForgotCode()};
+    return;
+  }
   const emailStage=f.stage==="emailcode";
-  const code=emailStage?f.emailCode:f.textCode;
+  const authMode=f.secondMethod==="auth";
+  const code=emailStage?f.emailCode:f.secondCode;
   const stepLabel=f.kind==="password"?("step "+(emailStage?2:3)+" of 4"):"step 2 of 3";
   gateOverlay(`
-  <p class="dim" style="margin:0 0 .8rem;max-width:56ch">${emailStage?`Enter the 6-digit code for <strong>${esc(t.email)}</strong>.`:`Email code passed ✓. Now the text code — enter the 6-digit code for the mobile on file, <strong>${esc(t.mobile)}</strong>. Same order as signup: email first, text second, no skipping.`}</p>
-  ${codeNoticeHTML(code,emailStage?"email":"text message",emailStage?t.email:t.mobile)}
-  <div class="ts-step cur" style="margin-top:.8rem"><label class="lbl" for="fg-code">${emailStage?"Email code":"Text code"}</label>
+  <p class="dim" style="margin:0 0 .8rem;max-width:56ch">${emailStage?`Enter the 6-digit code for <strong>${esc(t.email)}</strong>.`:`Email code passed ✓. Now the ${authMode?"authenticator code — enter the 6-digit code your app shows for Uno Vault":"text code — enter the 6-digit code for the mobile on file, <strong>"+esc(t.mobile)+"</strong>"}. Same order as signup: email first, second step second, no skipping.`}</p>
+  ${codeNoticeHTML(code,emailStage?"email":"text message",emailStage?t.email:t.mobile,authMode)}
+  ${!emailStage&&authMode?authSetupHTML(f.authSecret):""}
+  <div class="ts-step cur" style="margin-top:.8rem"><label class="lbl" for="fg-code">${emailStage?"Email code":(authMode?"Authenticator code":"Text code")}</label>
   <input class="input" id="fg-code" data-nomic="1" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="6-digit code" style="letter-spacing:.25em;font-size:1.05rem" /></div>
   <p class="note ${info?"note-ok":"note-err"} ${err||info?"":"hidden"}" role="alert" style="margin:.4rem 0">${esc(err||info||"")}</p>
   <div class="toolbar" style="margin-top:.6rem"><button type="button" class="btn btn-primary" id="fg-verify">Verify code →</button><button type="button" class="btn btn-ghost" id="fg-resend">Resend code</button><button type="button" class="btn btn-ghost" id="fg-back3">‹ Back</button></div>
-  `,(f.kind==="password"?"Reset your password — ":"Recover your username — ")+stepLabel,emailStage?"Email code first":"Then the text code — the rule, in order");
+  <p class="small dim" style="margin:.7rem 0 0">Codes expire in 10 minutes and work once; resending retires the old one. Wrong tries count toward the ${MAX_TRIES}-try lockout.</p>
+  `,(f.kind==="password"?"Reset your password — ":"Recover your username — ")+stepLabel,emailStage?"Email code first":"Then the second step — the rule, in order");
+  startCodeCountdown();
   const inp=$("#fg-code");if(inp)inp.focus();
   $("#fg-verify").onclick=()=>{
-    if(codeDigits(inp.value)!==code){renderForgotCode("That code doesn't match — check it and try again, or resend for a fresh code.");return}
+    const r=checkCode(inp.value,code);
+    if(!r.ok){
+      if(r.err==="wrong"){if(noteFail(t)){renderLockedGate();return}renderForgotCode("That code doesn't match — check it and try again, or resend for a fresh code. "+(MAX_TRIES-secState(t).fails)+" tries left before a "+(LOCK_MS/60000)+"-minute lockout.");return}
+      renderForgotCode(r.err);return}
+    clearFails(t);
     if(emailStage){
       if(f.kind==="username")renderForgotUsername();
-      else{f.textCode=demoCode();f.stage="textcode";renderForgotCode()}
+      else{f.stage="choice";renderForgotCode()}
     }else renderForgotNewPass();
   };
-  $("#fg-resend").onclick=()=>{if(emailStage)f.emailCode=demoCode();else f.textCode=demoCode();renderForgotCode(null,"Fresh code issued — the previous one no longer works.")};
-  $("#fg-back3").onclick=()=>{if(emailStage)renderForgotEmail();else{f.stage="emailcode";renderForgotCode()}};
+  $("#fg-resend").onclick=()=>{if(emailStage)f.emailCode=rotateCode(f.emailCode);else f.secondCode=rotateCode(f.secondCode);renderForgotCode(null,"Fresh code issued — the previous one no longer works, and this one expires in 10 minutes.")};
+  $("#fg-back3").onclick=()=>{if(emailStage)renderForgotEmail();else{f.stage="choice";renderForgotCode()}};
   if(inp)inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#fg-verify").click()}});
 }
 function renderForgotNewPass(err){
@@ -8849,7 +9140,7 @@ function renderForgotNewPass(err){
 }
 function renderForgotUsername(){
   const t=GATE_TRIAL;if(!t)return;
-  const em={subject:"Your Uno Vault username",body:"Hi "+firstName(t.name)+",\n\nYou asked for the username on "+t.company+"'s Uno Vault trial account.\n\nYour username is: "+t.username+"\n\nSign in on your personal trial page:\n"+trialLink(t)+"\n\nForgot the password too? Use “Forgot username or password?” on the sign-in — a reset takes your email code first, then your text code, in that order.\n\n— Aria, for Uno Vault\nEveryone needs a vault."};
+  const em={subject:"Your Uno Vault username",body:"Hi "+firstName(t.name)+",\n\nYou asked for the username on "+t.company+"'s Uno Vault trial account.\n\nYour username is: "+t.username+"\n\nSign in on your personal trial page:\n"+trialLink(t)+"\n\nForgot the password too? Use “Forgot username or password?” on the sign-in — a reset takes your email code first, then your second step (text or authenticator), in that order.\n\n— Aria, for Uno Vault\nEveryone needs a vault."};
   gateOverlay(`
   <p class="note note-ok" role="status" style="margin:0 0 .8rem">✅ Email code passed. Here is the username on this account:</p>
   <div class="trial-link-box" style="margin-bottom:.9rem"><code>${esc(t.username)}</code><button type="button" class="btn btn-ghost small" id="fu-copy">Copy</button></div>
@@ -8880,7 +9171,7 @@ function renderTrialsAdmin(){
   <p class="small dim" style="margin:0">Every trial signup, newest first. <strong>Hot</strong> = opened their page 4+ times or finished 2+ of Aria's missions — those are the ones to call.</p>
   ${rows.length?rows.map(t=>{const d=trialDay(t),left=daysLeft(t),hot=t.opens>=4||missionCount(t)>=2;
     return `<div class="trial-admin-row"><div class="grow" style="min-width:230px"><strong>${esc(t.company)}</strong> ${hot?`<span class="hot-badge">🔥 Hot</span>`:""} ${t.kept?chip("green","Kept their vault"):""}<br />
-    <span class="small dim">${esc(t.name)} · ${esc(t.email)}${t.username?" · signs in as "+esc(t.username)+(t.verified?" · both codes verified ✓":""):""}${t.main?" · main "+esc(t.main):""}${t.mobile?" · "+esc(t.mobile):""}${t.website?" · "+esc(t.website):""} · ${esc(modelByKey(t.trade).name)} · team ${esc(t.team||"—")}</span><br />
+    <span class="small dim">${esc(t.name)} · ${esc(t.email)}${t.username?" · signs in as "+esc(t.username)+(t.verified?" · both steps verified ✓":"")+(t.passkey?" · passkey ✓":"")+(t.secondMethod?" · 2nd step: "+(t.secondMethod==="auth"?"authenticator":"text"):"")+(t.trustedToken?" · trusted device ✓":"")+(lockLeftMs(t)>0?" · ⚠ sign-in locked ("+fmtMS(lockLeftMs(t))+" left)":""):""}${t.main?" · main "+esc(t.main):""}${t.mobile?" · "+esc(t.mobile):""}${t.website?" · "+esc(t.website):""} · ${esc(modelByKey(t.trade).name)} · team ${esc(t.team||"—")}</span><br />
     <span class="small">Started ${fmtDate(t.startedAt)} · <strong>Day ${Math.min(d,14)} of 14</strong> · ${d>14?"trial ended":left===0?"last day":left+" day"+(left===1?"":"s")+" left"} · last opened ${fmtDate(t.lastOpened)} · ${t.opens} open${t.opens===1?"":"s"} · missions ${missionCount(t)}/3 · tutorial ${walkInit(t).finished?"complete ✓":(walkInit(t).dismissed?"paused at lesson ":"lesson ")+walkInit(t).step+" of "+WALK_STEPS.length+" ("+WALK_STEPS.filter(s=>walkInit(t).done[s.key]).length+" done, "+Object.keys(walkInit(t).skipped||{}).length+" skipped)"}</span><br />
     <span class="small">Added in their vault: ${(t.addedClients||[]).length} client${(t.addedClients||[]).length===1?"":"s"} · ${(t.addedEstimates||[]).length} estimate${(t.addedEstimates||[]).length===1?"":"s"} · ${(t.addedProjects||[]).length} project${(t.addedProjects||[]).length===1?"":"s"} · ${(t.addedWalks||[]).length} survey${(t.addedWalks||[]).length===1?"":"s"}</span><br />
     <span class="small dim">Their link: <code>${esc(trialLink(t))}</code></span></div>
@@ -8897,6 +9188,7 @@ function renderTrialBanner(){
   let html,btn="";
   if(d>14){html=`<span><strong>${esc(t.company)}</strong> · your 14-day free trial has ended — keep your vault and everything you entered carries into your real account.</span>`;btn=`<button type="button" class="btn btn-primary small" id="tb-keep">Keep my vault →</button>`}
   else{html=`<span><strong>${esc(t.company)}</strong> · Day ${d} of your 14-day free trial · ${left===0?"today is your last day":left+" day"+(left===1?"":"s")+" left"}</span><span class="tb-prog" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="small" style="color:#bcd2ea">Aria's missions ${missionCount(t)}/3</span>`;if(left<=2)btn=`<button type="button" class="btn btn-primary small" id="tb-keep">Keep my vault →</button>`}
+  html+=`<span class="small" id="tb-idle" style="color:#bcd2ea">🔒 auto sign-out after ${IDLE_MS/60000} min idle</span>`;
   const wkT=walkInit(t);
   const tutBtn=`<button type="button" class="tb-tut" id="tb-tutorial" aria-label="Tutorial — resume or restart Aria's full tutorial any time">${wkT.finished?"🎓 Tutorial ✓ — restart":wkT.dismissed?"🎓 Resume tutorial · lesson "+wkT.step+" of "+WALK_STEPS.length:"🎓 Tutorial · lesson "+wkT.step+" of "+WALK_STEPS.length}</button>`;
   b.innerHTML=html+tutBtn+btn;b.classList.remove("hidden");
@@ -9005,6 +9297,8 @@ function openKeepVault(){
 }
 function activateTrial(t){
   MYTRIAL=t;t.opens=(t.opens||0)+1;t.lastOpened=new Date().toISOString();
+  /* Security record shape — older signups gain the lockout counter. */
+  secState(t);if(t.passkey===undefined)t.passkey=false;
   /* Trial record shape — older signups gain the new stores on first open. */
   t.addedClients=t.addedClients||[];t.addedEstimates=t.addedEstimates||[];
   t.addedProjects=t.addedProjects||[];t.addedWalks=t.addedWalks||[];
@@ -9064,6 +9358,28 @@ function activateTrial(t){
   if(vr){let trT=null;const tro=new MutationObserver(()=>{clearTimeout(trT);trT=setTimeout(()=>{trialSyncEntries();if(route.view==="home")ensureTrialPanels();renderTrialBanner()},250)});tro.observe(vr,{childList:true})}
   setInterval(()=>{if(MYTRIAL)trialSyncEntries()},3000);
   if(route.view==="home")ensureTrialPanels();
+  startIdleWatch();
+}
+/* ---------- automatic sign-out after inactivity ----------
+   While a trial vault is open, any activity (tap, click, key, scroll)
+   resets a 15-minute clock shown counting down in the trial banner.
+   When it runs out, the page reloads — and a personal trial page
+   reloads straight into its sign-in gate, with a note saying why.
+   The plain demo has no sign-in, so the watch only runs in trial mode. */
+let IDLE_TICK=null,IDLE_LAST=0;
+function startIdleWatch(){
+  IDLE_LAST=Date.now();
+  if(!window.__idleBound){window.__idleBound=true;
+    ["pointerdown","keydown","click","touchstart","scroll"].forEach(ev=>document.addEventListener(ev,()=>{IDLE_LAST=Date.now()},{passive:true,capture:true}));
+  }
+  if(IDLE_TICK)clearInterval(IDLE_TICK);
+  IDLE_TICK=setInterval(()=>{
+    if(!MYTRIAL){clearInterval(IDLE_TICK);IDLE_TICK=null;return}
+    const left=IDLE_MS-(Date.now()-IDLE_LAST);
+    const el=document.getElementById("tb-idle");
+    if(el)el.textContent="🔒 auto sign-out in "+fmtMS(left)+" if idle";
+    if(left<=0){clearInterval(IDLE_TICK);IDLE_TICK=null;try{sessionStorage.setItem("uno-idle-out","1")}catch(e){}location.reload()}
+  },1000);
 }
 /* ================= Aria's full tutorial (free trial) =================
    The FULL tutorial for anyone who signs up from scratch: every
@@ -9228,7 +9544,10 @@ function trialInit(){
   syncTrialCta();
   document.addEventListener("uno-dictated",()=>{if(MYTRIAL)walkComplete("talk")});
   let slug=null;try{slug=new URLSearchParams(location.search).get("trial")}catch(e){}
-  if(slug){const t=TRIALS.find(x=>x.slug===slug);if(t){if(t.username&&t.password){GATE_TRIAL=t;renderSigninGate()}else activateTrial(t)}}
+  if(slug){const t=TRIALS.find(x=>x.slug===slug);if(t){if(t.username&&t.password){GATE_TRIAL=t;
+    let idleMsg="";try{if(sessionStorage.getItem("uno-idle-out")){sessionStorage.removeItem("uno-idle-out");idleMsg="You were signed out after "+(IDLE_MS/60000)+" minutes of inactivity — sign in again and your vault reopens right where you left it."}}catch(e){}
+    if(idleMsg)renderSigninGate(idleMsg,"",true);else renderSigninGate();
+  }else activateTrial(t)}}
   ["bot-form","aria-card-form","aria-bar-form"].forEach(id=>{const f=document.getElementById(id);if(f)f.addEventListener("submit",()=>trialCompleteMission("talk"),true)});
   ["bot-talk-btn","aria-card-talk","aria-bar-talk"].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener("click",()=>trialCompleteMission("talk"))});
 }
