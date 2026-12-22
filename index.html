@@ -1649,16 +1649,7 @@ body.tour-live .aria-voice-row{display:none !important}
     </main>
   </div>
 
-  <footer class="foot"><span class="foot-txt">Uno Vault · Uno Trade — Every trade has a vault. · Everyone needs a vault. · <a href="https://unovault.ai" target="_blank" rel="noopener">unovault.ai</a> · <a href="mailto:hello@unovault.ai">hello@unovault.ai</a> · Viewing copy — entries you make here live only in this page and don't save back to the working app.</span><div class="side-util">
-        <span class="demo-badge" role="status" aria-label="Demo — sample data, not production">● DEMO <small>SAMPLE DATA · NOT PRODUCTION</small></span>
-        <span id="biz-chip" class="small"></span>
-        <div class="side-util-btns">
-          <button type="button" class="tour-toggle" id="aria-voice-btn" aria-label="Talk to Aria — run Uno Vault by talking"><span aria-hidden="true">🎙</span> Talk to Aria</button>
-          <button type="button" class="tour-toggle" id="access-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Accessibility — high contrast, larger text, voice commands"><span aria-hidden="true">♿</span> Access</button>
-          <button type="button" class="tour-toggle on" id="tour-toggle" aria-pressed="true" aria-label="Guided tour is on. Turn it off" title="On by default in the demo — turn Aria's guided tour off or on any time">✦ Guided Tour <span class="t-state" id="tour-state">On</span></button>
-        </div>
-        <span id="trial-chip" class="chip" style="background:var(--accent);color:#fff">FREE TRIAL · DAY 1 OF 14 · NO CARD</span>
-      </div></footer>
+  <footer class="foot"><span class="foot-txt">Uno Vault · Uno Trade — Every trade has a vault. · Everyone needs a vault. · <a href="https://unovault.ai" target="_blank" rel="noopener">unovault.ai</a> · <a href="mailto:hello@unovault.ai">hello@unovault.ai</a> · Viewing copy — entries you make here live only in this page and don't save back to the working app.</span></footer>
 
   <!-- Aria — locked card B: dark navy, bottom-left. She talks from THIS button
        the whole presentation: tour narration, section explains, click-anything.
@@ -3839,8 +3830,8 @@ function enterVault(){
   if(state.primary)drawState.lib=state.primary;
   const su2=$("#signup-screen"); if(su2)su2.classList.add("hidden");
   const ap2=$("#app-screen"); if(ap2)ap2.classList.remove("hidden");
-  $("#biz-chip").textContent=state.biz?state.biz+" · ":"";
-  $("#trial-chip").textContent=state.trialStarted?"FREE TRIAL · DAY 1 OF 14 · NO CARD":"FREE ACCOUNT";
+  const bcEl=$("#biz-chip"); if(bcEl)bcEl.textContent=state.biz?state.biz+" · ":"";
+  const tcEl=$("#trial-chip"); if(tcEl)tcEl.textContent=state.trialStarted?"FREE TRIAL · DAY 1 OF 14 · NO CARD":"FREE ACCOUNT";
   buildNav(); render();
   if(tourOn){
     guideShow("home");
@@ -3961,7 +3952,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     bellBtn.addEventListener("blur",()=>bellWrap.classList.remove("show-tip"));
   }
   const sideSet=$("#side-settings"); if(sideSet)sideSet.addEventListener("click",()=>go({view:"settings"}));
-  $("#tour-toggle").addEventListener("click",()=>setTour(!tourOn));
+  const tourToggleEl=$("#tour-toggle"); if(tourToggleEl)tourToggleEl.addEventListener("click",()=>setTour(!tourOn));
   $("#tour-restart").addEventListener("click",()=>{tourSeen=new Set();if(!tourOn)setTour(true,false);(typeof startShowcase==="function"?startShowcase():startTourOpening())});
   $("#guide-close").addEventListener("click",()=>closeGuide()); /* owl brings her back; tour setting untouched */
   $("#guide-done").addEventListener("click",()=>{endSession();setTour(false)});
