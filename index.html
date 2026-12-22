@@ -1481,6 +1481,31 @@ body.tour-live .aria-voice-row{display:none !important}
 .mic-consent-card p{font-size:.86rem;line-height:1.5;margin:.5rem 0 .85rem;color:var(--dim)}
 .mic-consent-row{display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap}
 </style>
+<style>
+/* ---- Additional vaults: five live boxes, permanent at the bottom of the
+   demo / trial page (John, Dec 22). Side by side on wide screens, wrapping
+   to two / three across on smaller ones and stacking on phones — never a
+   sideways scroll. Hover, focus or tap a box and Aria describes that vault
+   and who it is relevant for, in her card and her panel. ---- */
+.cat5{margin:1.2rem 0 0;padding:.4rem 0 1.2rem;border-top:1px solid var(--border)}
+.cat5-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:.7rem}
+.cat5-h h2{font-size:1.12rem;letter-spacing:-.01em}
+.cat5-h p{margin:0;color:var(--dim);font-size:.85rem}
+.cat5-row{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:560px){.cat5-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){.cat5-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1200px){.cat5-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.cat-box{border:1.5px solid #c9a24b;border-radius:10px;background:var(--surface);box-shadow:var(--shadow);padding:.95rem 1rem 1rem;display:flex;flex-direction:column;gap:.3rem;cursor:pointer;min-width:0}
+.cat-box:hover,.cat-box:focus-visible{border-color:var(--accent)}
+.cat-box.cat-hot{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 6px var(--accent-soft)}
+.cat-box .cat-kicker{font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#b7791f}
+@media (prefers-color-scheme: dark){.cat-box .cat-kicker{color:#d9a441}}
+.cat-box h3{font-size:1.08rem;letter-spacing:-.01em}
+.cat-box .cat-tag{margin:0;font-size:.84rem;font-weight:600;color:var(--accent-dark)}
+.cat-box h4{margin:.45rem 0 .1rem;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.cat-box ul{margin:0;padding-left:1.05rem;display:grid;gap:.18rem;font-size:.86rem}
+.cat-box .cat-hint{margin-top:auto;padding-top:.6rem;font-size:.74rem;font-weight:700;color:var(--accent-dark)}
+</style>
 </head>
 <body>
 
@@ -1543,8 +1568,61 @@ body.tour-live .aria-voice-row{display:none !important}
         <div class="chap-rail" id="chap-rail" role="list"></div>
       </section>
       <div id="view-root"></div>
+  <!-- Additional vaults — five LIVE boxes, permanently at the bottom of the
+       demo / trial page (not a picture, not tied to any one view: this row
+       sits inside <main> right after #view-root, so render() never wipes
+       it and it is always there, under every section, in the demo and in
+       trial mode, which runs in this same page). Hover, focus or tap a
+       box and Aria describes that vault and who it is relevant for.
+       Production (uno-crm) does not carry this row. -->
+  <section class="cat5" id="cat5" aria-label="Additional Uno Vault categories">
+    <div class="cat5-h"><h2>Additional vaults</h2><p>Uno Trade is this demo — the other five vaults live here too. Hover or tap any box and Aria describes it, and who it's for.</p></div>
+    <div class="cat5-row">
+      <article class="cat-box" tabindex="0" data-cat="design" aria-label="Uno Design — Aria describes it when you hover or tap">
+        <span class="cat-kicker">Uno Vault</span>
+        <h3>Uno Design</h3>
+        <p class="cat-tag">The vault built for design firms.</p>
+        <h4>Relevant for:</h4>
+        <ul><li>Architects</li><li>Engineers</li><li>Interior designers</li><li>Design firms</li></ul>
+        <span class="cat-hint">🦉 Hover — Aria describes it</span>
+      </article>
+      <article class="cat-box" tabindex="0" data-cat="command" aria-label="Uno Command — Aria describes it when you hover or tap">
+        <span class="cat-kicker">Uno Vault</span>
+        <h3>Uno Command</h3>
+        <p class="cat-tag">The vault for large portfolios.</p>
+        <h4>Relevant for:</h4>
+        <ul><li>Hospitals</li><li>Universities</li><li>School districts</li><li>Building owners</li><li>Facility managers</li><li>Large GCs</li></ul>
+        <span class="cat-hint">🦉 Hover — Aria describes it</span>
+      </article>
+      <article class="cat-box" tabindex="0" data-cat="wrench" aria-label="Uno Wrench — Aria describes it when you hover or tap">
+        <span class="cat-kicker">Uno Vault</span>
+        <h3>Uno Wrench</h3>
+        <p class="cat-tag">The vault built for mechanics.</p>
+        <h4>Relevant for:</h4>
+        <ul><li>Auto / truck / bus shops</li><li>Heavy equipment</li><li>Marine</li><li>Aviation</li></ul>
+        <span class="cat-hint">🦉 Hover — Aria describes it</span>
+      </article>
+      <article class="cat-box" tabindex="0" data-cat="civic" aria-label="Uno Civic — Aria describes it when you hover or tap">
+        <span class="cat-kicker">Uno Vault</span>
+        <h3>Uno Civic</h3>
+        <p class="cat-tag">Every town has a vault.</p>
+        <h4>Relevant for:</h4>
+        <ul><li>Towns &amp; municipalities</li><li>Fire</li><li>Police</li><li>Public works</li></ul>
+        <span class="cat-hint">🦉 Hover — Aria describes it</span>
+      </article>
+      <article class="cat-box" tabindex="0" data-cat="fleet" aria-label="Uno Fleet — Aria describes it when you hover or tap">
+        <span class="cat-kicker">Uno Vault</span>
+        <h3>Uno Fleet</h3>
+        <p class="cat-tag">The vault for fleets on the move.</p>
+        <h4>Relevant for:</h4>
+        <ul><li>Tow</li><li>Roadside assistance</li><li>Auto glass fleets</li><li>Mobile service fleets</li></ul>
+        <span class="cat-hint">🦉 Hover — Aria describes it</span>
+      </article>
+    </div>
+  </section>
     </main>
   </div>
+
   <footer class="foot"><span class="foot-txt">Uno Vault · Uno Trade — Every trade has a vault. · Everyone needs a vault. · <a href="https://unovault.ai" target="_blank" rel="noopener">unovault.ai</a> · <a href="mailto:hello@unovault.ai">hello@unovault.ai</a> · Viewing copy — entries you make here live only in this page and don't save back to the working app.</span><div class="side-util">
         <span class="demo-badge" role="status" aria-label="Demo — sample data, not production">● DEMO <small>SAMPLE DATA · NOT PRODUCTION</small></span>
         <span id="biz-chip" class="small"></span>
@@ -9426,6 +9504,74 @@ if(window.MutationObserver){
   });
   mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["disabled","readonly"]});
 }
+})();
+</script>
+<script>
+"use strict";
+/* =============== ADDITIONAL VAULTS — ARIA DESCRIBES EACH BOX ===============
+   The five boxes at the bottom of the demo / trial page (#cat5) are live:
+   hover (after a short settle, so sweeping past doesn't chatter), keyboard
+   focus, or a tap / click makes Aria describe that vault and who it is
+   relevant for. She speaks from her usual home — the description lands in
+   her guide panel and mirrors into her bottom-left card's captions, the
+   same place every other hover explanation in this demo goes. These five
+   categories have no recorded narration clips in this demo, so — exactly
+   like every other unrecorded explanation here — her words arrive as her
+   on-screen description rather than a robot voice. While the showcase is
+   driving, hover stays out of her way; a deliberate tap still describes.
+   The box she is describing carries the solid-green .cat-hot light, and
+   the light lets go when the pointer / focus leaves. */
+(function(){
+  var CATS={
+    design:["Uno Design — the vault built for design firms",
+      "Uno Design is the standalone vault for the design side — not a corner of Trade. Architects by specialty and engineers by discipline each get their own sections, with their own drawings, their own legends and their own contacts, so a design practice runs its whole book the way Trade runs a contractor's. Relevant for: architects, engineers, interior designers, and design firms."],
+    command:["Uno Command — the vault for large portfolios",
+      "Uno Command is all of Uno Vault plus the large-portfolio layer: instead of one client at a time, you drill down through a whole portfolio — sites, buildings, departments — and everything rolls up to the top. Relevant for: hospitals, universities, school districts, building owners, facility managers, and large GCs."],
+    wrench:["Uno Wrench — the vault built for mechanics",
+      "Uno Wrench is the vault built for mechanics and the shops they work in — vehicles and equipment, bays, work orders, parts and proof, all on the one record, with the same talk-to-it Aria you have here. Relevant for: auto, truck and bus shops, heavy equipment, marine, and aviation."],
+    civic:["Uno Civic — every town has a vault",
+      "Uno Civic is the vault for towns and the departments that run them — records, assets, crews and work, department by department, all under the town's one vault, with permissions set for each department. Relevant for: towns and municipalities, fire, police, and public works."],
+    fleet:["Uno Fleet — the vault for fleets on the move",
+      "Uno Fleet is the vault for work that never sits still — calls, drivers and trucks tracked on the phones your people already carry, with every job, photo and proof filed back to the one record. Relevant for: tow, roadside assistance, auto glass fleets, and mobile service fleets."]
+  };
+  function describe(key){
+    var c=CATS[key]; if(!c)return;
+    try{
+      if(typeof ariaSayExplicit==="function"){ariaSayExplicit(c[0],c[1],null);return}
+      if(typeof setGuide==="function"){setGuide(c[0],c[1],"",null);return}
+    }catch(e){}
+    var t=document.getElementById("aria-card-cap-title"),x=document.getElementById("aria-card-cap-text");
+    if(t)t.textContent=c[0]; if(x)x.textContent=c[1];
+  }
+  function bind(){
+    var boxes=document.querySelectorAll("#cat5 .cat-box");
+    boxes.forEach(function(box){
+      if(box.dataset.catBound)return; box.dataset.catBound="1";
+      var key=box.getAttribute("data-cat"), timer=null;
+      var hot=function(){box.classList.add("cat-hot")};
+      var cold=function(){box.classList.remove("cat-hot")};
+      box.addEventListener("mouseenter",function(){
+        hot();
+        if(window.__showcaseActive)return;
+        if(typeof tourOn!=="undefined"&&!tourOn)return;
+        clearTimeout(timer);
+        timer=setTimeout(function(){describe(key)},260);
+      });
+      box.addEventListener("mouseleave",function(){clearTimeout(timer);cold()});
+      box.addEventListener("focus",function(){
+        hot();
+        if(window.__showcaseActive)return;
+        clearTimeout(timer);
+        timer=setTimeout(function(){describe(key)},260);
+      });
+      box.addEventListener("blur",function(){clearTimeout(timer);cold()});
+      box.addEventListener("click",function(){hot();describe(key)});
+      box.addEventListener("keydown",function(e){
+        if(e.key==="Enter"||e.key===" "){e.preventDefault();hot();describe(key)}
+      });
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);else bind();
 })();
 </script>
 <script>
