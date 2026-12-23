@@ -230,6 +230,25 @@ main{flex:1;min-width:0;padding:0 1rem 4rem}
 .vault-pitch{margin:-.45rem calc(5.4rem + 1.15rem) .25rem 0;text-align:center;font-style:italic;font-weight:600;font-size:1.2rem;line-height:1.45;color:#1d9e57;cursor:pointer}
 @media (prefers-color-scheme: dark){.vault-pitch{color:#3ddc68}}
 @media(max-width:760px){.vault-pitch{margin-right:0}}
+/* ---------- Trade Wall (Option A, John Dec 23) ----------
+   Right under the Dashboard headline: every trade Uno Trade is built
+   for, tiled, each with its own drawn trade symbol — so a GC, an
+   electrician, a plumber sees their own mark and knows it's for them. */
+.trade-wall{margin:.9rem calc(5.4rem + 1.15rem) 1.1rem 0}
+@media(max-width:760px){.trade-wall{margin-right:0}}
+.trade-wall-h{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.55rem}
+.trade-wall-h h2{font-size:1.05rem;font-weight:800;letter-spacing:-.01em}
+.trade-wall-h p{margin:0;font-size:.85rem;color:var(--dim)}
+.trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+@media(min-width:640px){.trade-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1180px){.trade-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.trade-tile{border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);padding:.75rem .6rem .65rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem}
+.trade-tile:hover{border-color:var(--accent)}
+.trade-sym{width:52px;height:52px;border-radius:999px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:none}
+.trade-sym svg{width:30px;height:30px;stroke:var(--accent-dark);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.trade-sym svg .fill{fill:var(--accent-dark);stroke:none}
+.trade-name{font-weight:700;font-size:.88rem;line-height:1.2}
+.trade-sub{font-size:.72rem;color:var(--dim);line-height:1.3}
 .panels2{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1rem}
 @media(min-width:1024px){.panels2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 
@@ -1534,6 +1553,8 @@ body.tour-live .aria-voice-row{display:none !important}
 .walk-btns .sp{flex:1}
 .walk-sec{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-dark);background:var(--accent-soft);border-radius:99px;padding:.16rem .6rem;white-space:nowrap}
 .walk-paused{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.nav-item.nav-locked{opacity:.48;cursor:not-allowed}
+.nav-item.nav-locked::after{content:"🔒";font-size:.68rem;margin-left:.3rem}
 .trial-banner .tb-tut{flex:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:99px;padding:.28rem .8rem;font-weight:700;font-size:.8rem;min-height:2rem;cursor:pointer;white-space:nowrap}
 .trial-banner .tb-tut:hover{background:rgba(255,255,255,.26)}
 @media(max-width:760px){.walk-panel{padding:.8rem}.walk-say p{font-size:.88rem}}
@@ -2877,7 +2898,21 @@ const NAVKEYS=Object.keys(TOUR);
 let route={view:"home"};
 let tourSeen=new Set(), tourCurrent="home", guideOpen=false;
 
-function go(r){route=r;window.scrollTo({top:0});render();
+function go(r){
+  /* Mandatory trial opening (John, Dec 23): until a trial visitor has built
+     their first client AND their first survey under it, the vault does not
+     fully open — navigation stays on Dashboard, Clients and Surveys, and
+     any other destination routes back to the next build step, where Aria
+     is waiting to walk them through it. */
+  if(typeof walkGateBlocks==="function"&&walkGateBlocks(r.view)){
+    const needClient=typeof walkHasClient==="function"?!walkHasClient(MYTRIAL):false;
+    r={view:needClient?"walks":"clients"};
+    route=r;window.scrollTo({top:0});render();
+    try{if(tourOn&&!window.__showcaseActive&&TOUR[r.view])guideShow(r.view,true)}catch(e){}
+    if(typeof walkGateSay==="function")walkGateSay();
+    return;
+  }
+  route=r;window.scrollTo({top:0});render();
   /* Touch has no hover, so opening a section IS the tour step: Aria moves to
      it and talks (once her voice is unlocked). Detail pages keep the section. */
   try{if(tourOn&&!window.__showcaseActive&&TOUR[r.view])guideShow(r.view,true)}catch(e){}}
@@ -2888,6 +2923,11 @@ function render(){
     const k=b.dataset.view;
     const active=k===v||(v==="client"&&k==="clients")||(v==="estimate"&&k==="estimates")||(v==="invoice"&&k==="invoices")||(v==="walk"&&k==="walks")||((v==="project"||v==="drawing")&&k==="projects");
     b.classList.toggle("active",!!active);
+    /* Mandatory opening: while the gate is on, every section except
+       Dashboard / Clients / Surveys shows locked (go() enforces it). */
+    const navLocked=(typeof walkGateActive==="function"&&walkGateActive())&&!["home","clients","walks"].includes(k);
+    b.classList.toggle("nav-locked",!!navLocked);
+    if(navLocked)b.setAttribute("aria-disabled","true");else b.removeAttribute("aria-disabled");
   });
   const root=$("#view-root");
   const R={home:vHome,clients:vClients,communications:vCommunications,staff:vStaff,aivoice:vAiVoice,estimates:vEstimates,invoices:vInvoices,payments:vPayments,calls:vCalls,walks:vWalks,service:vService,projects:vProjects,team:vTeam,knowledge:vKnowledge,sessions:vSessions,items:vItems,sync:vSync,wizard:vWizard,client:()=>vClient(route.id),estimate:()=>vEstimate(route.id),invoice:()=>vInvoice(route.id),walk:()=>vWalk(route.id),project:()=>vProject(route.id),drawing:()=>vDrawing(route.id),today:vToday,reports:vReports,helpdesk:vHelpdesk,settings:vSettings,chat:vChat,vendors:vVendors,subs:vSubs,library:vLibrary,recurring:vRecurring,files:vFiles,keepcrm:vKeepCrm,pricing:vPricing,unoview:vUnoView};
@@ -2992,7 +3032,19 @@ function explainBoxHTML(v){
     <span class="explain-state${on?"":" off"}" data-explain-state aria-hidden="true">• ${on?"ON":"OFF"}</span>
   </div>
   </div>${v==="home"?`
-  <p class="vault-pitch" data-vault-pitch>&ldquo;The others sell you locks that lock a door. We built a vault that locks the whole organization — and ours talks.&rdquo;</p>`:""}`;
+  <p class="vault-pitch" data-vault-pitch>&ldquo;The others sell you locks that lock a door. We built a vault that locks the whole organization — and ours talks.&rdquo;</p>
+  <section class="trade-wall" aria-label="Who Uno Trade is built for — the trades">
+    <div class="trade-wall-h"><h2>Built for the trades</h2><p>If you run one of these, this vault was built for you — find your symbol.</p></div>
+    <div class="trade-grid">
+      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 6-7.7V5h4v3.3A8 8 0 0 1 20 16"/><path d="M2.5 16h19v2.6h-19z"/><path d="M10 5h4"/></svg></span><span class="trade-name">General Contractors</span><span class="trade-sub">GCs running the whole job</span></div>
+      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M13.2 2.5 5.4 13.4h5L9.2 21.5l8-11.4h-5.2z"/></svg></span><span class="trade-name">Electricians</span><span class="trade-sub">Electrical contractors &amp; crews</span></div>
+      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.4 4.4 0 0 1 5.9-3.9l-2.9 2.9.8 3 3-.8a4.4 4.4 0 0 1-5.7 5.2L7.6 20.9a2 2 0 0 1-2.9 0l-1.4-1.4a2 2 0 0 1 0-2.9l8.2-8.2a4.4 4.4 0 0 1 3.2-2.1z"/></svg></span><span class="trade-name">Plumbers</span><span class="trade-sub">Plumbing &amp; mechanical shops</span></div>
+      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6" transform="rotate(120 12 12)"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6" transform="rotate(240 12 12)"/></svg></span><span class="trade-name">HVAC</span><span class="trade-sub">Heating, cooling &amp; air</span></div>
+      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="1.6"/><path class="fill" d="M10.2 8.2v5.1l4.4-2.55z"/><path d="M9.5 20.5h5"/></svg></span><span class="trade-name">AV &amp; Low-Voltage</span><span class="trade-sub">Audio, video, data &amp; structured cabling</span></div>
+      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z"/><path d="M9 11.6l2.1 2.1 3.9-4"/></svg></span><span class="trade-name">Security &amp; Alarms</span><span class="trade-sub">Alarm, access control &amp; cameras</span></div>
+      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h7A1.5 1.5 0 0 1 14 6.5V21"/><path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7.2 8.6h1.4M10.4 8.6h1.4M7.2 12h1.4M10.4 12h1.4M7.2 15.4h1.4M10.4 15.4h1.4M16.6 14h1.2M16.6 17h1.2"/></svg></span><span class="trade-name">Building Maintenance</span><span class="trade-sub">Facilities &amp; property upkeep</span></div>
+    </div>
+  </section>`:""}`;
 }
 function bindExplainBox(root,v){
   const box=root.querySelector("[data-explain-box]"); if(!box)return;
@@ -8016,6 +8068,17 @@ function showStep(i,manual){
   clearTimeout(showTimer);
   showIdx=Math.max(0,Math.min(SHOWCASE.length-1,i)); showPaused=false;
   const step=SHOWCASE[showIdx];
+  /* Belt and braces for the mandatory opening: a showcase step whose
+     section is still locked never renders — the showcase ends and
+     Aria takes them back to the build step. Steps on the open
+     sections (Dashboard, the client, a survey) pass straight through. */
+  if(typeof walkGateBlocks==="function"&&walkGateBlocks(step.route.view)){
+    endShowcase();
+    const needClient=typeof walkHasClient==="function"?!walkHasClient(MYTRIAL):false;
+    go({view:needClient?"walks":"clients"});
+    if(typeof walkGateSay==="function")walkGateSay();
+    return;
+  }
   if(step.prep)try{step.prep()}catch(e){}
   route=Object.assign({},step.route); render();          /* screen first… */
   tourCurrent=step.route.view;
@@ -8030,6 +8093,20 @@ function showStep(i,manual){
   /* …and the camera follows it, panel by panel, captions pinned below */
 }
 function startShowcase(){
+  /* Mandatory trial opening (John, Dec 23): until a trial visitor has
+     built their first client AND their first survey under it, the demo
+     itself does not start — the showcase drives straight through the
+     locked sections, so it waits too. Aria says so in her recorded
+     voice (on screen only, if her voice is off for the walkthrough)
+     and takes them to the build step instead. The moment the survey
+     exists, this starts exactly as before. The plain demo (no trial
+     signup) is never gated. */
+  if(typeof walkGateActive==="function"&&walkGateActive()){
+    const needClient=typeof walkHasClient==="function"?!walkHasClient(MYTRIAL):false;
+    go({view:needClient?"walks":"clients"});
+    if(typeof walkGateSay==="function")walkGateSay();
+    return;
+  }
   if(!tourOn)setTour(true,false);
   window.__showcaseActive=true; audioUnlocked=true; syncTourStart(); openGuide();
   showStep(0,true);
@@ -10110,6 +10187,21 @@ document.addEventListener("DOMContentLoaded",()=>{
       try{clearTimeout(askResumeTimer);ariaHold=null;if(typeof askChrome==="function")askChrome()}catch(e){}
       if(typeof tourOn!=="undefined"&&!tourOn&&typeof setTour==="function")setTour(true,false);
       audioUnlocked=true;
+      /* Mandatory trial opening (John, Dec 23): a chapter that would
+         start the showcase, or land on a still-locked section, waits
+         like everything else — Aria takes them to the build step and
+         says why, in her recorded voice. Chapters for the sections
+         that ARE open (Dashboard, Clients, Surveys) ride on exactly
+         as before, and the plain demo is never gated. */
+      if(typeof walkGateActive==="function"&&walkGateActive()){
+        const chBlocked=(typeof ch.show==="number")||(typeof walkGateBlocks==="function"&&walkGateBlocks(ch.view));
+        if(chBlocked){
+          const needClient=typeof walkHasClient==="function"?!walkHasClient(MYTRIAL):false;
+          go({view:needClient?"walks":"clients"});
+          if(typeof walkGateSay==="function")walkGateSay();
+          return;
+        }
+      }
       if(typeof ch.show==="number"&&typeof showStep==="function"&&typeof SHOWCASE!=="undefined"&&SHOWCASE[ch.show]){
         if(!window.__showcaseActive){
           window.__showcaseActive=true;
@@ -10325,7 +10417,8 @@ const WIZ_CLIPS=[
  ["That code expired","su-msg-expired-code"],
  ["That was the previous code","su-msg-prev-code"],
  ["That email and password don't match","su-msg-signin-mismatch"],
- ["That email doesn't match the one on this account","su-msg-email-nomatch"]];
+ ["That email doesn't match the one on this account","su-msg-email-nomatch"],
+ ["That email already has an account","su-err-duplicate"]];
 function wizClipFor(text){
   const s=String(text||"");
   for(let i=0;i<WIZ_CLIPS.length;i++){if(s.indexOf(WIZ_CLIPS[i][0])===0)return WIZ_CLIPS[i][1]}
@@ -10406,6 +10499,7 @@ function tsValidateStep(st){
   if(st.key==="company"&&!v)return "Your company name goes on the vault \u2014 it's also the name in your personal trial link.";
   if(st.key==="trade"&&!v)return "Tap the tile that fits your work \u2014 that's how your vault sets itself up. No tile, no setup.";
   if(st.key==="email"&&!/.+@.+\..+/.test(v))return "That email doesn't look complete \u2014 it's your sign-in here, and your personal trial link and day-count reminders go there.";
+  if(st.key==="email"&&TRIALS.some(x=>String(x.email||"").toLowerCase()===v.toLowerCase()))return "That email already has an account. One account per email address here, so this signup stops — no second account gets created. You don't need to sign up again: tap Sign in, up at the top right, and sign in with this email and your password. Your vault opens right where you left it.";
   if(st.key==="password"){
     if(v.length<8)return "Your password needs at least 8 characters \u2014 it's the key to your vault, and the signup can't finish without it.";
     if(String(tsState.draft.password2||"")!==v)return "The two passwords don't match \u2014 type them again so they do. Tap Show inside either box to see what you're typing.";
@@ -10550,6 +10644,18 @@ function trustMap(){try{return JSON.parse(localStorage.getItem(TRUST_KEY))||{}}c
 function isTrusted(t){const m=trustMap();return !!(t&&t.trustedToken&&m[t.slug]===t.trustedToken)}
 function trustThisDevice(t){const tok="d"+Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36);t.trustedToken=tok;const m=trustMap();m[t.slug]=tok;try{localStorage.setItem(TRUST_KEY,JSON.stringify(m))}catch(e){}saveTrials()}
 function submitTrial(){
+  /* One account per email address (John, Dec 23): an email that already
+     has an account on file can never create a second one. The email step
+     stops it first; this is the backstop at the moment of submission —
+     the signup goes back to the email step and Aria says why, from her
+     recording (su-err-duplicate), like every other signup message. */
+  const dupEm=String(tsState.draft.email||"").trim().toLowerCase();
+  if(dupEm&&TRIALS.some(x=>String(x.email||"").toLowerCase()===dupEm)){
+    tsState.step=TS_STEPS.findIndex(s=>s.key==="email");renderSignup();
+    const msg="That email already has an account. One account per email address here, so this signup stops — no second account gets created. You don't need to sign up again: tap Sign in, up at the top right, and sign in with this email and your password. Your vault opens right where you left it.";
+    const e=$("#ts-err");if(e){e.textContent=msg;e.classList.remove("hidden")}
+    audioUnlocked=true;wizSpeakText(msg);return;
+  }
   /* The form (email + password included) is complete — but no trial
      exists yet. Email code first. */
   tsMfa={stage:"email",emailCode:newCode(),secondCode:null,secondMethod:null,authSecret:null,fails:0,lockedUntil:0};
@@ -10707,6 +10813,32 @@ function deliverWelcomePitch(t){
      shared player drives the Aria card's speaking state while she talks,
      and Hear Aria replays this same clip (ariaClip set via setGuide). */
   if(typeof playAria==="function")playAria("trial-welcome");
+  /* Mandatory opening (John, Dec 23): the pitch is the doorway, not
+     the destination — the moment it finishes, Aria starts the
+     walkthrough herself. The dashboard's tutorial panel scrolls into
+     view and she speaks the current lesson (lesson 1 for a fresh
+     signup), so a new signup lands IN the walkthrough, not next to
+     it. If her voice is off for the walkthrough, nothing speaks —
+     the panel still scrolls into view with her words on screen. The
+     hand-off is one-shot: if the pitch is interrupted, it disarms,
+     and the panel stays waiting on the dashboard as always. */
+  const aud=document.getElementById("aria-audio");
+  if(aud){
+    const beginWalk=()=>{
+      if(MYTRIAL!==t)return;
+      const w=walkInit(t);if(w.finished||w.dismissed)return;
+      go({view:"home"});
+      setTimeout(()=>{
+        if(typeof ensureTrialPanels==="function")ensureTrialPanels();
+        const p=document.getElementById("trial-walk");
+        if(p)p.scrollIntoView({behavior:"smooth",block:"center"});
+        if(!walkVoiceOff(t))walkSayStep(w.step);
+      },140);
+    };
+    const h=()=>{aud.removeEventListener("ended",h);aud.removeEventListener("error",h);
+      if(typeof ariaClip!=="undefined"&&ariaClip==="trial-welcome")beginWalk()};
+    aud.addEventListener("ended",h);aud.addEventListener("error",h);
+  }
 }
 function welcomeKitHTML(t){
   const em=trialEmail(t,1),link=trialLink(t);
@@ -10894,7 +11026,7 @@ function renderSigninCode(err,info){
     const r=checkCode(inp.value,code);
     if(!r.ok){
       if(r.err==="wrong"){if(noteFail(t)){renderLockedGate();return}audioUnlocked=true;playAria("su-msg-wrong-code");renderSigninCode("That code doesn't match — check it and try again, or resend for a fresh code. "+(MAX_TRIES-secState(t).fails)+" tries left before a "+(LOCK_MS/60000)+"-minute lockout.");return}
-      renderSigninCode(r.err);return}
+      renderSigninCode(r.err);audioUnlocked=true;wizSpeakText(r.err);return}
     clearFails(t);
     if(emailStage){f.stage="choice";renderSigninCode()}
     else{
@@ -10942,6 +11074,9 @@ function renderLockedGate(){
   <p class="small dim" style="margin:.7rem 0 0">Demo note: the alerts above are ready-to-send stand-ins — this page can't send real email or texts yet. The cooldown itself is real, right here in the page.</p>
   `,"Sign-in locked","Cooldown running · owner alerted");
   wireAlertCards();
+  /* The lockout is an error state, so Aria speaks it too — her recorded
+     lockout clip, the same one the signup verification lockout plays. */
+  audioUnlocked=true;playAria("trial-su-locked");
   $("#lk-retry").onclick=()=>{if(lockLeftMs(t)>0)renderLockedGate();else{GATE_FLOW=null;renderSigninGate("Cooldown over — sign in again. A fresh start, same rules.","",true)}};
 }
 function renderForgotChoice(){
@@ -11005,7 +11140,7 @@ function renderForgotCode(err,info){
     const r=checkCode(inp.value,code);
     if(!r.ok){
       if(r.err==="wrong"){if(noteFail(t)){renderLockedGate();return}audioUnlocked=true;playAria("su-msg-wrong-code");renderForgotCode("That code doesn't match — check it and try again, or resend for a fresh code. "+(MAX_TRIES-secState(t).fails)+" tries left before a "+(LOCK_MS/60000)+"-minute lockout.");return}
-      renderForgotCode(r.err);return}
+      renderForgotCode(r.err);audioUnlocked=true;wizSpeakText(r.err);return}
     clearFails(t);
     if(emailStage){f.stage="choice";renderForgotCode()}
     else renderForgotNewPass();
@@ -11025,8 +11160,8 @@ function renderForgotNewPass(err){
   `,"Reset your password — step 4 of 4","Both codes passed — set it now");
   $("#fg-set").onclick=()=>{
     const p=$("#fg-pass").value||"",p2=$("#fg-pass2").value||"";
-    if(p.length<8){renderForgotNewPass("Your password needs at least 8 characters.");return}
-    if(p!==p2){renderForgotNewPass("The two passwords don't match — type them again.");return}
+    if(p.length<8){const m1="Your password needs at least 8 characters.";renderForgotNewPass(m1);audioUnlocked=true;wizSpeakText(m1);return}
+    if(p!==p2){const m2="The two passwords don't match — type them again.";renderForgotNewPass(m2);audioUnlocked=true;wizSpeakText(m2);return}
     t.password=p;saveTrials();GATE_FLOW=null;
     renderSigninGate("Password updated — sign in with your new password.",t.email,true);
   };
@@ -11309,31 +11444,98 @@ function walkInit(t){
   if(!t.walk||typeof t.walk!=="object")t.walk={step:1,done:{},skipped:{},finished:false,dismissed:false};
   t.walk.done=t.walk.done||{};t.walk.skipped=t.walk.skipped||{};
   if(t.walk.dismissed===undefined)t.walk.dismissed=false;
+  if(t.walk.voiceOff===undefined)t.walk.voiceOff=false;
   if(!t.walk.step||t.walk.step<1||t.walk.step>WALK_STEPS.length)t.walk.step=1;
   return t.walk;
+}
+/* ---------- the MANDATORY opening (John, Dec 23) ----------
+   The first lessons of the tutorial are not optional content: after a
+   signup, Aria personally walks the new user through the whole opening —
+   welcome, talking to Aria, the Dashboard, building their FIRST CLIENT,
+   then building their FIRST SURVEY under that client — narrating what is
+   happening and why it matters at every step, in her recorded voice.
+   Each completed step hands off to the next; she never drops them
+   mid-flow. The vault does not fully open until BOTH builds exist:
+   while the gate is on, navigation is limited to Dashboard, Clients and
+   Surveys (enforced in go(), shown as locked nav items in render()).
+   The user may turn Aria's voice off (the words stay on screen) and may
+   skip the tutorial and come back — progress lives on the trial record,
+   so it resumes exactly where it stopped — but skipping never unlocks
+   the demo; only the built client + survey do. A company logo is NOT
+   part of the mandatory opening and is never required here. */
+const WALK_REQUIRED_KEYS=["welcome","talk","dashboard","client","survey"];
+function walkHasClient(t){
+  if(!t)return false;
+  if((t.addedClients||[]).length||(t.missions&&t.missions.client)||(t.walk&&t.walk.done&&t.walk.done.client))return true;
+  return !!(window.__trialMode&&typeof CLIENTS!=="undefined"&&CLIENTS.length);
+}
+function walkHasSurvey(t){
+  if(!t)return false;
+  if((t.addedWalks||[]).length||(t.walk&&t.walk.done&&t.walk.done.survey))return true;
+  return !!(window.__trialMode&&typeof WALKS!=="undefined"&&WALKS.length);
+}
+function walkGateDone(t){return walkHasClient(t)&&walkHasSurvey(t)}
+function walkGateActive(){return !!(MYTRIAL&&!walkGateDone(MYTRIAL))}
+function walkGateBlocks(view){
+  if(!walkGateActive())return false;
+  return !["home","clients","client","walks","walk"].includes(view);
+}
+function walkVoiceOff(t){return !!(t&&t.walk&&t.walk.voiceOff)}
+/* Aria's narration for the mandatory steps: alongside the step-by-step
+   guidance she says what is happening and why it matters. Spoken from
+   the step's recorded clip like everything else she says here; the
+   narration text rides with it on screen. */
+const WALK_NARRATE={
+ welcome:"Here is the shape of it: I stay with you for the whole opening — first we build your first client, then your first survey under that client — and the moment the survey is saved, your whole vault opens. Nothing here is busywork: the client is the record everything else files under, and the survey is where real work enters the vault.",
+ client:"Why this comes first: everything in your vault — surveys, projects, estimates, invoices, calls — files under a client. No client, nothing to hang the work on. That is why the demo waits here until this one exists.",
+ survey:"Why a survey right after the client: the survey is how work gets into the vault — you walk the site once, dictating, and the takeoff, the proposal and the project all follow from this one record. Build it under the client you just made and your vault opens for real."
+};
+/* An error / correction inside the walkthrough is spoken by Aria too
+   (John's rule: if there's an error, it's Aria's voice that comes back) —
+   from the recorded clip for the message, never a device voice, and
+   never silently text-only — unless the user turned her voice off for
+   the walkthrough, in which case the words show and nothing plays. */
+function walkErrorSay(text,clip){
+  const t=MYTRIAL;
+  if(t&&walkVoiceOff(t)){if(typeof stopAria==="function")stopAria();if(typeof setGuide==="function")setGuide("Aria's tutorial",text,"",null);return}
+  audioUnlocked=true;
+  if(typeof setGuide==="function")setGuide("Aria's tutorial",text,"",clip||null);
+  if(clip&&typeof playAria==="function")playAria(clip);
+}
+function walkGateSay(){
+  const t=MYTRIAL;if(!t)return;
+  const client=walkHasClient(t);
+  walkErrorSay(client
+    ?"Your first client is in — one step left in the opening: build your first survey under that client, and the whole demo unlocks. I'll walk you through it."
+    :"Your vault opens in order, and I'll walk you through it: first we build your first client — that's the step we're on — and then your first survey under that client. The rest of the demo unlocks the moment the survey exists.",
+    client?"walk-gate-survey":"walk-gate-client");
 }
 function walkPanelHTML(){
   const t=MYTRIAL;if(!t)return "";
   const w=walkInit(t);
+  const vOff=walkVoiceOff(t), gated=walkGateActive();
+  const voiceBtn=`<button type="button" class="btn btn-ghost small" id="walk-voice" aria-pressed="${vOff}" title="Turn Aria's recorded voice on or off for this walkthrough — her words stay on screen either way">${vOff?"🔇 Aria's voice: Off":"🔊 Aria's voice: On"}</button>`;
   if(w.finished)return `<section class="panel walk-panel" id="trial-walk" style="padding:.8rem 1rem">
-    <div class="walk-h"><span aria-hidden="true">🦉</span><h3 style="font-size:.98rem">Aria's tutorial — complete ✓</h3><span class="small dim grow">Your vault is live, ${esc(firstName(t.name))}. Everything you add saves to your page.</span><button type="button" class="btn btn-ghost small" id="walk-restart">↻ Run the tutorial again</button></div></section>`;
+    <div class="walk-h"><span aria-hidden="true">🦉</span><h3 style="font-size:.98rem">Aria's tutorial — complete ✓</h3><span class="small dim grow">Your vault is live, ${esc(firstName(t.name))}. Everything you add saves to your page.</span>${voiceBtn}<button type="button" class="btn btn-ghost small" id="walk-restart">↻ Run the tutorial again</button></div></section>`;
   if(w.dismissed)return `<section class="panel walk-panel" id="trial-walk" style="padding:.8rem 1rem">
-    <div class="walk-paused"><span aria-hidden="true">🎓</span><strong style="font-size:.95rem">Tutorial paused</strong><span class="small dim grow">You're on lesson ${w.step} of ${WALK_STEPS.length} — ${esc(WALK_STEPS[w.step-1].title)}. It resumes right there, whenever you're ready.</span><button type="button" class="btn btn-primary small" id="walk-resume">▶ Resume tutorial</button><button type="button" class="btn btn-ghost small" id="walk-restart">↻ Start over</button></div></section>`;
+    <div class="walk-paused"><span aria-hidden="true">🎓</span><strong style="font-size:.95rem">Tutorial paused</strong><span class="small dim grow">You're on lesson ${w.step} of ${WALK_STEPS.length} — ${esc(WALK_STEPS[w.step-1].title)}. It resumes right there, whenever you're ready.${gated?" Your vault is still locked: the demo fully opens once your first client and your first survey under it are built.":""}</span>${voiceBtn}<button type="button" class="btn btn-primary small" id="walk-resume">▶ Resume tutorial</button>${gated?`<button type="button" class="btn btn-primary small" id="walk-paused-go">${walkHasClient(t)?"Build your first survey →":"Build your first client →"}</button>`:""}<button type="button" class="btn btn-ghost small" id="walk-restart">↻ Start over</button></div></section>`;
   const st=WALK_STEPS[w.step-1];
   const doneN=WALK_STEPS.filter(s=>w.done[s.key]).length, skipN=Object.keys(w.skipped).length;
   const canNext=!st.action||!!w.done[st.key];
   return `<section class="panel walk-panel" id="trial-walk" aria-label="Aria's full tutorial — every section of the vault, step by step">
-   <div class="walk-h"><span aria-hidden="true">🦉</span><h3>Aria's tutorial</h3><span class="walk-sec">${esc(st.section||"")}</span>${chip("blue","Lesson "+w.step+" of "+WALK_STEPS.length)}<span class="small dim">${doneN} done${skipN?" · "+skipN+" skipped":""}</span><span class="sp" style="flex:1"></span><button type="button" class="btn btn-ghost small" id="walk-dismiss" title="Skip the whole tutorial — resume it any time from the Tutorial button">Skip tutorial ✕</button></div>
+   <div class="walk-h"><span aria-hidden="true">🦉</span><h3>Aria's tutorial</h3><span class="walk-sec">${esc(st.section||"")}</span>${chip("blue","Lesson "+w.step+" of "+WALK_STEPS.length)}${gated&&WALK_REQUIRED_KEYS.includes(st.key)?chip("amber","Required — opens your vault"):""}<span class="small dim">${doneN} done${skipN?" · "+skipN+" skipped":""}</span><span class="sp" style="flex:1"></span>${voiceBtn}<button type="button" class="btn btn-ghost small" id="walk-dismiss" title="Skip the whole tutorial — resume it any time from the Tutorial button">Skip tutorial ✕</button></div>
+   ${gated?`<p class="note note-warn" role="note" style="margin:.55rem 0 0">This opening is <strong>mandatory</strong> — and Aria walks you through all of it herself: welcome, your first client, then your first survey under that client, narrating as you go, each step handing you to the next. The rest of the demo stays locked until the survey exists. Turn her voice off any time (her words stay on screen), or skip the tutorial and come back — it resumes right where you left off.</p>`:""}
    <div class="walk-dots" aria-hidden="true">${WALK_STEPS.map(s=>`<i class="${w.done[s.key]||w.skipped[s.key]?"done":s.n===w.step?"cur":""}"></i>`).join("")}</div>
    <div class="walk-say"><span class="owl" aria-hidden="true">🦉</span><p><strong>${esc(st.title)}</strong>${esc(st.text)}</p></div>
+   ${WALK_NARRATE[st.key]?`<p class="small" style="margin:0 0 .6rem;background:var(--accent-soft);border-radius:8px;padding:.55rem .7rem">${esc(WALK_NARRATE[st.key])}</p>`:""}
    <div class="walk-btns">
-     ${st.clip?`<button type="button" class="btn btn-ghost small" id="walk-listen">🔊 Hear Aria</button>`:""}
+     ${st.clip&&!vOff?`<button type="button" class="btn btn-ghost small" id="walk-listen">🔊 Hear Aria</button>`:""}
      ${st.goLabel?`<button type="button" class="btn btn-ghost small" id="walk-go">${esc(st.goLabel)}</button>`:""}
      <span class="sp"></span>
-     ${w.step<WALK_STEPS.length?`<button type="button" class="btn btn-ghost small" id="walk-skip">Skip this lesson</button>`:""}
+     ${w.step<WALK_STEPS.length&&!(gated&&(st.key==="client"||st.key==="survey"))?`<button type="button" class="btn btn-ghost small" id="walk-skip">Skip this lesson</button>`:""}
      <button type="button" class="btn btn-primary small" id="walk-next" ${canNext?"":"disabled"}>${w.step===1?"Let's start →":w.step===WALK_STEPS.length?"Done — my vault is live ✓":"Next →"}</button>
    </div>
-   ${st.action&&!w.done[st.key]?`<p class="small dim" style="margin:.55rem 0 0">${st.key==="talk"?"This one checks itself off the moment you dictate into any field or talk to me — that's the lesson.":"Next unlocks the moment this one lands in your vault — I check it off myself when I see it."} Skipping is always fine too.</p>`:`<p class="small dim" style="margin:.55rem 0 0">Skip any lesson, or skip the whole tutorial — it resumes where you left off, any time, from the Tutorial button at the top.</p>`}
+   ${st.action&&!w.done[st.key]?`<p class="small dim" style="margin:.55rem 0 0">${st.key==="talk"?"This one checks itself off the moment you dictate into any field or talk to me — that's the lesson.":"Next unlocks the moment this one lands in your vault — I check it off myself when I see it."}${gated&&(st.key==="client"||st.key==="survey")?" This step is required — your vault opens when it's built, and I'll walk you through it.":" Skipping is always fine too."}</p>`:`<p class="small dim" style="margin:.55rem 0 0">${gated?"These opening steps are required — skip the whole tutorial any time and come back; it resumes where you left off, and your vault opens the moment your first client and first survey are built.":"Skip any lesson, or skip the whole tutorial — it resumes where you left off, any time, from the Tutorial button at the top."}</p>`}
   </section>`;
 }
 function bindWalkPanel(){
@@ -11341,7 +11543,9 @@ function bindWalkPanel(){
   const t=MYTRIAL;if(!t)return;const w=walkInit(t);
   const rs=p.querySelector("#walk-restart");if(rs)rs.onclick=()=>walkRestart();
   const rm=$("#walk-resume");if(rm)rm.onclick=()=>walkResumeTutorial();
-  if(w.finished||w.dismissed)return;
+  const vt=p.querySelector("#walk-voice");if(vt)vt.onclick=()=>{w.voiceOff=!w.voiceOff;saveTrials();if(w.voiceOff&&typeof stopAria==="function")stopAria();refreshWalkPanel();if(!w.voiceOff&&!w.dismissed&&!w.finished)walkSayStep(w.step)};
+  if(w.dismissed){const pg=p.querySelector("#walk-paused-go");if(pg)pg.onclick=()=>{w.dismissed=false;saveTrials();refreshWalkPanel();const s2=WALK_STEPS.find(x=>x.key===(walkHasClient(t)?"survey":"client"));if(s2)walkGo(s2)};return}
+  if(w.finished)return;
   const st=WALK_STEPS[w.step-1];if(!st)return;
   const li=$("#walk-listen");if(li&&st.clip)li.onclick=()=>{audioUnlocked=true;playAria(st.clip)};
   const nx=$("#walk-next");if(nx)nx.onclick=()=>walkNext();
@@ -11350,7 +11554,19 @@ function bindWalkPanel(){
   const gb=$("#walk-go");if(gb)gb.onclick=()=>walkGo(st);
 }
 function refreshWalkPanel(){const p=$("#trial-walk");if(!p)return;const tmp=document.createElement("div");tmp.innerHTML=walkPanelHTML();p.replaceWith(tmp.firstElementChild);bindWalkPanel();if(typeof renderTrialBanner==="function")renderTrialBanner()}
-function walkSayStep(n){const st=WALK_STEPS[n-1];if(st&&typeof guideSay==="function")guideSay(st.text,"",st.clip)}
+function walkSayStep(n,prefix){
+  const st=WALK_STEPS[n-1];if(!st)return;
+  /* Guidance + narration together: the step's own words, any hand-off
+     line from the step just finished, and — on the mandatory steps —
+     Aria's narration of what is happening and why it matters. */
+  const narr=WALK_NARRATE[st.key];
+  const full=(prefix?prefix+" ":"")+st.text+(narr?" "+narr:"");
+  /* Voice off for the walkthrough: her words land on screen and nothing
+     plays — any clip already speaking stops. Voice on: the step's own
+     recorded clip, like every other word she speaks in this demo. */
+  if(MYTRIAL&&walkVoiceOff(MYTRIAL)){if(typeof stopAria==="function")stopAria();if(typeof guideSay==="function")guideSay(full,"",null);return}
+  if(typeof guideSay==="function")guideSay(full,"",st.clip);
+}
 function walkAdvance(){
   const t=MYTRIAL;if(!t)return;const w=walkInit(t);
   if(w.step>=WALK_STEPS.length)return;
@@ -11366,12 +11582,23 @@ function walkNext(){
 }
 function walkSkip(){
   const t=MYTRIAL;if(!t)return;const w=walkInit(t);const st=WALK_STEPS[w.step-1];if(!st||w.step>=WALK_STEPS.length)return;
+  /* The two build steps of the mandatory opening can't be skipped past —
+     Aria says so, in her recorded voice, and takes them to the build. */
+  if(walkGateActive()&&(st.key==="client"||st.key==="survey")){
+    walkErrorSay(st.key==="client"
+      ?"This is the one step that can't be skipped — the demo unlocks when your first client is in the vault. It takes about a minute, and I'll walk you through it."
+      :"This survey is the last required step — once it exists under your client, the whole demo opens. I'll walk you through it.",
+      st.key==="client"?"walk-skip-client":"walk-skip-survey");
+    walkGo(st);return;
+  }
   w.skipped[st.key]=true;saveTrials();walkAdvance();
 }
 function walkDismiss(){
   const t=MYTRIAL;if(!t)return;const w=walkInit(t);
   w.dismissed=true;saveTrials();refreshWalkPanel();
-  if(typeof guideSay==="function")guideSay("Tutorial skipped — no problem at all. It's saved right where you left it: lesson "+w.step+" of "+WALK_STEPS.length+". Tap Tutorial at the top, or in my missions panel, any time and we'll pick it back up together.","");
+  if(typeof guideSay==="function")guideSay(walkGateActive()
+    ?"Tutorial skipped — no problem at all. It's saved right where you left it: lesson "+w.step+" of "+WALK_STEPS.length+". One thing to know: your demo stays locked until your first client and your first survey under it are built — that's the mandatory opening. Tap Tutorial at the top, or Resume in my panel, any time and Aria picks it back up right there."
+    :"Tutorial skipped — no problem at all. It's saved right where you left it: lesson "+w.step+" of "+WALK_STEPS.length+". Tap Tutorial at the top, or in my missions panel, any time and we'll pick it back up together.","");
 }
 function walkResumeTutorial(){
   const t=MYTRIAL;if(!t)return;const w=walkInit(t);
@@ -11391,8 +11618,20 @@ function walkComplete(key){
   if(w.finished||w.done[key])return;
   w.done[key]=true;delete w.skipped[key];saveTrials();
   const st=WALK_STEPS[w.step-1];
-  if(st&&st.key===key&&w.step<WALK_STEPS.length&&!w.dismissed){w.step++;saveTrials();refreshWalkPanel();walkSayStep(w.step)}
-  else refreshWalkPanel();
+  if(st&&st.key===key&&w.step<WALK_STEPS.length&&!w.dismissed){w.step++;saveTrials();refreshWalkPanel();
+    /* The hand-offs of the mandatory opening: Aria never drops them
+       mid-flow — a finished build speaks the next step into being, and
+       finishing the survey speaks the vault opening itself. */
+    if(key==="survey"&&walkGateDone(t)){try{render()}catch(e){}
+      walkSayStep(w.step,"That's the opening done — your first client and your first survey are in the vault, so your demo is now fully open. Every section in the menu is yours.")}
+    else if(key==="client")walkSayStep(w.step,"Your first client is in the vault — that's the first half of the opening done. Now we build your first survey under that client, and then the whole demo opens.");
+    else walkSayStep(w.step)}
+  else{refreshWalkPanel();
+    /* If that build just finished the mandatory opening while the
+       tutorial was paused or sitting on another lesson, unlock the
+       vault on the spot — re-render so the lock marks leave the menu
+       now, not on the next navigation. */
+    if(walkGateDone(t))try{render()}catch(e){}}
 }
 function walkSyncFromData(){
   const t=MYTRIAL;if(!t)return;
@@ -11419,7 +11658,7 @@ function walkRestart(){
   t.walk={step:1,done:{},skipped:{},finished:false,dismissed:false};saveTrials();
   go({view:"home"});
   setTimeout(()=>{refreshWalkPanel();const p=$("#trial-walk");if(p)p.scrollIntoView({behavior:"smooth",block:"center"})},80);
-  audioUnlocked=true;playAria(WALK_STEPS[0].clip);
+  if(!walkVoiceOff(t)){audioUnlocked=true;playAria(WALK_STEPS[0].clip)}
   if(typeof guideSay==="function")guideSay(WALK_STEPS[0].text,"",null);
 }
 function ensureTrialPanels(){
