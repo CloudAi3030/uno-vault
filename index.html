@@ -222,6 +222,14 @@ main{flex:1;min-width:0;padding:0 1rem 4rem}
   .explain-playwrap{margin-left:0}
   .explain-side{flex-direction:row;padding-top:0;align-items:center;gap:.6rem;margin-left:auto}
 }
+/* The vault pitch line under the Dashboard's Explain panel (approved
+   Dec 22): brand emerald italic, centered under the panel itself — the
+   right margin leaves exactly the room the Explain switch column takes
+   beside the panel. Hovering or tapping it has Aria speak the line
+   (bound in bindExplainBox). */
+.vault-pitch{margin:-.45rem calc(5.4rem + 1.15rem) .25rem 0;text-align:center;font-style:italic;font-weight:600;font-size:1.2rem;line-height:1.45;color:#1d9e57;cursor:pointer}
+@media (prefers-color-scheme: dark){.vault-pitch{color:#3ddc68}}
+@media(max-width:760px){.vault-pitch{margin-right:0}}
 .panels2{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1rem}
 @media(min-width:1024px){.panels2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 
@@ -2703,8 +2711,9 @@ const IC_TEAM=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const IC_HELP=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="13" width="4" height="7" rx="1.6"/><rect x="17.5" y="13" width="4" height="7" rx="1.6"/><path d="M20 20a4.5 4.5 0 0 1-4.5 2.5H13"/></svg>`;
 const IC_COMM=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>`;
 const IC_GEAR=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>`;
+const IC_STAFF=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>`;
 const NAV=[
-{group:"Main Menu",items:[["home","Dashboard",IC_GRID],["clients","Clients",IC_USERS],["communications","Uno Connect",IC_COMM],["walks","Surveys",IC_CLIP],["projects","Projects",IC_FOLDER],["estimates","Estimates",IC_FILE],["invoices","Invoices",IC_RECEIPT],["team","Team",IC_TEAM],["helpdesk","Help Desk",IC_HELP],["settings","Settings",IC_GEAR]]},
+{group:"Main Menu",items:[["home","Dashboard",IC_GRID],["clients","Clients",IC_USERS],["communications","Uno Connect",IC_COMM],["walks","Surveys",IC_CLIP],["projects","Projects",IC_FOLDER],["estimates","Estimates",IC_FILE],["invoices","Invoices",IC_RECEIPT],["team","Team",IC_TEAM],["staff","Staff",IC_STAFF],["helpdesk","Help Desk",IC_HELP],["settings","Settings",IC_GEAR]]},
 {group:null,items:[["today","Today & Tasks","☀️"],["reports","Reports","📊"]]},
 {group:"Sales",items:[["payments","Payments","💳"],["recurring","Recurring Billing","🔁"]]},
 {group:"Activities",items:[["calls","Call Recordings","📞"],["chat","UnoChat CallMe","💬"]]},
@@ -2713,7 +2722,7 @@ const NAV=[
 {group:"Knowledge",items:[["knowledge","Knowledge Base","📖"],["sessions","Guide Sessions","🎙"]]},
 {group:"Your Library",items:[["files","Files","🗄"],["library","Your Library","📚"],["items","Items & Photos","📷"],["vendors","Vendors","🏭"],["subs","Subcontractors","🤝"]]},
 {group:"Connections",items:[["sync","Sync & API","⇄"],["wizard","Setup Wizard","✦"]]}];
-const TITLES={home:"Dashboard",clients:"Clients",client:"Client ledger",estimates:"Estimates",estimate:"Estimate",invoices:"Invoices",invoice:"Invoice",payments:"Payments",calls:"Call Recordings",walks:"Surveys",walk:"Survey",service:"Service Calls",projects:"Projects",project:"Project",drawing:"Drawing & Takeoff",team:"Team & GPS",knowledge:"Project Knowledge Base",sessions:"Guide Sessions — Talk & Message Records",wizard:"Industry Setup Wizard",items:"Items & Photos",sync:"Connections, Sync & API",today:"Today & Tasks",reports:"Reports",helpdesk:"Help Desk",settings:"Settings",communications:"Uno Connect",chat:"UnoChat CallMe",vendors:"Vendors",subs:"Subcontractors",library:"Your Library",recurring:"Recurring Billing",files:"Files — your drive, filed right",keepcrm:"Keep Your CRM",pricing:"Pricing",unoview:"Uno View — point it at anything"};
+const TITLES={home:"Dashboard",clients:"Clients",client:"Client ledger",estimates:"Estimates",estimate:"Estimate",invoices:"Invoices",invoice:"Invoice",payments:"Payments",calls:"Call Recordings",walks:"Surveys",walk:"Survey",service:"Service Calls",projects:"Projects",project:"Project",drawing:"Drawing & Takeoff",team:"Team & GPS",staff:"Staff — Internal Messaging & Intercom",knowledge:"Project Knowledge Base",sessions:"Guide Sessions — Talk & Message Records",wizard:"Industry Setup Wizard",items:"Items & Photos",sync:"Connections, Sync & API",today:"Today & Tasks",reports:"Reports",helpdesk:"Help Desk",settings:"Settings",communications:"Uno Connect",chat:"UnoChat CallMe",vendors:"Vendors",subs:"Subcontractors",library:"Your Library",recurring:"Recurring Billing",files:"Files — your drive, filed right",keepcrm:"Keep Your CRM",pricing:"Pricing",unoview:"Uno View — point it at anything"};
 const TOUR={
 home:["Dashboard — the whole business at a glance","Open balance, overdue, open estimates and payments received, in Dynamics-style tiles. Underneath: where the money stands, invoices by status, recent activity, and the largest open balances. Nothing is duplicated — every panel answers a different question."],
 clients:["Clients — every account, one ledger each","The client is the center of Uno Vault. Open any client and you get their full ledger: estimates, the project an accepted estimate created, invoices, payments, calls, surveys, emails and service calls — everything about that account on one page."],
@@ -2728,6 +2737,7 @@ service:["Service Calls — no proof, no close","Service calls cannot close with
 knowledge:["Knowledge Base — ask the project, it answers from its own records","Every project has an AI knowledge base built only from that project's records — estimates, invoices, calls, surveys, emails, drawings. Ask a question and the answer cites the records it came from. It never guesses from another client's file."],
 sessions:["Guide Sessions — every conversation with the bot, on record","Message chats and Talk conversations with the Vault Guide are saved here with full transcripts — who asked, what the bot did, which fields it filled, where it took you. Just like a call recording, nothing the bot does is off the record."],
 team:["Team & GPS — permissions down to the field installer","Admin, pro, standard, read-only, and field installer — each person sees and touches only what their level allows. GPS is on while logged in, admin-controlled, so you can see who's at which site. Admins also run payroll here — every tax removed, pay stubs emailed and kept in each employee's own vault, W-2s, W-3, 1099s and the 941 generated from the register. Everything has a vault."],
+staff:["Staff — secure messaging and the internal intercom, team only","This is the team's own floor — no clients, no client records, nothing from Uno Connect. Message anyone on the team, one to one or in a group, and it stays inside the vault. Or talk: press-to-talk to one person, call them on the intercom, or broadcast to the whole crew — all inside Uno Vault, with no phone company and no outside provider in the path. When someone calls you, caller ID is their Vault profile: their name, their photo and their department — never a phone number. And every internal call is recorded and transcribed right into that conversation's history in the vault, searchable like every other recording."],
 library:["Your Library — items, vendors and subcontractors","Your library. Items, vendors, subcontractors, side by side. Never buried under one client. Order the takeoff from a vendor. Invite a sub onto any project, compliance checked first."],
 items:["Items & Photos — the picture catalog","Every product, part and labor item has a photo, a name and a price, per industry. This catalog feeds estimates and the takeoff libraries — tap a picture on an estimate and it prices itself."],
 sync:["Connections — CloudOne, the MCP, and honest sync status","CloudOne AI runs on the existing connection — no key is ever shown. The Muse MCP tool surface is defined here, and QuickBooks / FreshBooks say 'not connected' until they truly are. The API & MCP readiness table shows the contract per record type."],
@@ -2761,9 +2771,9 @@ function render(){
     b.classList.toggle("active",!!active);
   });
   const root=$("#view-root");
-  const R={home:vHome,clients:vClients,communications:vCommunications,estimates:vEstimates,invoices:vInvoices,payments:vPayments,calls:vCalls,walks:vWalks,service:vService,projects:vProjects,team:vTeam,knowledge:vKnowledge,sessions:vSessions,items:vItems,sync:vSync,wizard:vWizard,client:()=>vClient(route.id),estimate:()=>vEstimate(route.id),invoice:()=>vInvoice(route.id),walk:()=>vWalk(route.id),project:()=>vProject(route.id),drawing:()=>vDrawing(route.id),today:vToday,reports:vReports,helpdesk:vHelpdesk,settings:vSettings,chat:vChat,vendors:vVendors,subs:vSubs,library:vLibrary,recurring:vRecurring,files:vFiles,keepcrm:vKeepCrm,pricing:vPricing,unoview:vUnoView};
+  const R={home:vHome,clients:vClients,communications:vCommunications,staff:vStaff,estimates:vEstimates,invoices:vInvoices,payments:vPayments,calls:vCalls,walks:vWalks,service:vService,projects:vProjects,team:vTeam,knowledge:vKnowledge,sessions:vSessions,items:vItems,sync:vSync,wizard:vWizard,client:()=>vClient(route.id),estimate:()=>vEstimate(route.id),invoice:()=>vInvoice(route.id),walk:()=>vWalk(route.id),project:()=>vProject(route.id),drawing:()=>vDrawing(route.id),today:vToday,reports:vReports,helpdesk:vHelpdesk,settings:vSettings,chat:vChat,vendors:vVendors,subs:vSubs,library:vLibrary,recurring:vRecurring,files:vFiles,keepcrm:vKeepCrm,pricing:vPricing,unoview:vUnoView};
   root.innerHTML=(typeof explainBoxHTML==="function"?explainBoxHTML(v):"")+(R[v]||vHome)();
-  const B={chat:bChat,communications:bCommunications,client:()=>{if(typeof bClientChat==="function")bClientChat()},vendors:bVendors,subs:bSubs,recurring:bRecurring,home:bHome,clients:bClients,calls:bCalls,walks:bWalks,service:bService,knowledge:bKnowledge,drawing:bDrawing,items:bItems,sync:bSync,today:bToday,reports:bReports,helpdesk:bHelpdesk,settings:bSettings,files:bFiles,keepcrm:bKeepCrm,pricing:bPricing,unoview:bUnoView};
+  const B={chat:bChat,communications:bCommunications,staff:bStaff,client:()=>{if(typeof bClientChat==="function")bClientChat()},vendors:bVendors,subs:bSubs,recurring:bRecurring,home:bHome,clients:bClients,calls:bCalls,walks:bWalks,service:bService,knowledge:bKnowledge,drawing:bDrawing,items:bItems,sync:bSync,today:bToday,reports:bReports,helpdesk:bHelpdesk,settings:bSettings,files:bFiles,keepcrm:bKeepCrm,pricing:bPricing,unoview:bUnoView};
   if(B[v])B[v]();
   if(typeof bindExplainBox==="function")bindExplainBox(root,v);
   bindRowNav(root);
@@ -2774,6 +2784,7 @@ function render(){
   bindFieldHelp(root);
   if(typeof afterRenderA11y==="function")afterRenderA11y(root,v);
   if(typeof syncHelpDeskCount==="function")syncHelpDeskCount();
+  if(typeof syncStaffCount==="function")syncStaffCount();
 }
 
 /* =============== EXPLAIN BOX (every section) ===============
@@ -2861,7 +2872,8 @@ function explainBoxHTML(v){
     <button type="button" class="explain-switch" data-explain-toggle role="switch" aria-checked="${on}" aria-label="Explain on or off for the ${esc(name)} section"><span class="explain-track" aria-hidden="true"><span class="explain-thumb"></span></span></button>
     <span class="explain-state${on?"":" off"}" data-explain-state aria-hidden="true">• ${on?"ON":"OFF"}</span>
   </div>
-  </div>`;
+  </div>${v==="home"?`
+  <p class="vault-pitch" data-vault-pitch>The others sell you locks that lock a door. We built a vault that locks the whole organization — and ours talks.</p>`:""}`;
 }
 function bindExplainBox(root,v){
   const box=root.querySelector("[data-explain-box]"); if(!box)return;
@@ -2894,6 +2906,25 @@ function bindExplainBox(root,v){
     }
     render();
   });
+  /* The vault pitch line (Dashboard only): hovering it — or tapping it on
+     touch — has Aria speak the line, once per hover entry (mouseenter
+     fires once per entry, never repeatedly while the pointer stays), and
+     only while she is idle: if she is already speaking or narrating, the
+     hover is ignored so she is never talked over. */
+  const pitch=root.querySelector("[data-vault-pitch]");
+  if(pitch){
+    let pitchAt=0;
+    const speakPitch=()=>{
+      const a=document.getElementById("aria-audio");
+      if(a&&!a.paused&&!a.ended)return;
+      try{if(window.speechSynthesis&&speechSynthesis.speaking)return}catch(e){}
+      /* A tap fires mouseenter and click back to back — one play only. */
+      const now=Date.now(); if(now-pitchAt<1500)return; pitchAt=now;
+      if(typeof playAria==="function")playAria("vault-pitch-line");
+    };
+    pitch.addEventListener("mouseenter",speakPitch);
+    pitch.addEventListener("click",speakPitch);
+  }
   syncExplainPlay();
 }
 
@@ -2947,7 +2978,7 @@ function recordPayment(btn){
   guideSay("Payment recorded — "+money(amt)+" via "+method+". The method and processor are written on the payment itself, so the record always shows exactly how the money came in.","It also rolled into the client balance and the Dashboard tiles.","confirm-payment");
 }
 function buildNav(){
-  const grp=g=>`${g.group?`<div class="nav-group">${esc(g.group)}</div>`:""}${g.items.map(([k,label,ic])=>`<button type="button" class="nav-item" data-view="${k}" data-tour="${k}"><span class="ic" aria-hidden="true">${ic}</span>${esc(label)}${k==="helpdesk"?`<span class="nav-badge" data-hd-badge hidden aria-label="Open Help Desk tickets"></span>`:""}</button>`).join("")}`;
+  const grp=g=>`${g.group?`<div class="nav-group">${esc(g.group)}</div>`:""}${g.items.map(([k,label,ic])=>`<button type="button" class="nav-item" data-view="${k}" data-tour="${k}"><span class="ic" aria-hidden="true">${ic}</span>${esc(label)}${k==="helpdesk"?`<span class="nav-badge" data-hd-badge hidden aria-label="Open Help Desk tickets"></span>`:k==="staff"?`<span class="nav-badge" data-staff-badge hidden aria-label="Unread staff messages"></span>`:""}</button>`).join("")}`;
   $("#main-nav").innerHTML=grp(NAV[0]);
   const moreNav=$("#more-nav"); if(moreNav)moreNav.innerHTML=NAV.slice(1).map(grp).join("");
   $$(".sidenav .nav-item").forEach(b=>{
@@ -3346,6 +3377,7 @@ function vTeam(){
   const tabs=`<div class="toolbar mb" role="group" aria-label="Team sections">
     <button type="button" class="btn ${teamTab==="members"?"btn-primary":"btn-ghost"}" data-team-tab="members">👥 Team members</button>
     <button type="button" class="btn ${teamTab==="payroll"?"btn-primary":"btn-ghost"}" data-team-tab="payroll">🔒 Payroll & Tax Forms</button>
+    <button type="button" class="btn btn-ghost" onclick="go({view:'staff'})">🔒 Staff — internal messaging & intercom →</button>
     <span class="small dim">Everything has a vault. — people, pay stubs, W-2s and all.</span></div>`;
   if(teamTab==="payroll")return tabs+vPayroll();
   return tabs+`<div class="toolbar mb"><p class="dim small" style="max-width:72ch;flex:1;margin:0">Every person, complete: picture, all their contact information, licenses and expirations, permissions, GPS and alerts. GPS is on while logged in — admin-controlled, never a personal setting.</p>
@@ -4313,7 +4345,7 @@ function guideShow(key,now,force){
      deliberate plays, not the section Explain. */
   if(!force&&typeof explainOn!=="undefined"&&explainOn[key]!==true)return;
   tourCurrent=key; tourSeen.add(key);
-  const clip=key==="library"?"showcase-library":key==="keepcrm"?"showcase-keepcrm-v2":"tour-"+key;
+  const clip=key==="library"?"showcase-library":key==="keepcrm"?"showcase-keepcrm-v2":key==="staff"?null:"tour-"+key;
   setGuide(TOUR[key][0],TOUR[key][1],"",clip);
   setNavHot(key);
   const prog=$("#tour-progress"); prog.innerHTML=NAVKEYS.map(k=>`<i class="${tourSeen.has(k)?"seen":""}"></i>`).join("");
@@ -4556,6 +4588,7 @@ function searchHits(q){
   [["Keep Your CRM — Salesforce, HubSpot, Dynamics","keepcrm","salesforce hubspot dynamics crm sync bring your own"],["Pricing — Basic $59.99 · Premium $99.99 · Enterprise $149.99 · Crew $19.99","pricing","pricing price seat basic premium enterprise crew cost"]].forEach(r=>{if(r[2].includes(q)||r[0].toLowerCase().includes(q))hits.push({label:r[0],detail:"Section",go:()=>go({view:r[1]})})});
   MODELS.forEach(m=>m.symbols.forEach((sym,i)=>{if(sym.label.toLowerCase().includes(q)&&hits.length<12)hits.push({label:sym.label,detail:m.name+" symbol · "+(sym.cat||"")+" · "+symPriceText(sym),go:()=>openDrawingWith(m.key,i)})}));
   if(!window.__trialMode&&typeof chatSearchHits==="function")hits.push(...chatSearchHits(q));
+  if(!window.__trialMode&&typeof staffSearchHits==="function")hits.push(...staffSearchHits(q));
   if(!window.__trialMode&&typeof pmSearchHits==="function")hits.push(...pmSearchHits(q));
   return hits.slice(0,10);
 }
@@ -5956,6 +5989,9 @@ function vCommunications(){
   const calls=CALLS.filter(x=>x.clientId===c.id);
   const meetN=MEETINGS.filter(m=>m.clientId===c.id).length;
   return `<p class="dim small mb" style="max-width:82ch"><strong>Uno Connect — every conversation with a client, in one place.</strong> Chat, text, calls and meetings all live in this one section — and all of it is client-based. Pick the client first: everything below belongs to them and files under their record.</p>
+  <section class="panel" style="padding:.8rem 1rem;margin-bottom:1rem" aria-label="Internal staff communications are separate">
+    <div class="toolbar"><span class="small" style="flex:1">🔒 <strong>Internal — staff only.</strong> Team-to-team messaging and the internal intercom live in <strong>Staff</strong>, completely separate from these client threads — nothing internal is ever tied to a client record.</span><button type="button" class="btn btn-ghost small" onclick="go({view:'staff'})">Open Staff →</button></div>
+  </section>
   ${typeof meetTodayPanelHTML==="function"?meetTodayPanelHTML():""}
   <section class="panel" style="padding:1rem;margin-bottom:1rem" aria-label="Pick the client">
     <p class="tiny dim" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 .35rem">1 · Pick the client first</p>
@@ -7687,7 +7723,7 @@ const DETAIL_EXPLAIN={
  project:["The project — running itself","Born the moment the estimate was accepted. A Gantt schedule with crews on every task, daily logs, RFIs, submittals, change orders, a punch list pinned to the plan, budget against actual — plus its drawings, its files and its own AI knowledge base. Everything about this job, in its vault.","tour-projects"],
  drawing:["Shop drawing & takeoff — pins landed, priced","A real shop drawing — LV-101, with walls, dimensions, runs and a title block. Your I'M HERE marker is live on the sheet, every device pin lands with its tag — CAM-01, WAP-01 — and its dashed run back to the head-end, and the table under the sheet lists exactly where each pin lands. Drag a symbol on and it prices itself into the bill of materials.","showcase-legends"]};
 function ariaClipFor(view){
-  return view==="library"?"showcase-library":view==="keepcrm"?"showcase-keepcrm-v2":view==="communications"?"tour-chat":"tour-"+view;
+  return view==="library"?"showcase-library":view==="keepcrm"?"showcase-keepcrm-v2":view==="communications"?"tour-chat":view==="staff"?null:"tour-"+view;
 }
 function ariaSection(view){
   view=view||route.view;
@@ -7739,6 +7775,7 @@ const EXPLAIN_TOPICS=[
  [/daily log/,"The daily log — who was on site, what got done, what got in the way, with the photos. Dictate it walking off the site and it's filed before you reach the truck.","tour-pm"],
  [/budget|actual|job cost/,"Budget against actual, live. The estimate said one thing, the project is spending another — you see the gap while you can still do something about it.","tour-pm"],
  [/calendar|meeting|\bmeet\b|join code/,"Everyone has their own Uno calendar, tied back to the vault. Full group meetings are built right in — invite the client with a join code, no account needed, share the floor plan, and the recording, transcript, summary and action items file themselves to the project.","showcase-unochat"],
+ [/staff|intercom|internal (call|message|messag|voice)|secure.*messag|press.to.talk|broadcast/,"Staff — the team's own floor. Secure staff messaging, one to one and in groups, plus the internal intercom: press-to-talk, call a teammate, or broadcast to the whole crew — all inside Uno Vault, no outside provider in the path. Caller ID is the person's Vault profile — name, photo, department, never a phone number. Every internal call is recorded and transcribed into that conversation's history, searchable like every other recording. Team only — nothing here touches a client record."],
  [/unochat|callme|channel|all hands|direct message|\bchat\b|\btext/,"UnoChat CallMe. Pick the group, then chat with the group, call the group, or meet with the group. Text, voice notes, calls and video — all on record, all searchable, all filed to the project and the client. Your personal cell number is never the one they see.","showcase-unochat"],
  [/help ?desk|support ticket|ticket queue|client portal|open a ticket|support request|escalat/,"Help Desk. Your clients sign in to a portal with their information already filled in from their record, and open a request in seconds — or they ask me first, and I answer from your knowledge base. Portal, email, phone call and my voice all land in one queue. Every ticket has a status, a priority, an owner and two clocks — first response and resolution — and a clock that runs out escalates the ticket on its own. Your team works it with the client's whole record beside the ticket, and internal notes stay internal.","tour-helpdesk"],
  [/call log|transcript|recording|office number|caller|voicemail|\bcalls?\b/,"Your calls. I answer on your office number, never your cell. Every call recorded, transcribed, matched by number and filed straight into that client's record — with the summary and the action items. You hear everything.","showcase-voice"],
@@ -7834,7 +7871,7 @@ function ariaExplainElement(el){
 }
 /* "explain this", "explain surveys", "what is this screen" — in the chat */
 function ariaChatExplain(q){
-  const aliases={home:"home",dashboard:"home",today:"today",tasks:"today",reports:"reports",clients:"clients",client:"clients",estimates:"estimates",estimate:"estimates",projects:"projects",project:"projects",invoices:"invoices",payments:"payments",recurring:"recurring",calls:"calls","unochat":"chat","callme":"chat",chat:"chat",surveys:"walks",survey:"walks",walks:"walks",service:"service","keep your crm":"keepcrm","bring your own":"keepcrm",pricing:"pricing",prices:"pricing","knowledge base":"knowledge",knowledge:"knowledge",sessions:"sessions",team:"team",gps:"team",payroll:"team",files:"files",library:"library",items:"items",vendors:"vendors",subcontractors:"subs",subs:"subs",sync:"sync",api:"sync",wizard:"wizard",setup:"wizard",settings:"settings",drawing:"drawing",takeoff:"drawing",legends:"drawing"};
+  const aliases={home:"home",dashboard:"home",today:"today",tasks:"today",reports:"reports",clients:"clients",client:"clients",estimates:"estimates",estimate:"estimates",projects:"projects",project:"projects",invoices:"invoices",payments:"payments",recurring:"recurring",calls:"calls","unochat":"chat","callme":"chat",chat:"chat",surveys:"walks",survey:"walks",walks:"walks",service:"service","keep your crm":"keepcrm","bring your own":"keepcrm",pricing:"pricing",prices:"pricing","knowledge base":"knowledge",knowledge:"knowledge",sessions:"sessions",team:"team",gps:"team",payroll:"team",staff:"staff",intercom:"staff",files:"files",library:"library",items:"items",vendors:"vendors",subcontractors:"subs",subs:"subs",sync:"sync",api:"sync",wizard:"wizard",setup:"wizard",settings:"settings",drawing:"drawing",takeoff:"drawing",legends:"drawing"};
   const asked=/\bexplain\b|what am i looking at|what is this|what'?s this|this section|this page|this screen/.test(q);
   const about=/tell me about/.test(q);
   if(!asked&&!about)return null;
@@ -8454,7 +8491,7 @@ document.addEventListener("click",e=>{
    She answers in her real recorded voice, words on screen, then picks
    the tour up exactly where it left off. A tour you paused yourself
    stays paused; the Resume button is yours. */
-const ARIA_QA={"helpdesk":{"label":"Help Desk","qa":[["How do clients get help?","Four doors, one queue. Your clients sign in to their portal — their information is already filled in from their record — and open a request, or they email, or they call and I take it, or they just ask me by voice right in the portal. However it arrives, it lands in the same queue: a ticket with a status, a priority, an owner, and two clocks on it — first response and resolution.","help desk support ticket tickets portal client help request queue email call voice aria"],["What happens if a ticket sits too long?","It escalates on its own. Every ticket runs a first-response clock and a resolution clock, set by its priority. Miss the first-response target and the ticket flags red and pings the owner. Harbor Residence's lobby camera ticket did exactly that this morning — it breached at thirty minutes and escalated to Jordan Blake. Nobody's request rots quietly.","escalate escalation timer clock sla first response resolution breach late sits long"]]},"calls":{"label":"Call Recordings","qa":[["Who answers the phone?","I do, on your office number, never your cell. Every call recorded, transcribed, matched by number and filed straight into that client's record, summary and action items included.","calls call answer phone office number cell recording transcript"],["Can I call out from in here?","Tap any number in the vault. The call goes out on the office number, recorded and transcribed, and files to that record when you hang up. Your personal cell is never the number they see.","call out click to call dial number recorded"]]},"communications":{"label":"Uno Connect","qa":[["Where do I chat, text, call or meet with a client?","All in one place — Uno Connect, right under Clients in the menu. It's client-based: you pick the client first, and then the whole page is theirs — chat threads, texts on the company number, calls on the office number, and meetings. Start or schedule a meeting there and the attendees come pre-filled from their record; they join by code, no account. Every message, text, call recording and transcript, meeting recording, Aria's notes, summary and action items file themselves under that client.","uno connect communications communication chat text texting call calls meeting meetings client pick first hub files record"],["Why does Uno Connect ask me to pick a client first?","Because every conversation belongs to a client. Picking the client first means nothing lands in the wrong place: the chat, the texts, the calls and the meetings you see are all that client's, and everything you start files straight onto their record — the same record as their projects and invoices.","pick client first why client-based belongs files record uno connect communications"]]},"chat":{"label":"UnoChat CallMe","qa":[["What is UnoChat CallMe?","Pick the group, then chat with the group, call the group, or meet with the group. Text, voice notes, calls and video, all on record and all filed to the project.","unochat callme chat group message crew channel"],["Can the client join a meeting?","With a join code, no account needed — they wait in the waiting room until you admit them, or they dial in by phone. Share your whole screen, a window, or a document or drawing from the vault, and mark it up together live. I transcribe every word with speakers labeled and captions on, and I take the notes: decisions, and action items with owners and deadlines that become real tasks. When you end it, the recording, transcript, my notes, the summary and the follow-up draft file themselves to the project.","meeting meet join code client video zoom calendar screen share transcript captions notes waiting room dial"]]},"client":{"label":"the client record","qa":[["What's on this client record?","Everything for this account. Surveys, takeoffs, estimates, projects, invoices, payments, service calls, calls, chats, emails and files, with the balance right at the top. You never go hunting again.","client record ledger balance everything account"],["Can I start anything from here?","That's the point of home base. Start a survey, build an estimate, log a call, open the chat, send a text. It all files back to this record automatically.","start anything survey estimate call chat text home base"]]},"clients":{"label":"Clients","qa":[["Why does everything start with the client?","Because that's how the work actually runs. Open a client and you get the full ledger. Estimates, projects, invoices, payments, calls, surveys, emails, files and service. One account, one page, home base.","client clients ledger account center home base"],["What happens when I add a new client?","Their vault builds itself. Folders, ledger, contacts, the lot. And their voice service stays locked until an admin creates their account, so nobody gets a number by accident.","new client add create account folders locked"]]},"drawing":{"label":"Drawings & Takeoffs","qa":[["Are these real drawing symbols?","Drawn symbols, not emoji. Complete legends for every trade, taken to the maximum, over six hundred of them. Or bring in your own library, your DWG, PDF or image symbols, saved in your vault.","symbols legend legends drawing drawings dwg library emoji"],["How does a drawing become money?","Drag a symbol onto the plan and it prices itself into the bill of materials. Counts, cable and labor ride along. One tap, and that bill of materials is the estimate.","takeoff bom bill materials price estimate drag quantit"]]},"estimates":{"label":"Estimates","qa":[["How fast can I build an estimate?","Tap pictures. Every item has a photo and a price, so the lines price themselves. Or bring the takeoff in and the bill of materials becomes the estimate in one tap.","estimate proposal build fast pictures catalog price"],["What happens when the client accepts?","The deposit hits the card on file, and the estimate flips straight into a project with the invoice already open. No retyping, and no chasing a check to get started.","accept accepted deposit card flips project sign"]]},"files":{"label":"Files","qa":[["Do I have to leave my drive?","Connect the drive you already use. OneDrive, Google Drive or Dropbox, or load files straight in. Every client and project gets its folders automatically.","files drive onedrive google dropbox folders upload"],["Who files everything?","I do. The plan goes to Drawings, the signed contract to Contracts, the invoice to Invoices. Nothing sits in a downloads pile again.","file files folders organize sort contracts drawings"]]},"home":{"label":"Dashboard","qa":[["What am I looking at on the Dashboard?","The Dashboard is the whole business at a glance. Open balance, overdue, estimates still out, money collected, and who's on site right now. Tap any number and you're in the records behind it. Nothing here is duplicated, and nothing needs a report to find.","home glance tiles balance dashboard overdue summary"],["How do the on-site timers work?","Nobody taps anything. The client address on file sets the fence. Cross in and you're checked off on site, timer running. Cross out and it stops, and the hours file themselves to payroll and billing.","geofence timer on site gps check in fence hours clock"]]},"invoices":{"label":"Invoices","qa":[["Do I have to chase overdue invoices?","No. Pass the due date and the invoice turns overdue on its own, red, right where you'll see it. Open, paid, overdue and draft are always honest.","invoice invoices overdue due chase bill"],["Where do invoices come from?","From the estimate or straight off the client ledger, lines and all. You never retype a number you already priced.","create invoice estimate ledger retype"]]},"items":{"label":"Items & Photos","qa":[["Why does every item have a photo?","So nobody guesses. Tap the picture on an estimate and it lands as a priced line, the right part, every time. This catalog feeds your estimates and your takeoff libraries.","items photos catalog picture part price"],["Can I add my own items?","Any time, with your photo and your price, per industry. Your library grows the way your business does.","add item own custom catalog"]]},"keepcrm":{"label":"Keep Your CRM","qa":[["Do I have to rip out Salesforce?","Keep it. Salesforce, HubSpot, Dynamics, two-way sync. Your clients and projects come in, and your surveys, takeoffs, calls and proof write back, with links. No rip and replace.","salesforce hubspot dynamics keep crm sync rip replace"],["What if I have no CRM at all?","Then Uno Vault is the CRM. Clients, proposals, projects, invoices, payroll, UnoChat and the AI voice receptionist, all together, all in one. Don't have one? Now you do.","no crm standalone itself all in one"]]},"knowledge":{"label":"the Knowledge Base","qa":[["What can I ask the knowledge base?","Anything about that project. Estimates, invoices, calls, surveys, emails, drawings. The answer cites the records it came from, and it never guesses from another client's file.","knowledge base ask project cites records question"],["Are my conversations with you saved?","Every one. Who asked, what I did, which fields I filled, where I took you. Just like a call recording, nothing I do is off the record.","sessions conversation saved transcript record guide"]]},"library":{"label":"Your Library","qa":[["What's in the library?","Items, vendors and subcontractors, side by side, never buried under one client. Order the takeoff from a vendor, or invite a sub onto any project, compliance checked first.","library items vendors subcontractors catalog"],["How do prices stay current?","Your catalog carries the photo, the name and the price, tied to the vendor who sells it. Update it once and every estimate and takeoff prices from the same truth.","prices catalog items photos vendor price list"]]},"payments":{"label":"Payments","qa":[["How can clients pay?","Card, check, cash or ACH. Every payment files against its invoice, with the method written on the record, and the balance updates everywhere at once.","pay payment payments card check cash ach method"],["Is the card kept on file?","Yes, securely with the processor, never in plain sight here. That's how deposits and recurring plans charge themselves without another phone call.","card on file secure processor deposit"]]},"pricing":{"label":"Pricing","qa":[["What does Uno Vault cost?","Basic $59.99, Premium $99.99, Enterprise $149.99 a seat a month, and crew seats $19.99. Installers shouldn't pay office price. 14 days free, no card.","price pricing cost seat basic premium enterprise crew trial"],["What's in each plan?","Basic is the working vault — CRM, estimates, projects, invoices, surveys, files, Uno Connect for every client conversation, and UnoChat for the crew. Premium adds the AI: Aria answering, takeoffs and drawings, the Zoom-class meetings with transcription and Aria's notes, Help Desk with its client portal and response clocks, Uno View, the project Knowledge Base, the live Team GPS map, payroll and recurring billing. Enterprise runs all of it across companies, with the Global Admin Help Desk, compliance gates and the CRM and accounting integrations.","plans tiers basic premium enterprise features included uno connect meetings help desk uno view gps"],["Why are crew seats cheaper?","Because the crew needs the field tools, not the whole office. Surveys, proof, Uno Connect, Uno View, chat and their tasks, at $19.99. Move the seat numbers here and it adds itself up.","crew seats cheaper installers field"]]},"projects":{"label":"Projects","qa":[["What lives inside a project?","The whole job. Gantt schedule, crews, daily logs, RFIs, change orders, a punch list pinned to the plan, budget against actual, plus its drawings, files and its own knowledge base.","project projects gantt schedule crews daily logs punch budget"],["How do you catch problems before the field does?","I watch the schedule, the trade layers and compliance. Two trades in the same ceiling on the same day? I flag the collision while there's still time to move it.","conflict collision problem flag gantt trades double booked"]]},"recurring":{"label":"Recurring Billing","qa":[["What bills itself here?","Monitoring, service and maintenance plans. Monthly, quarterly or annual, the vault generates the invoice, emails it, and charges the card on file. Money that comes in on its own.","recurring monitoring service plan monthly subscription mrr"],["What if a card declines?","Reminders escalate on their own, and the plan shows at risk on the dashboard. You hear about it from me, not from a missing deposit.","decline declines failed card reminder at risk"]]},"reports":{"label":"Reports","qa":[["Where do these numbers come from?","Straight from the ledger. Receivables, pipeline, payments and projects, all summed from the same records you work in every day. No exports, no retyping, and every row opens the record behind it.","reports numbers ledger receivables pipeline csv export"],["Can I get this into a spreadsheet?","You can. Any report downloads as a CSV for your accountant. But most days you won't need it, because the answer is already right here, live.","spreadsheet csv download accountant excel"]]},"service":{"label":"Service Calls","qa":[["Why won't this service call close?","No proof, no close. Service calls need both audio and video on file. Stills never suffice. Try SVC-1001. The video is missing, so the vault refuses. That's by design.","service close proof audio video stills refuse"],["Where does the proof end up?","On the client record and the service calls, with the hours and the map record behind it. Months later, when somebody asks, you don't argue. You press play.","proof record evidence hours dispute play"]]},"settings":{"label":"Settings & Setup","qa":[["What do I set up once?","Your company, your tax rate, your deposit default, invoice terms and alerts. That deposit default is what flips an accepted proposal into a project.","settings company tax deposit terms alerts defaults"],["Can I change industries later?","Re-run the setup wizard any time. Add a trade, change industries, refresh your branding. Your models, symbol libraries and folders update with it.","wizard industry trade setup model change"]]},"subs":{"label":"Subcontractors","qa":[["How do you keep subs compliant?","Licenses, insurance and certificate expirations, with alerts before they lapse. W-9s, contracts, rates, project history and 1099s. Every sub fully on file.","sub subs subcontractor insurance coi license compliance w9"],["What does a sub see on a project?","Exactly what they should. Their color, their layer, their tasks, scoped to their work. Invite them onto the plan and the rest of the vault stays yours.","invite sub project layer scoped see tasks"]]},"sync":{"label":"Connections & Sync","qa":[["What connects to Uno Vault?","The voice engine, your CRM, your accounting, your drive, through the API and MCP. And anything not connected says so, honestly, until it truly is.","connections sync api mcp cloudone quickbooks freshbooks integrate"],["Is a client's voice automatic?","Never. A client gets nothing, no assistant and no number, until an admin creates their account here. The gate is the point.","provision admin gate voice account number locked"]]},"team":{"label":"Team, GPS & Payroll","qa":[["Who can see what?","Permissions down to the field installer. Admin, pro, standard, read-only, field. Each person sees and touches only what their level allows, and GPS is on while logged in, admin-controlled.","permissions gps team admin installer roles access"],["Does it really run payroll?","Hours in, taxes out. Federal, state, Social Security, Medicare. Stubs emailed, W-2s, the W-3, 1099s and the 941 generated from the register. Every person has their own vault.","payroll taxes w2 1099 941 stubs hours"]]},"today":{"label":"Today & Tasks","qa":[["What needs attention today?","Today puts the day in one place. Open tasks, who's on site, and what's coming up, in the order it needs you. Tap any line and you're standing in the record behind it.","today tasks attention day schedule due"],["Can I add a task by talking?","Absolutely. Say, add a task, chase the insurance certificate, and it's on the list, owned and dated. Talk to me the same way you'd talk to your office.","add task talk voice create reminder"]]},"unoview":{"label":"Uno View","qa":[["What can Uno View identify?","Point the iPhone, the smart glasses or the tablet at anything. A camera, a panel, a label, a nameplate. I name it, describe it, and sum it up against your vault. Your price, your history, the latest manual and firmware.","uno view lens identify camera panel nameplate firmware manual glasses iphone tablet"],["What if I'm stuck on site?","Tap I'm stuck. I walk you through the checks chapter by chapter, your hands stay on the device, and you can text the boss or start a live meeting right from the picture.","stuck help site checks chapter boss meeting"]]},"vendors":{"label":"Vendors","qa":[["What's on a vendor record?","Reps, catalogs and price lists tied to your items, purchase orders, deliveries, bills, terms, and how they actually perform. Every vendor has their own vault.","vendor vendors supplier reps catalogs deliveries bills"],["Can I order a takeoff from here?","That's the idea. Finish the drawing, and the whole bill of materials becomes the purchase order. It writes itself.","purchase order order takeoff bom buy"]]},"walks":{"label":"Surveys","qa":[["How does a survey work?","Walk it once, dictating, with the iPhone, smart glasses or tablet. Load the floor plan or start blank, then drop proof pins where you're standing. Photo, video, note, right on the plan.","survey surveys walk floor plan pins dictate glasses"],["What if the plan changes later?","Load the new plan and not one pin moves. That one survey stays the record, and the takeoff and the proposal follow from it.","replace plan pins move revision blank"]]}};
+const ARIA_QA={"helpdesk":{"label":"Help Desk","qa":[["How do clients get help?","Four doors, one queue. Your clients sign in to their portal — their information is already filled in from their record — and open a request, or they email, or they call and I take it, or they just ask me by voice right in the portal. However it arrives, it lands in the same queue: a ticket with a status, a priority, an owner, and two clocks on it — first response and resolution.","help desk support ticket tickets portal client help request queue email call voice aria"],["What happens if a ticket sits too long?","It escalates on its own. Every ticket runs a first-response clock and a resolution clock, set by its priority. Miss the first-response target and the ticket flags red and pings the owner. Harbor Residence's lobby camera ticket did exactly that this morning — it breached at thirty minutes and escalated to Jordan Blake. Nobody's request rots quietly.","escalate escalation timer clock sla first response resolution breach late sits long"]]},"calls":{"label":"Call Recordings","qa":[["Who answers the phone?","I do, on your office number, never your cell. Every call recorded, transcribed, matched by number and filed straight into that client's record, summary and action items included.","calls call answer phone office number cell recording transcript"],["Can I call out from in here?","Tap any number in the vault. The call goes out on the office number, recorded and transcribed, and files to that record when you hang up. Your personal cell is never the number they see.","call out click to call dial number recorded"]]},"communications":{"label":"Uno Connect","qa":[["Where do I chat, text, call or meet with a client?","All in one place — Uno Connect, right under Clients in the menu. It's client-based: you pick the client first, and then the whole page is theirs — chat threads, texts on the company number, calls on the office number, and meetings. Start or schedule a meeting there and the attendees come pre-filled from their record; they join by code, no account. Every message, text, call recording and transcript, meeting recording, Aria's notes, summary and action items file themselves under that client.","uno connect communications communication chat text texting call calls meeting meetings client pick first hub files record"],["Why does Uno Connect ask me to pick a client first?","Because every conversation belongs to a client. Picking the client first means nothing lands in the wrong place: the chat, the texts, the calls and the meetings you see are all that client's, and everything you start files straight onto their record — the same record as their projects and invoices.","pick client first why client-based belongs files record uno connect communications"]]},"chat":{"label":"UnoChat CallMe","qa":[["What is UnoChat CallMe?","Pick the group, then chat with the group, call the group, or meet with the group. Text, voice notes, calls and video, all on record and all filed to the project.","unochat callme chat group message crew channel"],["Can the client join a meeting?","With a join code, no account needed — they wait in the waiting room until you admit them, or they dial in by phone. Share your whole screen, a window, or a document or drawing from the vault, and mark it up together live. I transcribe every word with speakers labeled and captions on, and I take the notes: decisions, and action items with owners and deadlines that become real tasks. When you end it, the recording, transcript, my notes, the summary and the follow-up draft file themselves to the project.","meeting meet join code client video zoom calendar screen share transcript captions notes waiting room dial"]]},"client":{"label":"the client record","qa":[["What's on this client record?","Everything for this account. Surveys, takeoffs, estimates, projects, invoices, payments, service calls, calls, chats, emails and files, with the balance right at the top. You never go hunting again.","client record ledger balance everything account"],["Can I start anything from here?","That's the point of home base. Start a survey, build an estimate, log a call, open the chat, send a text. It all files back to this record automatically.","start anything survey estimate call chat text home base"]]},"clients":{"label":"Clients","qa":[["Why does everything start with the client?","Because that's how the work actually runs. Open a client and you get the full ledger. Estimates, projects, invoices, payments, calls, surveys, emails, files and service. One account, one page, home base.","client clients ledger account center home base"],["What happens when I add a new client?","Their vault builds itself. Folders, ledger, contacts, the lot. And their voice service stays locked until an admin creates their account, so nobody gets a number by accident.","new client add create account folders locked"]]},"drawing":{"label":"Drawings & Takeoffs","qa":[["Are these real drawing symbols?","Drawn symbols, not emoji. Complete legends for every trade, taken to the maximum, over six hundred of them. Or bring in your own library, your DWG, PDF or image symbols, saved in your vault.","symbols legend legends drawing drawings dwg library emoji"],["How does a drawing become money?","Drag a symbol onto the plan and it prices itself into the bill of materials. Counts, cable and labor ride along. One tap, and that bill of materials is the estimate.","takeoff bom bill materials price estimate drag quantit"]]},"estimates":{"label":"Estimates","qa":[["How fast can I build an estimate?","Tap pictures. Every item has a photo and a price, so the lines price themselves. Or bring the takeoff in and the bill of materials becomes the estimate in one tap.","estimate proposal build fast pictures catalog price"],["What happens when the client accepts?","The deposit hits the card on file, and the estimate flips straight into a project with the invoice already open. No retyping, and no chasing a check to get started.","accept accepted deposit card flips project sign"]]},"files":{"label":"Files","qa":[["Do I have to leave my drive?","Connect the drive you already use. OneDrive, Google Drive or Dropbox, or load files straight in. Every client and project gets its folders automatically.","files drive onedrive google dropbox folders upload"],["Who files everything?","I do. The plan goes to Drawings, the signed contract to Contracts, the invoice to Invoices. Nothing sits in a downloads pile again.","file files folders organize sort contracts drawings"]]},"home":{"label":"Dashboard","qa":[["What am I looking at on the Dashboard?","The Dashboard is the whole business at a glance. Open balance, overdue, estimates still out, money collected, and who's on site right now. Tap any number and you're in the records behind it. Nothing here is duplicated, and nothing needs a report to find.","home glance tiles balance dashboard overdue summary"],["How do the on-site timers work?","Nobody taps anything. The client address on file sets the fence. Cross in and you're checked off on site, timer running. Cross out and it stops, and the hours file themselves to payroll and billing.","geofence timer on site gps check in fence hours clock"]]},"invoices":{"label":"Invoices","qa":[["Do I have to chase overdue invoices?","No. Pass the due date and the invoice turns overdue on its own, red, right where you'll see it. Open, paid, overdue and draft are always honest.","invoice invoices overdue due chase bill"],["Where do invoices come from?","From the estimate or straight off the client ledger, lines and all. You never retype a number you already priced.","create invoice estimate ledger retype"]]},"items":{"label":"Items & Photos","qa":[["Why does every item have a photo?","So nobody guesses. Tap the picture on an estimate and it lands as a priced line, the right part, every time. This catalog feeds your estimates and your takeoff libraries.","items photos catalog picture part price"],["Can I add my own items?","Any time, with your photo and your price, per industry. Your library grows the way your business does.","add item own custom catalog"]]},"keepcrm":{"label":"Keep Your CRM","qa":[["Do I have to rip out Salesforce?","Keep it. Salesforce, HubSpot, Dynamics, two-way sync. Your clients and projects come in, and your surveys, takeoffs, calls and proof write back, with links. No rip and replace.","salesforce hubspot dynamics keep crm sync rip replace"],["What if I have no CRM at all?","Then Uno Vault is the CRM. Clients, proposals, projects, invoices, payroll, UnoChat and the AI voice receptionist, all together, all in one. Don't have one? Now you do.","no crm standalone itself all in one"]]},"knowledge":{"label":"the Knowledge Base","qa":[["What can I ask the knowledge base?","Anything about that project. Estimates, invoices, calls, surveys, emails, drawings. The answer cites the records it came from, and it never guesses from another client's file.","knowledge base ask project cites records question"],["Are my conversations with you saved?","Every one. Who asked, what I did, which fields I filled, where I took you. Just like a call recording, nothing I do is off the record.","sessions conversation saved transcript record guide"]]},"library":{"label":"Your Library","qa":[["What's in the library?","Items, vendors and subcontractors, side by side, never buried under one client. Order the takeoff from a vendor, or invite a sub onto any project, compliance checked first.","library items vendors subcontractors catalog"],["How do prices stay current?","Your catalog carries the photo, the name and the price, tied to the vendor who sells it. Update it once and every estimate and takeoff prices from the same truth.","prices catalog items photos vendor price list"]]},"payments":{"label":"Payments","qa":[["How can clients pay?","Card, check, cash or ACH. Every payment files against its invoice, with the method written on the record, and the balance updates everywhere at once.","pay payment payments card check cash ach method"],["Is the card kept on file?","Yes, securely with the processor, never in plain sight here. That's how deposits and recurring plans charge themselves without another phone call.","card on file secure processor deposit"]]},"pricing":{"label":"Pricing","qa":[["What does Uno Vault cost?","Basic $59.99, Premium $99.99, Enterprise $149.99 a seat a month, and crew seats $19.99. Installers shouldn't pay office price. 14 days free, no card.","price pricing cost seat basic premium enterprise crew trial"],["What's in each plan?","Basic is the working vault — CRM, estimates, projects, invoices, surveys, files, Uno Connect for every client conversation, and UnoChat for the crew. Premium adds the AI: Aria answering, takeoffs and drawings, the Zoom-class meetings with transcription and Aria's notes, Help Desk with its client portal and response clocks, Uno View, the project Knowledge Base, the live Team GPS map, payroll and recurring billing. Enterprise runs all of it across companies, with the Global Admin Help Desk, compliance gates and the CRM and accounting integrations.","plans tiers basic premium enterprise features included uno connect meetings help desk uno view gps"],["Why are crew seats cheaper?","Because the crew needs the field tools, not the whole office. Surveys, proof, Uno Connect, Uno View, chat and their tasks, at $19.99. Move the seat numbers here and it adds itself up.","crew seats cheaper installers field"]]},"projects":{"label":"Projects","qa":[["What lives inside a project?","The whole job. Gantt schedule, crews, daily logs, RFIs, change orders, a punch list pinned to the plan, budget against actual, plus its drawings, files and its own knowledge base.","project projects gantt schedule crews daily logs punch budget"],["How do you catch problems before the field does?","I watch the schedule, the trade layers and compliance. Two trades in the same ceiling on the same day? I flag the collision while there's still time to move it.","conflict collision problem flag gantt trades double booked"]]},"recurring":{"label":"Recurring Billing","qa":[["What bills itself here?","Monitoring, service and maintenance plans. Monthly, quarterly or annual, the vault generates the invoice, emails it, and charges the card on file. Money that comes in on its own.","recurring monitoring service plan monthly subscription mrr"],["What if a card declines?","Reminders escalate on their own, and the plan shows at risk on the dashboard. You hear about it from me, not from a missing deposit.","decline declines failed card reminder at risk"]]},"reports":{"label":"Reports","qa":[["Where do these numbers come from?","Straight from the ledger. Receivables, pipeline, payments and projects, all summed from the same records you work in every day. No exports, no retyping, and every row opens the record behind it.","reports numbers ledger receivables pipeline csv export"],["Can I get this into a spreadsheet?","You can. Any report downloads as a CSV for your accountant. But most days you won't need it, because the answer is already right here, live.","spreadsheet csv download accountant excel"]]},"service":{"label":"Service Calls","qa":[["Why won't this service call close?","No proof, no close. Service calls need both audio and video on file. Stills never suffice. Try SVC-1001. The video is missing, so the vault refuses. That's by design.","service close proof audio video stills refuse"],["Where does the proof end up?","On the client record and the service calls, with the hours and the map record behind it. Months later, when somebody asks, you don't argue. You press play.","proof record evidence hours dispute play"]]},"settings":{"label":"Settings & Setup","qa":[["What do I set up once?","Your company, your tax rate, your deposit default, invoice terms and alerts. That deposit default is what flips an accepted proposal into a project.","settings company tax deposit terms alerts defaults"],["Can I change industries later?","Re-run the setup wizard any time. Add a trade, change industries, refresh your branding. Your models, symbol libraries and folders update with it.","wizard industry trade setup model change"]]},"subs":{"label":"Subcontractors","qa":[["How do you keep subs compliant?","Licenses, insurance and certificate expirations, with alerts before they lapse. W-9s, contracts, rates, project history and 1099s. Every sub fully on file.","sub subs subcontractor insurance coi license compliance w9"],["What does a sub see on a project?","Exactly what they should. Their color, their layer, their tasks, scoped to their work. Invite them onto the plan and the rest of the vault stays yours.","invite sub project layer scoped see tasks"]]},"sync":{"label":"Connections & Sync","qa":[["What connects to Uno Vault?","The voice engine, your CRM, your accounting, your drive, through the API and MCP. And anything not connected says so, honestly, until it truly is.","connections sync api mcp cloudone quickbooks freshbooks integrate"],["Is a client's voice automatic?","Never. A client gets nothing, no assistant and no number, until an admin creates their account here. The gate is the point.","provision admin gate voice account number locked"]]},"staff":{"label":"Staff — Internal Messaging & Intercom","qa":[["How do we message each other securely?","Right here in Staff — the team's own section, next to Team in the menu. One-to-one threads and group threads — All Hands, Field Crew, Office — and every message stays inside the vault. It's team only: completely separate from Uno Connect, where client conversations live, and nothing here is tied to a client record.","staff secure messaging message team internal ehr threads group unread"],["How does the internal intercom work?","It's voice inside the platform itself — no phone company and no outside provider in the path. Press-to-talk to one person, call them from the directory, or broadcast to the whole crew. Caller ID comes from the person's Vault profile: name, photo and department — there is no phone number involved.","intercom internal voice press to talk broadcast caller id department no provider phone number"],["Are internal calls recorded?","Yes — the same rule as every call in the vault. Internal calls are recorded and transcribed, and the recording, the speaker-labeled transcript and a summary land right in that staff conversation's history, searchable from the vault search up top.","internal call recorded recording transcript history searchable summary"]]},"team":{"label":"Team, GPS & Payroll","qa":[["Who can see what?","Permissions down to the field installer. Admin, pro, standard, read-only, field. Each person sees and touches only what their level allows, and GPS is on while logged in, admin-controlled.","permissions gps team admin installer roles access"],["Does it really run payroll?","Hours in, taxes out. Federal, state, Social Security, Medicare. Stubs emailed, W-2s, the W-3, 1099s and the 941 generated from the register. Every person has their own vault.","payroll taxes w2 1099 941 stubs hours"]]},"today":{"label":"Today & Tasks","qa":[["What needs attention today?","Today puts the day in one place. Open tasks, who's on site, and what's coming up, in the order it needs you. Tap any line and you're standing in the record behind it.","today tasks attention day schedule due"],["Can I add a task by talking?","Absolutely. Say, add a task, chase the insurance certificate, and it's on the list, owned and dated. Talk to me the same way you'd talk to your office.","add task talk voice create reminder"]]},"unoview":{"label":"Uno View","qa":[["What can Uno View identify?","Point the iPhone, the smart glasses or the tablet at anything. A camera, a panel, a label, a nameplate. I name it, describe it, and sum it up against your vault. Your price, your history, the latest manual and firmware.","uno view lens identify camera panel nameplate firmware manual glasses iphone tablet"],["What if I'm stuck on site?","Tap I'm stuck. I walk you through the checks chapter by chapter, your hands stay on the device, and you can text the boss or start a live meeting right from the picture.","stuck help site checks chapter boss meeting"]]},"vendors":{"label":"Vendors","qa":[["What's on a vendor record?","Reps, catalogs and price lists tied to your items, purchase orders, deliveries, bills, terms, and how they actually perform. Every vendor has their own vault.","vendor vendors supplier reps catalogs deliveries bills"],["Can I order a takeoff from here?","That's the idea. Finish the drawing, and the whole bill of materials becomes the purchase order. It writes itself.","purchase order order takeoff bom buy"]]},"walks":{"label":"Surveys","qa":[["How does a survey work?","Walk it once, dictating, with the iPhone, smart glasses or tablet. Load the floor plan or start blank, then drop proof pins where you're standing. Photo, video, note, right on the plan.","survey surveys walk floor plan pins dictate glasses"],["What if the plan changes later?","Load the new plan and not one pin moves. That one survey stays the record, and the takeoff and the proposal follow from it.","replace plan pins move revision blank"]]}};
 const ASK_VIEW={estimate:"estimates",invoice:"invoices",walk:"walks",project:"projects",sessions:"knowledge",wizard:"settings"};
 let ariaHold=null,askBusy=false,askRec=null,askResumeTimer=null,askLastKey="",askCleanup=null,askTypedOver=false;
 function askKey(){const v=(typeof route!=="undefined"&&route.view)||"home";
@@ -9683,6 +9720,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     {label:"UnoChat CallMe",sub:"Demo stop 8 · chat, call, meet the group",kind:"chat",show:7,view:"chat",match:["chat"]},
     {label:"Call Recordings",sub:"Demo stop 9 · Aria answers on your office number",kind:"calls",show:8,view:"calls",match:["calls"]},
     {label:"Team",sub:"Demo stop 10 · team, GPS & payroll",kind:"team",show:9,view:"team",match:["team"]},
+    {label:"Staff — Internal",sub:"Section tour · secure staff messaging & the internal intercom",kind:"chat",view:"staff",match:["staff"]},
     {label:"Your Library",sub:"Demo stop 11 · items, vendors & subs",kind:"clients",show:10,view:"library",match:["library"]},
     {label:"Recurring Billing",sub:"Demo stop 12 · plans that bill themselves",kind:"doc",total:"MRR · auto-charge",show:11,view:"recurring",match:["recurring"]},
     {label:"Reports",sub:"Demo stop 13 · straight from the ledger",kind:"chart",show:12,view:"reports",match:["reports"]},
@@ -11205,6 +11243,338 @@ if(window.MutationObserver){
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);else bind();
 })();
 </script>
+
+<script>
+"use strict";
+/* =============== Staff — secure staff messaging + internal voice intercom ===============
+   One internal section holding both halves, team only:
+   · Secure staff messaging — one-to-one and group staff threads with
+     unread counts, typed or dictated compose. Completely separate from
+     Uno Connect: nothing here is tied to a client record.
+   · Internal voice intercom — voice inside the platform itself, no
+     third-party provider in the path. Press-to-talk, one-to-one calls
+     and a whole-crew broadcast from the staff directory. Caller ID is
+     the person's Vault profile — name, photo, department — never a
+     phone number.
+   · Every internal call is recorded and transcribed into that staff
+     thread's history in the vault: playable staged recording,
+     speaker-labeled transcript and summary, searchable like the
+     client call recordings.
+   Demo staging, stated plainly in the section: calls are simulated in
+   the page (call screen, timer, end call) the same way Meetings stages
+   dial-in — no live connection is claimed. */
+const STAFF_DEPT={"Jordan Blake":"Operations","Casey Nguyen":"Project Management","Sam Ortiz":"Field Operations","Robin Ellis":"Office & Finance"};
+const staffDept=name=>STAFF_DEPT[name]||((TEAM.find(m=>m.name===name)||{}).title||"Team");
+const staffMember=name=>TEAM.find(m=>m.name===name);
+let STAFF_THREADS=[
+{id:"grp-all",kind:"group",name:"All Hands — Staff",sub:"Group thread · the whole team",members:["Jordan Blake","Casey Nguyen","Sam Ortiz","Robin Ellis"],unread:1,messages:[
+ {from:"Jordan Blake",when:"Dec 22 · 7:05 AM",kind:"text",text:"Morning, everyone — the office closes at 3 PM Friday for the holiday. Field crews: hours in by Thursday noon so payroll closes clean."},
+ {from:"Jordan Blake",when:"Dec 21 · 4:02 PM",kind:"call",dur:"0:47",text:"Intercom broadcast — Jordan Blake to the whole crew",summary:"Office closes 3 PM Friday; supply-room restock lands Wednesday; Thursday noon is the payroll cutoff.",lines:[["Jordan Blake","Quick one, everyone — two things. The office closes at three on Friday for the holiday."],["Jordan Blake","Supply-room restock lands Wednesday morning, and Thursday noon is the payroll cutoff this week. That's all — thanks, everybody."]]},
+ {from:"Sam Ortiz",when:"Dec 22 · 7:20 AM",kind:"text",text:"Copy that — Truck 2 is stocked and the second ladder is on it."}]},
+{id:"grp-field",kind:"group",name:"Field Crew",sub:"Group thread · Jordan, Casey & Sam",members:["Jordan Blake","Casey Nguyen","Sam Ortiz"],unread:0,messages:[
+ {from:"Sam Ortiz",when:"Dec 21 · 6:48 PM",kind:"text",text:"Corridor drops are pulled and tested. Ready for trim-out whenever the ceiling closes."},
+ {from:"Casey Nguyen",when:"Dec 21 · 6:55 PM",kind:"text",text:"Nice. Inspection prep moved to 8 AM Thursday — calendar's updated for both of you."}]},
+{id:"grp-office",kind:"group",name:"Office",sub:"Group thread · Jordan, Casey & Robin",members:["Jordan Blake","Casey Nguyen","Robin Ellis"],unread:0,messages:[
+ {from:"Robin Ellis",when:"Dec 21 · 3:15 PM",kind:"text",text:"New-hire paperwork is filed in the vault — two forms still need signatures, I flagged them."},
+ {from:"Jordan Blake",when:"Dec 21 · 3:22 PM",kind:"text",text:"Saw them. I'll sign tonight — thanks for flagging."}]},
+{id:"dm-casey",kind:"dm",name:"Casey Nguyen",sub:"Direct · Project Management",member:"Casey Nguyen",unread:2,messages:[
+ {from:"Casey Nguyen",when:"Dec 20 · 2:40 PM",kind:"call",dur:"3:12",text:"Internal call — Casey Nguyen ↔ Jordan Blake",summary:"Thursday's inspection prep moves to 8 AM; Casey resequences the crew board to match.",lines:[["Casey Nguyen","Can we move Thursday's inspection prep to eight? I've got a site walk at seven."],["Jordan Blake","Eight works. Resequence the crew board so Sam sees the new start."],["Casey Nguyen","Done — I'll update the board and the calendar tonight."]]},
+ {from:"Casey Nguyen",when:"Dec 22 · 8:02 AM",kind:"text",text:"Crew board is resequenced for Thursday — prep at 8, walk at 7 stays mine."},
+ {from:"Casey Nguyen",when:"Dec 22 · 8:03 AM",kind:"text",text:"Also: the supply order needs your sign-off before Wednesday. It's in your queue."}]},
+{id:"dm-sam",kind:"dm",name:"Sam Ortiz",sub:"Direct · Field Operations",member:"Sam Ortiz",unread:1,messages:[
+ {from:"Sam Ortiz",when:"Dec 21 · 7:58 AM",kind:"call",dur:"1:42",text:"Internal call — Sam Ortiz ↔ Jordan Blake",summary:"Lift confirmed for Thursday 7 AM; second ladder loaded on Truck 2.",lines:[["Sam Ortiz","Lift is confirmed for Thursday, seven AM, driver's got the address."],["Jordan Blake","Good. Put the second ladder on Truck 2 so we're not waiting on a swap."],["Sam Ortiz","Already on it — I'll send a photo when it's loaded."]]},
+ {from:"Sam Ortiz",when:"Dec 22 · 7:31 AM",kind:"text",text:"Photo's in the truck record — ladder's loaded, we're set for Thursday."}]},
+{id:"dm-robin",kind:"dm",name:"Robin Ellis",sub:"Direct · Office & Finance",member:"Robin Ellis",unread:0,messages:[
+ {from:"Robin Ellis",when:"Dec 21 · 9:12 AM",kind:"text",text:"Payroll closes Thursday noon this week — holiday schedule. Anyone late with hours gets a nudge from me Wednesday."},
+ {from:"Jordan Blake",when:"Dec 21 · 9:20 AM",kind:"text",text:"Posted it in All Hands too. Thanks, Robin."}]}
+];
+let staffSel="grp-all", staffNote="", staffCall=null, staffIncoming=null, staffPTT=null, staffTickInt=null, staffTxInt=null, staffPlayKey=null;
+const staffThread=()=>STAFF_THREADS.find(t=>t.id===staffSel)||STAFF_THREADS[0];
+const staffUnreadTotal=()=>STAFF_THREADS.reduce((s,t)=>s+(t.unread||0),0);
+function syncStaffCount(){
+  const n=staffUnreadTotal();
+  document.querySelectorAll("[data-staff-badge]").forEach(b=>{b.textContent=n;b.hidden=!n;b.setAttribute("aria-label",n+" unread staff message"+(n===1?"":"s"))});
+}
+function staffAvatarHTML(name,size){
+  const m=staffMember(name);
+  if(m)return teamAvatar(m,`style="width:${size}px;height:${size}px;font-size:${Math.round(size*0.36)}px"`);
+  return `<span class="avatar avatar-ini" style="width:${size}px;height:${size}px;font-size:${Math.round(size*0.36)}px" aria-hidden="true">${esc(initials(name))}</span>`;
+}
+function staffPresence(name){const p=(typeof PRESENCE!=="undefined"&&PRESENCE[name])||["off","Offline"];return p}
+function staffPlayToggle(btn){
+  const key=btn.getAttribute("data-staff-play");
+  if(staffPlayKey===key){try{speechSynthesis.cancel()}catch(e){} staffPlayKey=null; btn.textContent="▶ Play recording"; return}
+  const t=STAFF_THREADS.find(x=>x.id===btn.getAttribute("data-staff-thread"));
+  const m=t&&t.messages[+btn.getAttribute("data-staff-msg")];
+  if(!m||!m.lines)return;
+  try{speechSynthesis.cancel()}catch(e){}
+  staffPlayKey=key; btn.textContent="⏹ Stop";
+  try{
+    const u=new SpeechSynthesisUtterance(m.lines.map(l=>l[0]+": "+l[1]).join(". "));
+    u.onend=()=>{if(staffPlayKey===key){staffPlayKey=null;const b=document.querySelector('[data-staff-play="'+key+'"]');if(b)b.textContent="▶ Play recording"}};
+    speechSynthesis.speak(u);
+  }catch(e){staffPlayKey=null;btn.textContent="▶ Play recording"}
+}
+function staffMsgHTML(t,m,idx){
+  const me=m.from==="Jordan Blake";
+  if(m.kind==="call"){
+    const key=t.id+"-"+idx;
+    return `<div class="msg"><span class="avatar avatar-ini" aria-hidden="true">${initials(m.from)}</span>
+    <div class="grow"><p class="small" style="margin:0"><strong>${esc(m.from)}${me?" (you)":""}</strong> <span class="dim">· ${esc(m.when)}</span> ${chip("blue","📞 Internal call "+(m.dur||""))} ${chip("green","● Recording on file")} <span class="tiny dim">· in this thread's history</span></p>
+    <p class="small" style="margin:.2rem 0 0">${esc(m.text)}</p>
+    ${m.summary?`<p class="small" style="margin:.35rem 0 0"><strong>Summary:</strong> ${esc(m.summary)}</p>`:""}
+    <div class="toolbar" style="margin-top:.45rem"><button type="button" class="btn btn-ghost small" data-staff-play="${key}" data-staff-thread="${t.id}" data-staff-msg="${idx}">▶ Play recording</button><span class="tiny dim">Demo playback reads the transcript aloud — in production this plays the actual recorded audio.</span></div>
+    ${m.lines&&m.lines.length?`<details class="rec" style="margin-top:.5rem"><summary>Transcript — speakers labeled</summary><div style="display:grid;gap:.35rem;margin-top:.45rem">${m.lines.map(l=>`<p class="small" style="margin:0"><strong>${esc(l[0])}:</strong> ${esc(l[1])}</p>`).join("")}</div></details>`:""}
+    </div></div>`;
+  }
+  if(m.kind==="voice"){
+    return `<div class="msg"><span class="avatar avatar-ini" aria-hidden="true">${initials(m.from)}</span>
+    <div class="grow"><p class="small" style="margin:0"><strong>${esc(m.from)}${me?" (you)":""}</strong> <span class="dim">· ${esc(m.when)}</span> ${chip("blue","🎙 Press-to-talk "+(m.dur||""))} <span class="tiny dim">· on record</span></p>
+    ${m.audio?`<audio controls src="${m.audio}" style="width:100%;max-width:340px;margin-top:.4rem"></audio>`:`<p class="small" style="margin:.2rem 0 0">Voice message — recorded on the intercom.</p>`}
+    ${m.transcript?`<p class="small dim" style="margin:.3rem 0 0"><strong>Transcript:</strong> ${esc(m.transcript)}</p>`:""}
+    </div></div>`;
+  }
+  if(m.kind==="missed"){
+    return `<div class="msg"><span class="avatar avatar-ini" aria-hidden="true">${initials(m.from)}</span>
+    <div class="grow"><p class="small" style="margin:0"><strong>${esc(m.from)}</strong> <span class="dim">· ${esc(m.when)}</span> ${chip("red","Missed internal call")}</p>
+    <p class="small dim" style="margin:.2rem 0 0">${esc(m.text)}</p></div></div>`;
+  }
+  return `<div class="msg"><span class="avatar avatar-ini" aria-hidden="true">${initials(m.from)}</span>
+  <div class="grow"><p class="small" style="margin:0"><strong>${esc(m.from)}${me?" (you)":""}</strong> <span class="dim">· ${esc(m.when)}</span> <span class="tiny dim">· on record</span></p>
+  <p class="small" style="margin:.2rem 0 0">${esc(m.text)}</p></div></div>`;
+}
+function staffCallerCardHTML(name,dept,size){
+  return `<div style="display:flex;gap:.9rem;align-items:center">${staffAvatarHTML(name,size||64)}
+  <div><p style="margin:0;font-weight:800;font-size:1.12rem">${esc(name)}</p>
+  <p class="small dim" style="margin:.1rem 0 0">${esc(dept||staffDept(name))} · <span class="dot ${staffPresence(name)[0]}" aria-hidden="true"></span> ${esc(staffPresence(name)[1])}</p>
+  <p class="tiny dim" style="margin:.15rem 0 0">Caller ID from their Vault profile — no phone number is involved in an internal call.</p></div></div>`;
+}
+function staffIncomingHTML(){
+  if(!staffIncoming)return "";
+  const name=staffIncoming;
+  return `<section class="panel" style="padding:1rem;border-color:var(--warn);margin-bottom:1rem" aria-label="Incoming internal call">
+  <p class="tiny dim" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 .6rem">📲 Incoming internal call — intercom</p>
+  ${staffCallerCardHTML(name)}
+  <div class="toolbar" style="margin-top:.85rem"><button type="button" class="btn btn-primary" id="staff-answer">Answer</button><button type="button" class="btn btn-ghost" id="staff-decline">Decline</button>
+  <span class="small dim">Demo: this incoming call is staged in the page — in production it rings right here, inside the vault.</span></div></section>`;
+}
+const STAFF_CALL_SCRIPT=[
+ ["other","Checking in from my end — everything's on track here."],
+ ["you","Good. Walk me through where it stands."],
+ ["other","We're set for the next step, and the crew board matches the calendar."],
+ ["you","Then let's lock it in — I'll note it in this thread when we hang up."],
+ ["other","Locked in. Anything else before we close?"],
+ ["you","That's everything. The recording and transcript will be right here in the thread."]];
+function staffCallHTML(){
+  const st=staffCall; if(!st)return "";
+  const others=st.people.filter(n=>n!=="Jordan Blake");
+  return `<section class="panel" style="padding:1rem;border-color:var(--accent);margin-bottom:1rem" aria-label="Internal call in progress">
+  <div class="toolbar"><h3 style="font-size:1.05rem;flex:1">📞 ${esc(st.title)}</h3><span class="rec-dot">● REC</span><strong id="staff-timer">0:00</strong>${chip("green","Recording — files to this thread")}</div>
+  <p class="small dim" style="margin:.3rem 0 .8rem">Internal intercom — inside Uno Vault only. No phone number, no outside provider in the path. Demo: this call is staged in the page, the same way Meetings stages dial-in — no live connection is made.</p>
+  <div style="display:grid;gap:.8rem">${others.length===1?staffCallerCardHTML(others[0]):others.map(n=>staffCallerCardHTML(n,staffDept(n),48)).join("")}</div>
+  <div style="border-top:1px solid var(--border);margin-top:.9rem;padding-top:.7rem">
+    <p class="tiny dim" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 .4rem">Live transcript — speakers labeled</p>
+    <div class="tx-feed" id="staff-tx-feed" style="max-height:200px">${st.lines.length?st.lines.map(l=>`<p class="small"><strong>${esc(l[0])}</strong><br>${esc(l[1])}</p>`).join(""):`<p class="small dim" style="margin:0">Aria is transcribing — the first lines land here as you talk.</p>`}</div>
+  </div>
+  <div class="toolbar" style="margin-top:.85rem">
+    <button type="button" class="btn btn-ghost" id="staff-mute">${st.muted?"🎙 Unmute":"🔇 Mute"}</button>
+    <button type="button" class="btn" id="staff-end" style="background:var(--danger);color:#fff;font-weight:700;flex:1;justify-content:center">End call — file recording & transcript</button>
+  </div></section>`;
+}
+function staffPTTHTML(){
+  const p=staffPTT; if(!p)return "";
+  return `<section class="panel" style="padding:1rem;border-color:var(--accent);margin-bottom:1rem" aria-label="Press to talk">
+  <div class="toolbar"><h3 style="font-size:1.02rem;flex:1">🎙 ${p.broadcast?"Broadcasting to the whole crew":"Talking to "+esc(p.targetName)}</h3><span class="rec-dot">● LIVE</span><strong id="staff-timer">0:00</strong></div>
+  <p class="small dim" style="margin:.3rem 0 .7rem">${p.broadcast?"Every team member hears this at once, and the message lands in All Hands — Staff with its transcript.":"Release to send — the voice message lands in your thread with "+esc(p.targetName)+", transcribed and on record."} Demo: staged in this page; your mic is used only if this browser allows it.</p>
+  <button type="button" class="btn btn-primary" id="staff-ptt-stop" style="width:100%;justify-content:center">⏹ Release — send the voice message</button></section>`;
+}
+function staffDirectoryHTML(){
+  const others=TEAM.filter(m=>m.name!=="Jordan Blake");
+  const card=m=>{
+    const p=staffPresence(m.name);
+    return `<div class="do-card"><div style="display:flex;gap:.7rem;align-items:center">${staffAvatarHTML(m.name,52)}<div class="grow" style="min-width:0"><strong style="display:block">${esc(m.name)}</strong><span class="small dim">${esc(staffDept(m.name))} · ${esc(m.title)}</span><br><span class="small"><span class="dot ${p[0]}" aria-hidden="true"></span> ${esc(p[1])}</span></div></div>
+    <div class="toolbar" style="margin-top:.4rem">
+      <button type="button" class="btn btn-ghost small" data-staff-msgto="${esc(m.name)}">💬 Message</button>
+      <button type="button" class="btn btn-primary small" data-staff-call="${esc(m.name)}">📞 Call</button>
+      <button type="button" class="btn btn-ghost small" data-staff-ptt="${esc(m.name)}">🎙 Press to talk</button>
+    </div></div>`;
+  };
+  return `<section class="panel" style="padding:1rem;margin-bottom:1rem" aria-label="Staff directory — internal intercom">
+  <div class="toolbar"><h3 style="font-size:1.05rem;flex:1">Staff directory — internal intercom</h3><button type="button" class="btn btn-ghost small" id="staff-stage-incoming">📲 Demo: stage an incoming call</button></div>
+  <p class="small dim" style="margin:.3rem 0 .8rem;max-width:82ch">Voice that never leaves the platform — no phone company, no outside provider. Caller ID is each person's Vault profile: name, photo and department. There is no phone number to show, because no phone network is involved.</p>
+  <div class="do3">
+    <div class="do-card" style="border-color:var(--accent)"><span class="big" aria-hidden="true">📣</span><h4>Broadcast — whole crew</h4><p class="small dim" style="margin:0">Press to talk and every team member hears it at once. It lands in All Hands — Staff, transcribed and on record.</p><button type="button" class="btn btn-primary" id="staff-broadcast">🎙 Broadcast to the whole crew</button></div>
+    ${others.map(card).join("")}
+  </div></section>`;
+}
+function vStaff(){
+  const t=staffThread();
+  const groups=[["Group threads",STAFF_THREADS.filter(x=>x.kind==="group")],["Direct — one to one",STAFF_THREADS.filter(x=>x.kind==="dm")]];
+  const unread=staffUnreadTotal();
+  return `<p class="dim small mb" style="max-width:84ch"><strong>Team only — and completely separate from client communications.</strong> Secure staff messaging and the internal voice intercom live here, in one internal section. Nothing in Staff is tied to a client record, and nothing here appears in Uno Connect. Internal calls are recorded and transcribed into the conversation's history in the vault — searchable like every other recording.</p>
+  ${staffNote?`<p class="note note-ok mb" role="status">${esc(staffNote)}</p>`:""}
+  <div id="staff-live-slot">${staffIncomingHTML()}${staffCallHTML()}${staffPTTHTML()}</div>
+  ${staffDirectoryHTML()}
+  <div class="chat-grid">
+   <aside class="panel" style="padding:.7rem" aria-label="Staff threads">
+    <label class="lbl" for="staff-q">Search staff messages & call history</label>
+    <input class="input" id="staff-q" type="search" placeholder="“lift”, “payroll”, “ladder”…" style="margin-bottom:.6rem">
+    <div id="staff-hits"></div>
+    <p class="small" style="margin:.2rem .4rem .4rem"><strong>${unread} unread</strong> <span class="dim">across ${STAFF_THREADS.length} staff threads</span></p>
+    ${groups.map(g=>`<p class="tiny dim" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:.7rem .4rem .25rem">${g[0]}</p>
+      ${g[1].map(x=>{const p=x.kind==="dm"?(staffPresence(x.name)[0]):null;
+        return `<button type="button" class="chan ${x.id===staffSel?"on":""}" data-staff-thread="${x.id}">${p?`<span class="dot ${p}" aria-hidden="true"></span>`:`<span aria-hidden="true">👥</span>`}<span class="grow"><span class="trunc" style="font-weight:600;font-size:.9rem">${esc(x.name)}</span><span class="trunc tiny dim">${esc(x.sub)}</span></span>${x.unread?chip("red",x.unread+" new"):""}</button>`}).join("")}`).join("")}
+    <p class="tiny dim" style="margin:.8rem .4rem 0">Every thread's history holds its messages <em>and</em> its internal calls — recordings, transcripts and summaries together, on record.</p>
+   </aside>
+   <section class="panel" id="staff-panel" style="padding:1rem" aria-label="Staff conversation">
+    <div class="toolbar"><div class="grow"><h3 style="font-size:1.05rem">${t.kind==="group"?"👥 ":""}${esc(t.name)}</h3>
+    <p class="tiny dim" style="margin:.15rem 0 0">${esc(t.sub)} · ${t.members.map(esc).join(", ")} · 🔒 internal — never filed to a client</p></div>
+    ${t.kind==="dm"?`<button type="button" class="btn btn-primary small" data-staff-call="${esc(t.member||t.name)}">📞 Intercom call</button>`:`<button type="button" class="btn btn-primary small" id="staff-call-group">📞 Group intercom call</button>`}</div>
+    <div style="margin-top:.6rem">${t.messages.map((m,i)=>staffMsgHTML(t,m,i)).join("")||`<p class="small dim">No messages yet.</p>`}</div>
+    <form id="staff-form" style="margin-top:.8rem">
+      <label class="lbl" for="staff-in">Message ${esc(t.name)} <span class="dim" style="font-weight:400">— internal, on record, staff only</span></label>
+      <div class="ask-row"><input class="input" id="staff-in" placeholder="Type it — or tap Dictate and say it" autocomplete="off">
+      <button type="button" class="btn btn-ghost" id="staff-dictate">🎙 Dictate</button>
+      <button type="submit" class="btn btn-primary">Send</button></div>
+      <p class="tiny dim" id="staff-dictate-note" style="margin:.4rem 0 0"></p>
+    </form>
+   </section>
+  </div>
+  <section class="panel mt" style="padding:1rem" aria-label="How internal voice works here">
+    <h3 style="font-size:1rem;margin-bottom:.45rem">How the intercom works — and what lands in the vault</h3>
+    <div class="steps3" style="display:grid;gap:.6rem">
+      <div class="note" style="background:var(--surface2)"><strong>1 · Inside the platform</strong><p class="small dim" style="margin:.25rem 0 0">Press-to-talk, one-to-one calls and crew broadcasts run inside Uno Vault itself — the same in-platform calling as Meetings. No CloudOne, no outside phone provider, no phone numbers.</p></div>
+      <div class="note" style="background:var(--surface2)"><strong>2 · Caller ID from the Vault profile</strong><p class="small dim" style="margin:.25rem 0 0">An incoming internal call shows who is calling from their profile — name, photo and department — so the crew always knows exactly who it is before they answer.</p></div>
+      <div class="note" style="background:var(--surface2)"><strong>3 · Recorded, transcribed, kept</strong><p class="small dim" style="margin:.25rem 0 0">Every internal call's recording, speaker-labeled transcript and summary file into that staff thread's history — and the vault search up top finds them alongside the client call recordings.</p></div>
+    </div>
+    <p class="tiny dim" style="margin:.7rem 0 0">Demo honesty: in this demo the intercom is staged — the call screen, timer and transcripts are simulated in the page and nothing connects live. On the hosted platform the same screens connect your own devices directly.</p>
+  </section>`;
+}
+function staffStartTimer(){
+  clearInterval(staffTickInt);
+  staffTickInt=setInterval(()=>{const el=$("#staff-timer");if(!el)return;const st=staffCall||staffPTT;if(!st)return;
+    const s=Math.floor((Date.now()-st.t0)/1000);el.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},500);
+}
+function staffBeginCall(threadId,people,title){
+  const t=STAFF_THREADS.find(x=>x.id===threadId)||staffThread();
+  staffSel=t.id; t.unread=0;
+  staffIncoming=null; staffPTT=null; staffNote="";
+  staffCall={threadId:t.id,people:people.slice(),title:title,muted:false,t0:Date.now(),lines:[],scriptIdx:0};
+  render(); staffStartTimer();
+  clearInterval(staffTxInt);
+  staffTxInt=setInterval(staffAdvanceTx,4200);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function staffAdvanceTx(){
+  const st=staffCall; if(!st)return;
+  if(st.scriptIdx>=STAFF_CALL_SCRIPT.length){clearInterval(staffTxInt);return}
+  const L=STAFF_CALL_SCRIPT[st.scriptIdx++];
+  const other=st.people.find(n=>n!=="Jordan Blake")||"Casey Nguyen";
+  const who=L[0]==="you"?"Jordan Blake":other;
+  st.lines.push([who,L[1]]);
+  const feed=$("#staff-tx-feed");
+  if(feed){const d=document.createElement("div");d.innerHTML=`<p class="small"><strong>${esc(who)}</strong><br>${esc(L[1])}</p>`;feed.appendChild(d.firstChild);feed.scrollTop=feed.scrollHeight}
+  if(st.scriptIdx>=STAFF_CALL_SCRIPT.length)clearInterval(staffTxInt);
+}
+function staffEndCall(){
+  const st=staffCall; if(!st)return;
+  while(st.scriptIdx<STAFF_CALL_SCRIPT.length){const L=STAFF_CALL_SCRIPT[st.scriptIdx++];const other=st.people.find(n=>n!=="Jordan Blake")||"Casey Nguyen";st.lines.push([L[0]==="you"?"Jordan Blake":other,L[1]])}
+  const s=Math.max(1,Math.round((Date.now()-st.t0)/1000)), dur=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  const t=STAFF_THREADS.find(x=>x.id===st.threadId);
+  if(t)t.messages.push({from:"Jordan Blake",when:"Dec 22 · now",kind:"call",dur:dur,text:st.title+" — "+st.people.join(", "),summary:"Internal call held and recorded ("+dur+"). Points covered: "+st.lines.filter(l=>l[0]==="Jordan Blake").slice(-1).map(l=>l[1]).join(" ")+" Full transcript is on this record.",lines:st.lines.slice()});
+  staffNote="Call filed — the recording, speaker-labeled transcript and summary are in "+(t?t.name:"the thread")+"'s history, on record in the vault.";
+  staffCall=null; clearInterval(staffTickInt); clearInterval(staffTxInt);
+  render(); window.scrollTo({top:0,behavior:"smooth"});
+}
+let staffPttRec=null, staffPttChunks=[], staffPttStream=null, staffPttText="";
+function staffBeginPTT(threadId,targetName,broadcast){
+  const t=STAFF_THREADS.find(x=>x.id===threadId); if(!t)return;
+  staffSel=t.id; t.unread=0; staffIncoming=null; staffCall=null; staffNote="";
+  staffPTT={threadId:t.id,targetName:targetName,broadcast:!!broadcast,t0:Date.now()};
+  render(); staffStartTimer();
+  staffPttText="";
+  if(typeof listenOnce==="function")listenOnce(txt=>{staffPttText=txt},()=>{});
+  if(navigator.mediaDevices&&window.MediaRecorder){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{
+      if(!staffPTT){s.getTracks().forEach(tr=>tr.stop());return}
+      staffPttStream=s; staffPttChunks=[];
+      try{staffPttRec=new MediaRecorder(s); staffPttRec.ondataavailable=e=>staffPttChunks.push(e.data); staffPttRec.start()}catch(e){staffPttRec=null}
+    }).catch(()=>{});
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function staffEndPTT(){
+  const p=staffPTT; if(!p)return;
+  const s=Math.max(1,Math.round((Date.now()-p.t0)/1000)), dur="0:"+String(s).padStart(2,"0");
+  const finish=url=>{
+    const t=STAFF_THREADS.find(x=>x.id===p.threadId);
+    if(t)t.messages.push({from:"Jordan Blake",when:"Dec 22 · now",kind:"voice",dur:dur,text:"Press-to-talk — "+(p.broadcast?"whole crew broadcast":p.targetName),audio:url||"",transcript:staffPttText||"Press-to-talk message on record — in production Aria transcribes it word for word the moment it lands."});
+    staffNote="Voice message sent — it's in "+(t?t.name:"the thread")+" with its transcript, on record.";
+    staffPTT=null; clearInterval(staffTickInt);
+    if(staffPttStream){staffPttStream.getTracks().forEach(tr=>tr.stop());staffPttStream=null}
+    staffPttRec=null; render(); window.scrollTo({top:0,behavior:"smooth"});
+  };
+  if(staffPttRec&&staffPttRec.state!=="inactive"){
+    staffPttRec.onstop=()=>finish(staffPttChunks.length?URL.createObjectURL(new Blob(staffPttChunks,{type:staffPttRec.mimeType||"audio/webm"})):"");
+    try{staffPttRec.stop()}catch(e){finish("")}
+  }else finish("");
+}
+function staffSearchHits(q){
+  const out=[];
+  STAFF_THREADS.forEach(t=>t.messages.forEach(m=>{
+    const hay=(t.name+" "+m.from+" "+m.text+" "+(m.summary||"")+" "+(m.transcript||"")+" "+(m.lines?m.lines.map(l=>l[0]+": "+l[1]).join(" "):"")).toLowerCase();
+    if(hay.includes(q))out.push({label:t.name+" — "+m.from,detail:"Staff · internal "+(m.kind==="call"?"call recording · transcript · summary":m.kind==="voice"?"press-to-talk · transcript":"message")+" · "+(m.summary||m.transcript||m.text).slice(0,70),go:()=>{staffSel=t.id;t.unread=0;go({view:"staff"})}});
+  }));
+  return out.slice(0,4);
+}
+function bStaff(){
+  const on=(sel,fn)=>{const b=$(sel);if(b)b.onclick=fn};
+  $$("[data-staff-thread]").forEach(b=>b.onclick=()=>{staffSel=b.dataset.staffThread;const t=staffThread();if(t)t.unread=0;staffNote="";render()});
+  $$("[data-staff-play]").forEach(b=>b.onclick=()=>staffPlayToggle(b));
+  $$("[data-staff-msgto]").forEach(b=>b.onclick=()=>{
+    const t=STAFF_THREADS.find(x=>x.kind==="dm"&&x.member===b.dataset.staffMsgto);
+    if(t){staffSel=t.id;t.unread=0;staffNote="";render();const el=$("#staff-panel");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const i=$("#staff-in");if(i)i.focus()},450)}
+  });
+  $$("[data-staff-call]").forEach(b=>b.onclick=()=>{
+    const name=b.dataset.staffCall;
+    const t=STAFF_THREADS.find(x=>x.kind==="dm"&&x.member===name)||staffThread();
+    staffBeginCall(t.id,["Jordan Blake",name],"Internal call — "+name+" · "+staffDept(name));
+  });
+  $$("[data-staff-ptt]").forEach(b=>b.onclick=()=>{
+    const name=b.dataset.staffPtt;
+    const t=STAFF_THREADS.find(x=>x.kind==="dm"&&x.member===name);
+    if(t)staffBeginPTT(t.id,name,false);
+  });
+  on("#staff-broadcast",()=>staffBeginPTT("grp-all","the whole crew",true));
+  on("#staff-call-group",()=>{const t=staffThread();staffBeginCall(t.id,t.members.slice(),"Group intercom call — "+t.name)});
+  on("#staff-stage-incoming",()=>{staffIncoming="Sam Ortiz";staffNote="";render();window.scrollTo({top:0,behavior:"smooth"})});
+  on("#staff-answer",()=>{const name=staffIncoming||"Sam Ortiz";const t=STAFF_THREADS.find(x=>x.kind==="dm"&&x.member===name)||staffThread();staffBeginCall(t.id,["Jordan Blake",name],"Incoming internal call — "+name+" · "+staffDept(name))});
+  on("#staff-decline",()=>{const name=staffIncoming||"Sam Ortiz";const t=STAFF_THREADS.find(x=>x.kind==="dm"&&x.member===name);
+    if(t)t.messages.push({from:name,when:"Dec 22 · now",kind:"missed",text:"You declined this internal call — it's on record here, and "+name.split(" ")[0]+" can leave a press-to-talk message instead."});
+    staffIncoming=null;staffNote="Declined — the missed call is on record in "+(t?t.name:"the thread")+".";render()});
+  on("#staff-mute",()=>{if(staffCall){staffCall.muted=!staffCall.muted;const b=$("#staff-mute");if(b)b.textContent=staffCall.muted?"🎙 Unmute":"🔇 Mute"}});
+  on("#staff-end",staffEndCall);
+  on("#staff-ptt-stop",staffEndPTT);
+  const q=$("#staff-q");
+  if(q)q.oninput=()=>{const v=q.value.trim().toLowerCase(),box=$("#staff-hits");
+    if(v.length<2){box.innerHTML="";return}
+    const hits=staffSearchHits(v);
+    box.innerHTML=hits.length?hits.map((h,i)=>`<button type="button" class="chan" data-staff-hit="${i}"><span class="grow"><span class="trunc small" style="font-weight:600">${esc(h.label)}</span><span class="trunc tiny dim">${esc(h.detail)}</span></span></button>`).join(""):`<p class="small dim" style="padding:.2rem .4rem">Nothing in Staff matches that.</p>`;
+    $$("[data-staff-hit]",box).forEach(b=>b.onclick=()=>hits[+b.dataset.staffHit].go());};
+  const f=$("#staff-form");
+  if(f)f.onsubmit=e=>{e.preventDefault();const v=$("#staff-in").value.trim();if(!v)return;const t=staffThread();
+    t.messages.push({from:"Jordan Blake",when:"Dec 22 · now",kind:"text",text:v});staffNote="";render();
+    const i=$("#staff-in");if(i)i.focus();};
+  on("#staff-dictate",()=>{
+    const note=$("#staff-dictate-note"), inp=$("#staff-in");
+    if(!inp)return;
+    if(typeof listenOnce!=="function"){if(note)note.textContent="Dictation isn't available in this browser view — type the message instead.";return}
+    if(note)note.textContent="🎙 Listening — say the message, and it lands in the box.";
+    listenOnce(t=>{inp.value=inp.value?inp.value+" "+t:t;if(note)note.textContent="";inp.focus()},
+      ()=>{if(note)note.textContent="Dictation isn't available in this browser view — type the message instead."});
+  });
+}
+</script>
 <script>
 /* Uno Vault GitHub demo — pause hardening (Dec 22, 2026).
    The Aria card Pause button must always stop/resume her voice, in every mode:
@@ -11240,7 +11610,6 @@ if(window.MutationObserver){
   document.addEventListener("DOMContentLoaded",bind);
   setInterval(bind,1500); bind();
 })();
-
 </script>
 </body>
 </html>
