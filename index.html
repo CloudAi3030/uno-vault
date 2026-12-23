@@ -231,24 +231,25 @@ main{flex:1;min-width:0;padding:0 1rem 4rem}
 @media (prefers-color-scheme: dark){.vault-pitch{color:#3ddc68}}
 @media(max-width:760px){.vault-pitch{margin-right:0}}
 /* ---------- Trade Wall (Option A, John Dec 23) ----------
-   Right under the Dashboard headline: every trade Uno Trade is built
-   for, tiled, each with its own drawn trade symbol — so a GC, an
-   electrician, a plumber sees their own mark and knows it's for them. */
-.trade-wall{margin:.9rem calc(5.4rem + 1.15rem) 1.1rem 0}
-@media(max-width:760px){.trade-wall{margin-right:0}}
-.trade-wall-h{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.55rem}
-.trade-wall-h h2{font-size:1.05rem;font-weight:800;letter-spacing:-.01em}
-.trade-wall-h p{margin:0;font-size:.85rem;color:var(--dim)}
-.trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+   At the top of the content, in the spot the demo thumbnails used to
+   hold (the thumbnails moved all the way to the bottom): every trade
+   Uno Trade is built for, tiled, each with its own drawn trade symbol
+   — so a GC, an electrician, a plumber sees their own mark and knows
+   it's for them. Sized compact on purpose — present, not too big. */
+.trade-wall{margin:.15rem 0 .9rem}
+.trade-wall-h{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.4rem}
+.trade-wall-h h2{font-size:.95rem;font-weight:800;letter-spacing:-.01em}
+.trade-wall-h p{margin:0;font-size:.78rem;color:var(--dim)}
+.trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
 @media(min-width:640px){.trade-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1180px){.trade-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
-.trade-tile{border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);padding:.75rem .6rem .65rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.3rem}
+.trade-tile{border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);padding:.55rem .45rem .5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.22rem}
 .trade-tile:hover{border-color:var(--accent)}
-.trade-sym{width:52px;height:52px;border-radius:999px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:none}
-.trade-sym svg{width:30px;height:30px;stroke:var(--accent-dark);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.trade-sym{width:38px;height:38px;border-radius:999px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:none}
+.trade-sym svg{width:22px;height:22px;stroke:var(--accent-dark);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .trade-sym svg .fill{fill:var(--accent-dark);stroke:none}
-.trade-name{font-weight:700;font-size:.88rem;line-height:1.2}
-.trade-sub{font-size:.72rem;color:var(--dim);line-height:1.3}
+.trade-name{font-weight:700;font-size:.8rem;line-height:1.2}
+.trade-sub{font-size:.68rem;color:var(--dim);line-height:1.3}
 .panels2{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1rem}
 @media(min-width:1024px){.panels2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 
@@ -1338,13 +1339,13 @@ body.tour-live .aria-voice-row{display:none !important}
 </style>
 <style>
 /* ================= DEMO CHAPTERS — YOUTUBE-STYLE THUMBNAIL STRIP (Dec 22) =================
-   One thumbnail per section / showcase stop, sitting in the flow at the top
-   of the content — never an overlay, never over the dashboard or Aria's
-   card. Tap a thumbnail and the demo jumps straight to that section and
+   One thumbnail per section / showcase stop, sitting in the flow at the
+   bottom of the content (John, Dec 23 — moved all the way down) — never
+   an overlay, never over the dashboard or Aria's card. Tap a thumbnail and the demo jumps straight to that section and
    Aria narrates it from there, the way YouTube chapters jump a video.
    The strip scrolls itself sideways; scrolling it never hands the tour
    camera away and never touches Aria's drag. */
-.chapters{margin:.15rem 0 1rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);padding:.6rem .7rem .65rem}
+.chapters{margin:1.1rem 0 .4rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);padding:.6rem .7rem .65rem}
 .chapters-h{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.5rem}
 .chapters-h strong{font-size:.92rem;color:var(--ink-navy,#10283f)}
 @media (prefers-color-scheme: dark){.chapters-h strong{color:var(--text)}}
@@ -1460,9 +1461,8 @@ body.tour-live .aria-voice-row{display:none !important}
 .ct-cta span{font-size:.55rem;font-weight:700;opacity:.92}
 @media(max-width:640px){
   /* Phone: the strip runs compact — title only, smaller thumbs, no sub-line —
-     so it takes the least vertical room and its first thumbnails sit clear
-     above Aria's fixed card at load; the dashboard keeps the rest. */
-  .chapters{padding:.4rem .55rem .45rem;margin:-.7rem 0 .7rem}
+     so it takes the least vertical room down at the bottom of the page. */
+  .chapters{padding:.4rem .55rem .45rem;margin:.8rem 0 .3rem}
   .chapters-h{margin-bottom:.3rem}
   .chapters-h strong{font-size:.84rem}
   .chapters-h .ch-hint{display:none}
@@ -1931,21 +1931,26 @@ body.tour-live .aria-voice-row{display:none !important}
     </aside>
     <main id="main" tabindex="-1" aria-label="Uno Vault section">
       <h1 class="view-title" id="view-title">Dashboard</h1>
-      <!-- Demo chapters: YouTube-style thumbnails, one per section / showcase
-           stop. In the flow at the top of the content — it never overlays
-           the dashboard or Aria's card, and it is nowhere near her drag
-           handle. Built by the chapters script at the end of the page. -->
-      <section class="chapters" id="chapter-strip" aria-label="Demo thumbnails — tap a thumbnail to jump to that section">
-        <div class="chapters-h">
-          <strong>🎬 Demo thumbnails</strong>
-          <span class="ch-hint">Tap a thumbnail — the demo jumps straight to that section and Aria narrates it from there.</span>
-          <span class="chapters-nav" aria-hidden="true"><button type="button" id="chap-prev" tabindex="-1" title="Scroll chapters back">‹</button><button type="button" id="chap-next" tabindex="-1" title="Scroll chapters forward">›</button></span>
+      <!-- Trade Wall (Option A, John Dec 23) — now sits at the top of
+           the content, in the spot the demo thumbnails used to hold.
+           Compact on purpose: sized to sit nicely here, not too big.
+           Static in <main>, so it stays put while sections change. -->
+      <section class="trade-wall" id="trade-wall-top" aria-label="Who Uno Trade is built for — the trades">
+        <div class="trade-wall-h"><h2>Built for the trades</h2><p>If you run one of these, this vault was built for you — find your symbol.</p></div>
+        <div class="trade-grid">
+        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 6-7.7V5h4v3.3A8 8 0 0 1 20 16"/><path d="M2.5 16h19v2.6h-19z"/><path d="M10 5h4"/></svg></span><span class="trade-name">General Contractors</span><span class="trade-sub">GCs running the whole job</span></div>
+        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M13.2 2.5 5.4 13.4h5L9.2 21.5l8-11.4h-5.2z"/></svg></span><span class="trade-name">Electricians</span><span class="trade-sub">Electrical contractors &amp; crews</span></div>
+        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.4 4.4 0 0 1 5.9-3.9l-2.9 2.9.8 3 3-.8a4.4 4.4 0 0 1-5.7 5.2L7.6 20.9a2 2 0 0 1-2.9 0l-1.4-1.4a2 2 0 0 1 0-2.9l8.2-8.2a4.4 4.4 0 0 1 3.2-2.1z"/></svg></span><span class="trade-name">Plumbers</span><span class="trade-sub">Plumbing &amp; mechanical shops</span></div>
+        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6" transform="rotate(120 12 12)"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6" transform="rotate(240 12 12)"/></svg></span><span class="trade-name">HVAC</span><span class="trade-sub">Heating, cooling &amp; air</span></div>
+        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="1.6"/><path class="fill" d="M10.2 8.2v5.1l4.4-2.55z"/><path d="M9.5 20.5h5"/></svg></span><span class="trade-name">AV &amp; Low-Voltage</span><span class="trade-sub">Audio, video, data &amp; structured cabling</span></div>
+        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z"/><path d="M9 11.6l2.1 2.1 3.9-4"/></svg></span><span class="trade-name">Security &amp; Alarms</span><span class="trade-sub">Alarm, access control &amp; cameras</span></div>
+        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h7A1.5 1.5 0 0 1 14 6.5V21"/><path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7.2 8.6h1.4M10.4 8.6h1.4M7.2 12h1.4M10.4 12h1.4M7.2 15.4h1.4M10.4 15.4h1.4M16.6 14h1.2M16.6 17h1.2"/></svg></span><span class="trade-name">Building Maintenance</span><span class="trade-sub">Facilities &amp; property upkeep</span></div>
         </div>
-        <div class="chap-rail" id="chap-rail" role="list"></div>
       </section>
       <div id="view-root"></div>
-  <!-- Additional vaults — five LIVE boxes, permanently at the bottom of the
-       demo / trial page (not a picture, not tied to any one view: this row
+  <!-- Additional vaults — five LIVE boxes, near the bottom of the
+       demo / trial page, just above the demo thumbnails that now close
+       the page (not a picture, not tied to any one view: this row
        sits inside <main> right after #view-root, so render() never wipes
        it and it is always there, under every section, in the demo and in
        trial mode, which runs in this same page). Hover, focus or tap a
@@ -2026,6 +2031,20 @@ body.tour-live .aria-voice-row{display:none !important}
       </article>
     </div>
   </section>
+      <!-- Demo chapters: YouTube-style thumbnails, one per section / showcase
+           stop — moved all the way to the bottom of the page (John, Dec 23),
+           under the Additional vaults, as the last thing in <main>. Tap a
+           thumbnail and the demo jumps straight to that section and Aria
+           narrates it from there. Built by the chapters script at the end
+           of the page. -->
+      <section class="chapters" id="chapter-strip" aria-label="Demo thumbnails — tap a thumbnail to jump to that section">
+        <div class="chapters-h">
+          <strong>🎬 Demo thumbnails</strong>
+          <span class="ch-hint">Tap a thumbnail — the demo jumps straight to that section and Aria narrates it from there.</span>
+          <span class="chapters-nav" aria-hidden="true"><button type="button" id="chap-prev" tabindex="-1" title="Scroll chapters back">‹</button><button type="button" id="chap-next" tabindex="-1" title="Scroll chapters forward">›</button></span>
+        </div>
+        <div class="chap-rail" id="chap-rail" role="list"></div>
+      </section>
     </main>
   </div>
 
@@ -3032,19 +3051,7 @@ function explainBoxHTML(v){
     <span class="explain-state${on?"":" off"}" data-explain-state aria-hidden="true">• ${on?"ON":"OFF"}</span>
   </div>
   </div>${v==="home"?`
-  <p class="vault-pitch" data-vault-pitch>&ldquo;The others sell you locks that lock a door. We built a vault that locks the whole organization — and ours talks.&rdquo;</p>
-  <section class="trade-wall" aria-label="Who Uno Trade is built for — the trades">
-    <div class="trade-wall-h"><h2>Built for the trades</h2><p>If you run one of these, this vault was built for you — find your symbol.</p></div>
-    <div class="trade-grid">
-      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 6-7.7V5h4v3.3A8 8 0 0 1 20 16"/><path d="M2.5 16h19v2.6h-19z"/><path d="M10 5h4"/></svg></span><span class="trade-name">General Contractors</span><span class="trade-sub">GCs running the whole job</span></div>
-      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M13.2 2.5 5.4 13.4h5L9.2 21.5l8-11.4h-5.2z"/></svg></span><span class="trade-name">Electricians</span><span class="trade-sub">Electrical contractors &amp; crews</span></div>
-      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.4 4.4 0 0 1 5.9-3.9l-2.9 2.9.8 3 3-.8a4.4 4.4 0 0 1-5.7 5.2L7.6 20.9a2 2 0 0 1-2.9 0l-1.4-1.4a2 2 0 0 1 0-2.9l8.2-8.2a4.4 4.4 0 0 1 3.2-2.1z"/></svg></span><span class="trade-name">Plumbers</span><span class="trade-sub">Plumbing &amp; mechanical shops</span></div>
-      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6" transform="rotate(120 12 12)"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6" transform="rotate(240 12 12)"/></svg></span><span class="trade-name">HVAC</span><span class="trade-sub">Heating, cooling &amp; air</span></div>
-      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="1.6"/><path class="fill" d="M10.2 8.2v5.1l4.4-2.55z"/><path d="M9.5 20.5h5"/></svg></span><span class="trade-name">AV &amp; Low-Voltage</span><span class="trade-sub">Audio, video, data &amp; structured cabling</span></div>
-      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z"/><path d="M9 11.6l2.1 2.1 3.9-4"/></svg></span><span class="trade-name">Security &amp; Alarms</span><span class="trade-sub">Alarm, access control &amp; cameras</span></div>
-      <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h7A1.5 1.5 0 0 1 14 6.5V21"/><path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7.2 8.6h1.4M10.4 8.6h1.4M7.2 12h1.4M10.4 12h1.4M7.2 15.4h1.4M10.4 15.4h1.4M16.6 14h1.2M16.6 17h1.2"/></svg></span><span class="trade-name">Building Maintenance</span><span class="trade-sub">Facilities &amp; property upkeep</span></div>
-    </div>
-  </section>`:""}`;
+  <p class="vault-pitch" data-vault-pitch>&ldquo;The others sell you locks that lock a door. We built a vault that locks the whole organization — and ours talks.&rdquo;</p>`:""}`;
 }
 function bindExplainBox(root,v){
   const box=root.querySelector("[data-explain-box]"); if(!box)return;
