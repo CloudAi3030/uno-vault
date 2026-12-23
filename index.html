@@ -2782,8 +2782,13 @@ function render(){
    tour/explain narration the Aria card's "Explain this section" uses
    (ariaExplainSection / ariaSection, clips included). Beside the button,
    each section carries its own Explain on/off switch: off dims the box,
-   disables the button, and stops her if she was mid-explanation of this
-   section. The switch defaults to OFF for every section and STAYS off —
+   disables the button, stops her if she was mid-explanation of this
+   section, and gates Aria herself — while a section's switch is OFF she
+   does not present or speak that section's explanation in her panel on
+   navigation, hover, the owl, or tap-anywhere (guideShow and
+   ariaExplainSection both check the switch; only deliberate plays — the
+   Start demo showcase and chapter taps — narrate regardless). The box
+   also never shows a playing state while off. The switch defaults to OFF for every section and STAYS off —
    clicking into a different section never turns it on; only flipping
    that section's switch by hand turns Explain on (John, Dec 22).
    Session-only state; the Guided Tour switch up top is separate
@@ -2809,6 +2814,10 @@ function syncExplainPlay(){
   const clip=box.getAttribute("data-clip");
   let playing=false;
   try{playing=!!(a&&!a.paused&&!a.ended&&typeof ariaClip!=="undefined"&&ariaClip===clip)}catch(e){}
+  /* The switch rules this box: while Explain is OFF for the section the
+     pill NEVER takes the playing state — even if a deliberate play (the
+     showcase, a chapter tap) is running the same clip. Off stays off. */
+  if(box.classList.contains("is-off"))playing=false;
   box.classList.toggle("is-playing",playing);
   const btn=box.querySelector("[data-explain-play]");
   if(btn){btn.classList.toggle("is-playing",playing);
@@ -4296,6 +4305,13 @@ function setNavHot(view){
 }
 function guideShow(key,now,force){
   if((!tourOn&&!force)||window.__showcaseActive||!TOUR[key])return;
+  /* The section's Explain switch rules Aria's panel: while Explain is OFF
+     for a section she does not present or speak its explanation — not when
+     the section is opened, not on nav hover or focus. The switch controls
+     the left panel, not just the box's Play button. Forced calls (a demo
+     chapter tap) and the Start demo showcase narrate as always — those are
+     deliberate plays, not the section Explain. */
+  if(!force&&typeof explainOn!=="undefined"&&explainOn[key]!==true)return;
   tourCurrent=key; tourSeen.add(key);
   const clip=key==="library"?"showcase-library":key==="keepcrm"?"showcase-keepcrm-v2":"tour-"+key;
   setGuide(TOUR[key][0],TOUR[key][1],"",clip);
@@ -7696,6 +7712,15 @@ function ariaHighlight(el){
 }
 function ariaExplainSection(view){
   const s=ariaSection(view||route.view);
+  /* Every "explain this section" path runs through here — the box's Play
+     pill, Aria's Explain button, the owl, Click anything, tap-anywhere.
+     While the section's Explain switch is OFF, Aria does not explain the
+     section at all; the switch governs her, and her status line says why. */
+  if(typeof explainOn!=="undefined"&&explainOn[s.view]!==true){
+    const st=document.getElementById("aria-status");
+    if(st)st.textContent="Explain is off for "+(TITLES[s.view]||s.title)+" — flip the Explain switch on at the top of the section and I'll walk you through it.";
+    return s;
+  }
   tourCurrent=TOUR[s.view]?s.view:(ARIA_PARENT[s.view]||"home");
   setNavHot(s.view);   /* narration rule: the section she is explaining is the lit one */
   ariaHighlight($("#view-title"));
