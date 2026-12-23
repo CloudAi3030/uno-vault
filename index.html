@@ -165,69 +165,67 @@ main{flex:1;min-width:0;padding:0 1rem 4rem}
 .hd-call audio{width:100%;max-width:430px;margin-top:.55rem;display:block}
 .hd-call .tx-lines{display:grid;gap:.35rem;margin-top:.55rem}
 .hd-call .tx-lines p{margin:0}
-/* Explain box — one at the top of every section, built to the approved
-   screenshot (John, Dec 22 — "exactly like that, 100%"): a cream,
-   gold-bordered bar with the "Explain this section" tab overlapping its
-   top edge, the FULL Uno Vault logo (vault door lockup) at the left,
-   "Explain <Section>" in large navy type, Aria's waveform, and the BIG
-   navy-to-green Play pill REPLACING the old small Explain button — the
-   pill carries the vault-door logo, stays big while she is playing, and
-   shows its playing state (pause bars, "Playing", live waveform, glow).
-   The Explain on/off switch stands beside the box, as in the screenshot:
-   "Explain" label above a big green switch, "• ON" under it. */
-.explain-row{display:flex;gap:1.15rem;align-items:flex-start;margin-bottom:1rem}
-.explain-box{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;background:linear-gradient(100deg,#fffdf3 0%,#fdf9e9 55%,#f4f8e7 100%);border:1.5px solid #d9b45f;border-radius:20px;padding:1.35rem 1.6rem 1.2rem;box-shadow:0 2px 14px rgba(201,162,75,.20);color:#16283c;margin-top:.65rem}
-.explain-tab{position:absolute;top:-.72rem;left:1.6rem;background:#fffdf3;border:1.5px solid #d9b45f;border-radius:999px;padding:.22rem .95rem;font-weight:800;font-size:.92rem;color:#16283c;box-shadow:0 1px 5px rgba(201,162,75,.25);white-space:nowrap}
+/* Explain box — one at the top of every section. Same approved design
+   (cream, gold-bordered bar, overlapping "Explain this section" tab,
+   vault-door logo at the left, "Explain <Section>" in navy, Aria's
+   waveform, the navy-to-green Play pill carrying the vault-door logo
+   with its playing state, and the Explain on/off switch beside the
+   box) — SHRUNK to a modest size that fits the page (John, Dec 23):
+   roughly half the height it used to take, so the section's own
+   content starts right under it on every section. */
+.explain-row{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:.7rem}
+.explain-box{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;background:linear-gradient(100deg,#fffdf3 0%,#fdf9e9 55%,#f4f8e7 100%);border:1.5px solid #d9b45f;border-radius:12px;padding:.65rem .9rem .6rem;box-shadow:0 1px 6px rgba(201,162,75,.18);color:#16283c;margin-top:.5rem}
+.explain-tab{position:absolute;top:-.58rem;left:1rem;background:#fffdf3;border:1.5px solid #d9b45f;border-radius:999px;padding:.12rem .7rem;font-weight:800;font-size:.76rem;color:#16283c;box-shadow:0 1px 4px rgba(201,162,75,.25);white-space:nowrap}
 .explain-tab b{color:#c9a24b;font-weight:900}
-.explain-logo{flex:none;width:112px;height:112px;object-fit:cover;border-radius:12px;box-shadow:0 2px 10px rgba(10,20,40,.25)}
-.explain-copy{flex:1 1 250px;min-width:min(250px,100%)}
-.explain-title{font-size:1.9rem;font-weight:800;letter-spacing:-.015em;color:#14273c;line-height:1.1;margin:0}
-.explain-sub{margin:.3rem 0 0;font-size:1rem;color:#33475e}
-.explain-desc{margin:.45rem 0 0;font-size:.95rem;line-height:1.45;color:#5a6b7d;max-width:46ch}
+.explain-logo{flex:none;width:52px;height:52px;object-fit:cover;border-radius:8px;box-shadow:0 1px 5px rgba(10,20,40,.22)}
+.explain-copy{flex:1 1 220px;min-width:min(220px,100%)}
+.explain-title{font-size:1.12rem;font-weight:800;letter-spacing:-.01em;color:#14273c;line-height:1.15;margin:0}
+.explain-sub{margin:.12rem 0 0;font-size:.8rem;color:#33475e}
+.explain-desc{margin:.2rem 0 0;font-size:.8rem;line-height:1.4;color:#5a6b7d;max-width:62ch}
 .explain-box.is-off .explain-logo,.explain-box.is-off .explain-copy,.explain-box.is-off .explain-wave{opacity:.5}
-.explain-wave{display:flex;align-items:center;gap:3px;height:64px;flex:none;padding:0 .2rem}
-.explain-wave i{display:block;width:3.5px;border-radius:2px;flex:none;transform-origin:center}
+.explain-wave{display:flex;align-items:center;gap:2.5px;height:32px;flex:none;padding:0 .1rem;overflow:hidden}
+.explain-wave i{display:block;width:3px;max-height:32px;border-radius:2px;flex:none;transform-origin:center}
 .explain-box.is-playing .explain-wave i{animation:explainWave .85s ease-in-out infinite alternate}
 @keyframes explainWave{from{transform:scaleY(.55)}to{transform:scaleY(1.18)}}
 @media (prefers-reduced-motion: reduce){.explain-box.is-playing .explain-wave i{animation:none}.explain-play.is-playing{animation:none !important}}
-.explain-playwrap{display:flex;flex-direction:column;align-items:center;gap:.4rem;flex:none;margin-left:auto}
-.explain-play{display:inline-flex;align-items:center;gap:.65rem;border:none;cursor:pointer;border-radius:999px;padding:.55rem 1.5rem .55rem .6rem;min-height:4.3rem;background:linear-gradient(95deg,#0a2547 8%,#0d4d3a 55%,#1d9e57 100%);color:#fff;box-shadow:0 4px 16px rgba(10,37,71,.35);font-family:inherit}
+.explain-playwrap{display:flex;flex-direction:column;align-items:center;gap:.2rem;flex:none;margin-left:auto}
+.explain-play{display:inline-flex;align-items:center;gap:.45rem;border:none;cursor:pointer;border-radius:999px;padding:.28rem .95rem .28rem .32rem;min-height:2.5rem;background:linear-gradient(95deg,#0a2547 8%,#0d4d3a 55%,#1d9e57 100%);color:#fff;box-shadow:0 2px 8px rgba(10,37,71,.3);font-family:inherit}
 .explain-play:hover:not(:disabled){filter:brightness(1.1)}
 .explain-play:focus-visible{outline:3px solid #2ca01c;outline-offset:2px}
 .explain-play:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-.explain-play-logo{flex:none;width:3.1rem;height:3.1rem;border-radius:50%;border:2px solid #fff;overflow:hidden;display:block;background:#0a1e3f}
+.explain-play-logo{flex:none;width:1.85rem;height:1.85rem;border-radius:50%;border:2px solid #fff;overflow:hidden;display:block;background:#0a1e3f}
 .explain-play-logo img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
-.explain-play-ic{font-size:1.05rem;line-height:1;flex:none}
-.explain-play-label{font-size:1.55rem;font-weight:700;letter-spacing:.01em;line-height:1}
-.explain-play.is-playing{box-shadow:0 0 0 3px rgba(46,224,111,.45),0 4px 20px rgba(29,158,87,.5)}
+.explain-play-ic{font-size:.85rem;line-height:1;flex:none}
+.explain-play-label{font-size:1rem;font-weight:700;letter-spacing:.01em;line-height:1}
+.explain-play.is-playing{box-shadow:0 0 0 3px rgba(46,224,111,.45),0 2px 10px rgba(29,158,87,.45)}
 @media (prefers-reduced-motion: no-preference){.explain-play.is-playing{animation:explainPlayPulse 1.15s ease-out infinite}}
-@keyframes explainPlayPulse{0%{box-shadow:0 0 0 3px rgba(46,224,111,.5),0 4px 20px rgba(29,158,87,.5)}100%{box-shadow:0 0 0 14px rgba(46,224,111,0),0 4px 20px rgba(29,158,87,.35)}}
-.explain-dur{font-size:.92rem;color:#5a6b7d;font-variant-numeric:tabular-nums;min-height:1.1em}
-.explain-side{flex:none;display:flex;flex-direction:column;align-items:center;gap:.45rem;padding-top:1.5rem;min-width:5.4rem}
-.explain-side-label{font-size:1.02rem;font-weight:800;color:#14273c}
-.explain-switch{display:inline-flex;align-items:center;cursor:pointer;user-select:none;background:none;border:none;color:inherit;font-family:inherit;padding:.2rem;border-radius:999px}
-.explain-track{width:74px;height:42px;border-radius:999px;background:#c7d0d9;position:relative;transition:background .18s;flex:none}
-.explain-thumb{position:absolute;top:4px;left:4px;width:34px;height:34px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.explain-switch[aria-checked="true"] .explain-track{background:linear-gradient(95deg,#35c759,#1d9e57);box-shadow:0 0 14px rgba(46,224,111,.6)}
-.explain-switch[aria-checked="true"] .explain-thumb{left:36px}
+@keyframes explainPlayPulse{0%{box-shadow:0 0 0 3px rgba(46,224,111,.5),0 2px 10px rgba(29,158,87,.45)}100%{box-shadow:0 0 0 10px rgba(46,224,111,0),0 2px 10px rgba(29,158,87,.3)}}
+.explain-dur{font-size:.76rem;color:#5a6b7d;font-variant-numeric:tabular-nums;min-height:1em}
+.explain-side{flex:none;display:flex;flex-direction:column;align-items:center;gap:.25rem;padding-top:.65rem;min-width:3.9rem}
+.explain-side-label{font-size:.85rem;font-weight:800;color:#14273c}
+.explain-switch{display:inline-flex;align-items:center;cursor:pointer;user-select:none;background:none;border:none;color:inherit;font-family:inherit;padding:.15rem;border-radius:999px}
+.explain-track{width:52px;height:30px;border-radius:999px;background:#c7d0d9;position:relative;transition:background .18s;flex:none}
+.explain-thumb{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.explain-switch[aria-checked="true"] .explain-track{background:linear-gradient(95deg,#35c759,#1d9e57);box-shadow:0 0 10px rgba(46,224,111,.55)}
+.explain-switch[aria-checked="true"] .explain-thumb{left:25px}
 .explain-switch:focus-visible{outline:2px solid #2ca01c;outline-offset:2px}
-.explain-state{font-size:.9rem;font-weight:800;color:#1d9e57;letter-spacing:.03em}
+.explain-state{font-size:.78rem;font-weight:800;color:#1d9e57;letter-spacing:.03em}
 .explain-state.off{color:#8a97a5}
 @media(max-width:760px){
   .explain-row{flex-wrap:wrap}
-  .explain-box{gap:1rem;padding:1.25rem 1.1rem 1.05rem}
-  .explain-logo{width:84px;height:84px}
-  .explain-title{font-size:1.5rem}
+  .explain-box{gap:.6rem;padding:.6rem .75rem .55rem}
+  .explain-logo{width:44px;height:44px}
+  .explain-title{font-size:1.02rem}
   .explain-wave{display:none}
   .explain-playwrap{margin-left:0}
-  .explain-side{flex-direction:row;padding-top:0;align-items:center;gap:.6rem;margin-left:auto}
+  .explain-side{flex-direction:row;padding-top:0;align-items:center;gap:.5rem;margin-left:auto}
 }
 /* The vault pitch line under the Dashboard's Explain panel (approved
    Dec 22): brand emerald italic, centered under the panel itself — the
    right margin leaves exactly the room the Explain switch column takes
    beside the panel. Hovering or tapping it has Aria speak the line
    (bound in bindExplainBox). */
-.vault-pitch{margin:-.45rem calc(5.4rem + 1.15rem) .25rem 0;text-align:center;font-style:italic;font-weight:600;font-size:1.2rem;line-height:1.45;color:#1d9e57;cursor:pointer}
+.vault-pitch{margin:-.3rem calc(3.9rem + .7rem) .25rem 0;text-align:center;font-style:italic;font-weight:600;font-size:1.02rem;line-height:1.4;color:#1d9e57;cursor:pointer}
 @media (prefers-color-scheme: dark){.vault-pitch{color:#3ddc68}}
 @media(max-width:760px){.vault-pitch{margin-right:0}}
 /* ---------- Trade Wall (Option A, John Dec 23) ----------
@@ -243,13 +241,18 @@ main{flex:1;min-width:0;padding:0 1rem 4rem}
 .trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
 @media(min-width:640px){.trade-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1180px){.trade-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
-.trade-tile{border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);padding:.55rem .45rem .5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.22rem}
+.trade-tile{border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);padding:.55rem .45rem .5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.22rem;font:inherit;color:inherit;cursor:pointer;width:100%}
 .trade-tile:hover{border-color:var(--accent)}
+.trade-tile:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.trade-tile.is-playing{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
 .trade-sym{width:38px;height:38px;border-radius:999px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex:none}
 .trade-sym svg{width:22px;height:22px;stroke:var(--accent-dark);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .trade-sym svg .fill{fill:var(--accent-dark);stroke:none}
 .trade-name{font-weight:700;font-size:.8rem;line-height:1.2}
 .trade-sub{font-size:.68rem;color:var(--dim);line-height:1.3}
+.trade-hear{display:inline-flex;align-items:center;gap:.3rem;margin-top:.15rem;font-size:.68rem;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border-radius:999px;padding:.14rem .55rem;white-space:nowrap}
+.trade-tile.is-playing .trade-hear{background:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.trade-tile.is-playing .trade-hear{color:#0c2408}}
 .panels2{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1rem}
 @media(min-width:1024px){.panels2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 
@@ -1881,6 +1884,47 @@ body.tour-live .aria-voice-row{display:none !important}
 .uc-pick{display:grid;gap:.4rem}
 @media(min-width:640px){.uc-pick{grid-template-columns:1fr 1fr}}
 </style>
+<style>
+/* ---- Aria's floating card, cut to her smallest visible size (John, Dec 23):
+   same card B — navy, ARIA in white, her emblem talk button with its green
+   ring and listening flare untouched — with every dimension trimmed to the
+   minimum that stays clearly visible and tappable, everywhere she appears:
+   fixed bottom-left on phone/tablet, in the sidebar flow on desktop, and
+   wherever she has been dragged (.aria-moved). Her minimize pill, her drag,
+   her tap-to-talk and her words are unchanged; the page clearances under
+   her shrink with her, so she blocks as little of the screen as possible. */
+.aria-card{width:178px;max-width:calc(100vw - 1rem);padding:.45rem .55rem .55rem;border-radius:12px}
+@media(min-width:1024px){.aria-card{width:178px;margin-left:auto;margin-right:auto}}
+.aria-card-name{font-size:.7rem;letter-spacing:.24em;line-height:1.15}
+.aria-min-btn{top:.3rem;right:.35rem;width:1.5rem;height:1.5rem;min-height:1.5rem}
+.aria-min-btn svg{width:13px;height:13px}
+.aria-card .aria-talk-btn,.aria-talk-btn{width:52px;height:52px;min-height:52px;margin:.35rem auto .3rem}
+.aria-talk-btn svg{width:24px;height:24px}
+.aria-card-line{font-size:.68rem;line-height:1.25;margin:0 0 .35rem}
+.aria-card-resume-row{gap:.3rem;margin:0 0 .4rem}
+.aria-card-resume-row .ac-btn{font-size:.7rem}
+.aria-card .ac-btn{min-height:2rem;padding:.32rem .15rem;font-size:.68rem;border-radius:7px}
+.aria-card-cap,.aria-card .aria-card-cap,.aria-card.expanded .aria-card-cap{max-height:2.6rem;padding:.35rem .45rem;border-radius:8px}
+.aria-card-cap strong{font-size:.68rem;margin-bottom:.1rem}
+.aria-card-cap span{font-size:.72rem;line-height:1.3}
+.aria-card-controls{gap:.3rem;margin-top:.4rem}
+.aria-card-form{gap:.3rem;margin-top:.4rem}
+.aria-card-input{min-height:2rem;padding:.35rem .65rem;font-size:.76rem}
+.ac-go{min-height:2rem;padding:.35rem .65rem;font-size:.76rem}
+.aria-card-count{font-size:.64rem;margin-top:.3rem}
+@media(max-width:1023px){
+  .side-start{width:178px}
+  main{padding-bottom:24rem}
+  body:has(.aria-card.expanded) main{padding-bottom:24rem}
+  .kpi{scroll-margin-bottom:24rem}
+}
+@media(max-width:640px){
+  .side-start{width:178px}
+  main{padding-bottom:18rem}
+  body:has(.aria-card.expanded) main{padding-bottom:18rem}
+  .kpi{scroll-margin-bottom:18rem}
+}
+</style>
 </head>
 <body>
 
@@ -1936,15 +1980,16 @@ body.tour-live .aria-voice-row{display:none !important}
            Compact on purpose: sized to sit nicely here, not too big.
            Static in <main>, so it stays put while sections change. -->
       <section class="trade-wall" id="trade-wall-top" aria-label="Who Uno Trade is built for — the trades">
-        <div class="trade-wall-h"><h2>Built for the trades</h2><p>If you run one of these, this vault was built for you — find your symbol.</p></div>
+        <div class="trade-wall-h"><h2>Built for the trades</h2><p>If you run one of these, this vault was built for you — tap your trade and Aria tells you, in her own voice, what it does for your work.</p></div>
         <div class="trade-grid">
-        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 6-7.7V5h4v3.3A8 8 0 0 1 20 16"/><path d="M2.5 16h19v2.6h-19z"/><path d="M10 5h4"/></svg></span><span class="trade-name">General Contractors</span><span class="trade-sub">GCs running the whole job</span></div>
-        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M13.2 2.5 5.4 13.4h5L9.2 21.5l8-11.4h-5.2z"/></svg></span><span class="trade-name">Electricians</span><span class="trade-sub">Electrical contractors &amp; crews</span></div>
-        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.4 4.4 0 0 1 5.9-3.9l-2.9 2.9.8 3 3-.8a4.4 4.4 0 0 1-5.7 5.2L7.6 20.9a2 2 0 0 1-2.9 0l-1.4-1.4a2 2 0 0 1 0-2.9l8.2-8.2a4.4 4.4 0 0 1 3.2-2.1z"/></svg></span><span class="trade-name">Plumbers</span><span class="trade-sub">Plumbing &amp; mechanical shops</span></div>
-        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6" transform="rotate(120 12 12)"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6" transform="rotate(240 12 12)"/></svg></span><span class="trade-name">HVAC</span><span class="trade-sub">Heating, cooling &amp; air</span></div>
-        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="1.6"/><path class="fill" d="M10.2 8.2v5.1l4.4-2.55z"/><path d="M9.5 20.5h5"/></svg></span><span class="trade-name">AV &amp; Low-Voltage</span><span class="trade-sub">Audio, video, data &amp; structured cabling</span></div>
-        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z"/><path d="M9 11.6l2.1 2.1 3.9-4"/></svg></span><span class="trade-name">Security &amp; Alarms</span><span class="trade-sub">Alarm, access control &amp; cameras</span></div>
-        <div class="trade-tile"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h7A1.5 1.5 0 0 1 14 6.5V21"/><path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7.2 8.6h1.4M10.4 8.6h1.4M7.2 12h1.4M10.4 12h1.4M7.2 15.4h1.4M10.4 15.4h1.4M16.6 14h1.2M16.6 17h1.2"/></svg></span><span class="trade-name">Building Maintenance</span><span class="trade-sub">Facilities &amp; property upkeep</span></div>
+        <button type="button" class="trade-tile" data-trade="gc" aria-pressed="false" aria-label="General Contractors — hear Aria on Uno Vault for general contractors"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 6-7.7V5h4v3.3A8 8 0 0 1 20 16"/><path d="M2.5 16h19v2.6h-19z"/><path d="M10 5h4"/></svg></span><span class="trade-name">General Contractors</span><span class="trade-sub">GCs running the whole job</span><span class="trade-hear" data-trade-hear aria-hidden="true">▶ Hear Aria</span></button>
+        <button type="button" class="trade-tile" data-trade="electricians" aria-pressed="false" aria-label="Electricians — hear Aria on Uno Vault for electricians"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M13.2 2.5 5.4 13.4h5L9.2 21.5l8-11.4h-5.2z"/></svg></span><span class="trade-name">Electricians</span><span class="trade-sub">Electrical contractors &amp; crews</span><span class="trade-hear" data-trade-hear aria-hidden="true">▶ Hear Aria</span></button>
+        <button type="button" class="trade-tile" data-trade="plumbers" aria-pressed="false" aria-label="Plumbers — hear Aria on Uno Vault for plumbers"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.4 4.4 0 0 1 5.9-3.9l-2.9 2.9.8 3 3-.8a4.4 4.4 0 0 1-5.7 5.2L7.6 20.9a2 2 0 0 1-2.9 0l-1.4-1.4a2 2 0 0 1 0-2.9l8.2-8.2a4.4 4.4 0 0 1 3.2-2.1z"/></svg></span><span class="trade-name">Plumbers</span><span class="trade-sub">Plumbing &amp; mechanical shops</span><span class="trade-hear" data-trade-hear aria-hidden="true">▶ Hear Aria</span></button>
+        <button type="button" class="trade-tile" data-trade="hvac" aria-pressed="false" aria-label="HVAC — hear Aria on Uno Vault for HVAC contractors"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.7"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6" transform="rotate(120 12 12)"/><ellipse cx="12" cy="7.4" rx="2.2" ry="3.6" transform="rotate(240 12 12)"/></svg></span><span class="trade-name">HVAC</span><span class="trade-sub">Heating, cooling &amp; air</span><span class="trade-hear" data-trade-hear aria-hidden="true">▶ Hear Aria</span></button>
+        <button type="button" class="trade-tile" data-trade="avlv" aria-pressed="false" aria-label="AV and Low-Voltage — hear Aria on Uno Vault for AV and low-voltage contractors"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="1.6"/><path class="fill" d="M10.2 8.2v5.1l4.4-2.55z"/><path d="M9.5 20.5h5"/></svg></span><span class="trade-name">AV &amp; Low-Voltage</span><span class="trade-sub">Audio, video, data &amp; structured cabling</span><span class="trade-hear" data-trade-hear aria-hidden="true">▶ Hear Aria</span></button>
+        <button type="button" class="trade-tile" data-trade="security" aria-pressed="false" aria-label="Security and Alarms — hear Aria on Uno Vault for security and alarm contractors"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.3-4-1.6-7-4.7-7-9.3V5.6z"/><path d="M9 11.6l2.1 2.1 3.9-4"/></svg></span><span class="trade-name">Security &amp; Alarms</span><span class="trade-sub">Alarm, access control &amp; cameras</span><span class="trade-hear" data-trade-hear aria-hidden="true">▶ Hear Aria</span></button>
+        <button type="button" class="trade-tile" data-trade="maintenance" aria-pressed="false" aria-label="Building Maintenance — hear Aria on Uno Vault for building maintenance and facilities teams"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V6.5A1.5 1.5 0 0 1 5.5 5h7A1.5 1.5 0 0 1 14 6.5V21"/><path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21"/><path d="M2.5 21h19"/><path d="M7.2 8.6h1.4M10.4 8.6h1.4M7.2 12h1.4M10.4 12h1.4M7.2 15.4h1.4M10.4 15.4h1.4M16.6 14h1.2M16.6 17h1.2"/></svg></span><span class="trade-name">Building Maintenance</span><span class="trade-sub">Facilities &amp; property upkeep</span><span class="trade-hear" data-trade-hear aria-hidden="true">▶ Hear Aria</span></button>
+        <button type="button" class="trade-tile" data-trade="voice" aria-pressed="false" aria-label="Voice and Voice AI — hear Aria on Uno Vault for voice and voice AI installers"><span class="trade-sym" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0"/><path d="M12 17.6V21"/><path d="M8.6 21h6.8"/></svg></span><span class="trade-name">Voice and Voice AI</span><span class="trade-sub">Hosted voice &amp; AI voice installs</span><span class="trade-hear" data-trade-hear aria-hidden="true">▶ Hear Aria</span></button>
         </div>
       </section>
       <div id="view-root"></div>
@@ -11961,6 +12006,82 @@ if(window.MutationObserver){
   });
   mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["disabled","readonly"]});
 }
+})();
+</script>
+<script>
+"use strict";
+/* =============== TRADE WALL — ARIA SPEAKS TO EACH TRADE ===============
+   Every tile in the Trade Wall at the top of the page is a button.
+   Tapping one has Aria speak TO that trade, by name, in her recorded
+   voice — a 45-second clip per trade (assets/aria/trade-<key>.mp3),
+   written for that trade alone: it opens with John's hook, "Isn't it
+   frustrating when…", puts the trade's everyday pain points to them
+   as questions ("Have you ever…?"), then answers with what Uno Vault
+   does about it. The words she speaks are the words that land in her
+   panel — the text below is exactly the recorded text. Tapping the
+   same tile while she is speaking that trade's clip stops her;
+   tapping another tile switches to that trade. The tile she is
+   speaking carries the .is-playing light and its pill reads
+   "Playing — tap to stop". */
+(function(){
+  var TRADES={
+    gc:["Aria — for General Contractors",
+      "Isn't it frustrating when the one photo that proves what's behind that wall sits on a sub's iPhone, and he's long gone? Have you ever eaten a change order fight because nobody could show what was there before it got covered up? With Uno Vault, GC, you open the vault on site and see the photos, the videos, the notes, who was there and what they did, the whole history of the job. And you don't have to read any of it. Aria talks to you about everything. Ask her anything, and she'll find it. Every trade on the job leaves a quick voice note, photo, or video when they're done, so the next crew sees it all instantly. No chasing phones, no he said she said, no guessing. It's your entire job memory in one place, right in your pocket, so every phase starts prepared and finishes clean. So for every GC, it's simple: one vault, every job, every time. That's Uno Vault."],
+    electricians:["Aria — for Electricians",
+      "Isn't it frustrating when you open a panel and there's no schedule, and the one photo of how it was wired sits on somebody else's iPhone? Have you ever traced circuits blind because nobody wrote down what the last guy did? With Uno Vault, you open the vault on site and see the panel photos, the videos, the notes, who was there and what they changed, the whole service history. And you don't have to read any of it. Aria talks to you about everything. Ask her anything, and she'll find it. You finish the job, then you leave a quick voice note, photo, or video when you're done. Next time, the next electrician on your crew sees it all instantly. No chasing phones, no tracing blind, no guessing. It's your entire shop memory in one place, right in your pocket, so every job starts prepared and finishes clean. So for every electrician, it's simple: one vault, every job, every time. That's Uno Vault."],
+    plumbers:["Aria — for Plumbers",
+      "Have you ever walked into a job and needed that photo of the valve, but it's stuck on someone else's iPhone? With Uno Vault, you open the vault on site and see the photos, the videos, the notes, who was there and what they did, the whole service history. And you don't have to read any of it. Aria talks to you about everything. Ask her anything, and she'll find it. You fix the problem, then you leave a quick voice note, photo, or video when you're done. Next time, the next plumber on your crew sees it all instantly. No chasing phones, no second trips, no guessing. It's your entire shop memory in one place, right in your pocket, so every job starts prepared and finishes clean. So for every plumber, it's simple: one vault, every job, every time. That's Uno Vault."],
+    hvac:["Aria — for HVAC",
+      "Isn't it frustrating when you're up on a roof in the cold and the unit's history is on somebody else's iPhone? Have you ever had to guess what was replaced last winter because nobody wrote it down? With Uno Vault, you open the vault on site and see the unit photos, the videos, the model and serial, who serviced it and what they did, the whole service history. And you don't have to read any of it. Aria talks to you about everything. Ask her anything, and she'll find it. You finish the call, then you leave a quick voice note, photo, or video when you're done. Next time, the next tech on your crew sees it all instantly. No chasing phones, no guessing, no starting from zero. It's your entire shop memory in one place, right in your pocket, so every call starts prepared and finishes clean. So for every HVAC contractor, it's simple: one vault, every job, every time. That's Uno Vault."],
+    avlv:["Aria — for AV & Low-Voltage",
+      "Isn't it frustrating when you take over a system and it's a black box, because the passwords, the program files, and the IP list all walked out the door on the last guy's laptop? Have you ever stood in front of a rack, an NVR, or an alarm panel with no zone list, no camera map, and no installer code? AV, low voltage, security, it's the same fight. With Uno Vault, you open the vault on site and see the rack photos, the camera views, the wiring videos, the port maps, who installed it and what they set, the whole history of the system. And you don't have to read any of it. Aria talks to you about everything. Ask her anything, and she'll find it. When you're done, leave a quick voice note, photo, or video, and the next tech on your crew sees it all instantly. No black boxes, no chasing laptops, no guessing. It's your entire shop memory in one place, right in your pocket. So for every AV, low voltage, and security pro, it's simple: one vault, every job, every time. That's Uno Vault."],
+    security:["Aria — for Security & Alarms",
+      "Isn't it frustrating when you take over a system and it's a black box, because the passwords, the program files, and the IP list all walked out the door on the last guy's laptop? Have you ever stood in front of a rack, an NVR, or an alarm panel with no zone list, no camera map, and no installer code? AV, low voltage, security, it's the same fight. With Uno Vault, you open the vault on site and see the rack photos, the camera views, the wiring videos, the port maps, who installed it and what they set, the whole history of the system. And you don't have to read any of it. Aria talks to you about everything. Ask her anything, and she'll find it. When you're done, leave a quick voice note, photo, or video, and the next tech on your crew sees it all instantly. No black boxes, no chasing laptops, no guessing. It's your entire shop memory in one place, right in your pocket. So for every AV, low voltage, and security pro, it's simple: one vault, every job, every time. That's Uno Vault."],
+    maintenance:["Aria — for Building Maintenance",
+      "Isn't it frustrating when one work order comes in by text, another by email, a third walks through the door, and the one that mattered most is the one nobody wrote down? Have you ever paid twice for the same repair because last year's invoice couldn't be found? Facilities manager, Uno Vault gives every request one door: the portal, email, phone, or just ask me, and it lands in one queue with a status, an owner, and a clock. Every asset, every vendor, every repair, and every past visit, who was there and what they did, stays on the building's record, with the photos and videos to prove it. Talk to me on your rounds, and the work order writes itself."],
+    voice:["Aria — for Voice and Voice AI",
+      "Isn't it frustrating when every hosted voice install lives in somebody's head, the survey notes on one phone, the porting paperwork buried in somebody's email, the extension list on a sticky note? And now with AI voice, have you ever gone back to a customer and nobody can remember what their assistant was set up to say, or how the calls were supposed to flow? With Uno Vault, you open the vault on site and see the install photos, the videos, the port maps, who programmed it and what they set, the whole history of that customer. And you don't have to read any of it. Aria talks to you about everything. Ask her anything, and she'll find it. When you're done, leave a quick voice note, photo, or video, and the next tech on your crew sees it all instantly. No chasing laptops, no guessing, no starting from zero. It's your entire company memory in one place, right in your pocket. So for everyone who installs voice and voice AI, it's simple: one vault, every job, every time. That's Uno Vault."]
+  };
+  function clipOf(key){return "trade-"+key}
+  function playingKey(){
+    var a=document.getElementById("aria-audio");
+    if(!a||a.paused||a.ended||typeof ariaClip==="undefined")return null;
+    if(ariaClip.indexOf("trade-")!==0)return null;
+    var k=ariaClip.slice(6); return TRADES[k]?k:null;
+  }
+  function syncTiles(){
+    var pk=playingKey();
+    document.querySelectorAll(".trade-tile[data-trade]").forEach(function(tile){
+      var on=tile.getAttribute("data-trade")===pk;
+      tile.classList.toggle("is-playing",on);
+      tile.setAttribute("aria-pressed",on?"true":"false");
+      var pill=tile.querySelector("[data-trade-hear]");
+      if(pill)pill.textContent=on?"❚❚ Playing — tap to stop":"▶ Hear Aria";
+    });
+  }
+  function bind(){
+    document.querySelectorAll(".trade-tile[data-trade]").forEach(function(tile){
+      if(tile.dataset.tradeBound)return; tile.dataset.tradeBound="1";
+      var key=tile.getAttribute("data-trade");
+      tile.addEventListener("click",function(){
+        if(playingKey()===key){if(typeof stopAria==="function")stopAria(); syncTiles(); return}
+        var t=TRADES[key]; if(!t)return;
+        try{
+          if(window.__showcaseActive&&typeof endShowcase==="function")endShowcase();
+          if(typeof setExplainMode==="function")setExplainMode(false);
+          if(typeof ariaSayExplicit==="function"){ariaSayExplicit(t[0],t[1],clipOf(key)); syncTiles(); return}
+          if(typeof playAria==="function")playAria(clipOf(key));
+        }catch(e){}
+        syncTiles();
+      });
+    });
+    var a=document.getElementById("aria-audio");
+    if(a&&!a.dataset.tradeSyncBound){a.dataset.tradeSyncBound="1";
+      ["play","pause","ended"].forEach(function(ev){a.addEventListener(ev,function(){try{syncTiles()}catch(e){}})});
+    }
+    syncTiles();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);else bind();
 })();
 </script>
 <script>
