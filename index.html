@@ -1982,6 +1982,231 @@ body.tour-live .aria-voice-row{display:none !important}
 .aria-min-btn{top:.45rem;right:.5rem;width:1.6rem;height:1.6rem;min-height:1.6rem}
 .aria-min-btn svg{width:13px;height:13px}
 </style>
+<style>
+/* ============ iPAD & iPHONE FRIENDLY PASS (Dec 23, John) ============
+   Built for thumbs and touch, not a shrunk mouse page:
+   • 44px minimum tap targets everywhere on touch (Apple HIG)
+   • 16px form text on iOS so Safari never auto-zooms on focus
+   • Header collapses to one compact row on phones — logo, Start demo,
+     Sign in stay visible; the long trial copy folds away
+   • Section nav becomes ONE swipeable pill strip on phones (was a tall
+     wrapped block eating a fifth of the screen) and a proper 44px-row
+     sidebar on iPads
+   • Aria's card slims to a short bottom-left card on phones (wide,
+     short video stage) so the dashboard keeps the screen; her drag,
+     minimize, talk button and Place Aria drop-down are untouched
+   • Sheets/modals go edge-to-edge on phones; forms, KPIs, trade tiles
+     and vault boxes reflow to thumb-friendly single/two-column stacks
+   • Safe-area insets honoured on notched iPhones/iPads throughout
+   Desktop (>1024px) layout is intentionally untouched. */
+*{ -webkit-tap-highlight-color:transparent }
+button,[role="button"],a,select,input,label{ touch-action:manipulation }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
+
+/* ---- touch targets + iOS zoom guard (all touch devices) ---- */
+@media (pointer:coarse){
+  .btn,.pill-filter,.chan,.qa-row,.rp-row,.os-row,.nav-item,.ac-btn,.ac-go,
+  .aria-card-input,.signin-btn,.trial-banner .tb-tut,.ask-sample,.file-btn,
+  .dash-select,.side-start-btn,.top-start-btn,.tour-toggle,.bell-btn{
+    min-height:44px;
+  }
+  .btn{ padding-top:.6rem; padding-bottom:.6rem }
+  .chip{ min-height:28px; padding-top:.3rem; padding-bottom:.3rem }
+  .chapters-nav button{ width:44px; height:44px; min-height:44px }
+  .aria-min-btn{ width:44px; height:44px; min-height:44px; top:.15rem; right:.2rem }
+  .mic-dict{ width:2rem; height:2rem }
+  input.input,select.input,textarea.input,.aria-card-input,.dash-select,
+  input[type="date"],input[type="text"],input[type="email"],input[type="password"],
+  input[type="search"],input[type="tel"],textarea,select{
+    font-size:16px !important;
+  }
+  .input{ min-height:44px }
+  select.input,.aria-place-sel{ min-height:44px }
+}
+
+/* ---- iPad (641–1023px): portrait + landscape + Split View ---- */
+@media(min-width:641px) and (max-width:1023px){
+  .topbar-in{ flex-wrap:wrap; padding:.5rem .8rem; row-gap:.5rem }
+  .brand img{ height:64px !important; width:64px !important }
+  .brand-name{ font-size:1.45rem !important }
+  .brand-tag{ font-size:.6rem !important }
+  .brand-built{ font-size:.8rem !important; margin-top:.3rem !important }
+  .brand-pill{ margin-top:.35rem !important }
+  .startslot{ order:3; flex:1 1 220px; max-width:none; min-width:180px }
+  .hdr-cta-stack{ flex-direction:row; align-items:stretch; gap:.45rem; margin-left:auto }
+  .hdr-cta-stack .signin-btn,.hdr-cta-stack .trial-cta{ justify-content:center }
+  .trial-cta-main{ display:none } .trial-cta-short{ display:block }
+  .sidenav{ width:208px }
+  .nav-item{ min-height:44px; padding:.55rem .6rem; font-size:.9rem; align-items:center }
+  .nav-group{ padding-top:.8rem }
+  main{ padding-left:1.1rem; padding-right:1.1rem }
+  .trade-grid{ grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:.6rem }
+  .trade-tile{ min-height:118px; padding:.7rem .5rem }
+  .kpis{ grid-template-columns:repeat(2,minmax(0,1fr)) !important }
+  .grid-form{ grid-template-columns:1fr 1fr }
+  .cat5-row{ grid-template-columns:repeat(2,minmax(0,1fr)) !important }
+  .aria-card{ width:212px }
+  .side-start{ width:212px }
+  body.tour-live .brand img{ height:48px !important; width:48px !important }
+}
+/* iPad landscape / large tablet in a narrow window: keep 4-up trades */
+@media(min-width:900px) and (max-width:1023px){
+  .trade-grid{ grid-template-columns:repeat(4,minmax(0,1fr)) !important }
+  .kpis{ grid-template-columns:repeat(4,minmax(0,1fr)) !important }
+  .cat5-row{ grid-template-columns:repeat(3,minmax(0,1fr)) !important }
+}
+
+/* ---- iPhone / small phones (≤640px) ---- */
+@media(max-width:640px){
+  /* compact header: one tight brand row, actions on the second row */
+  .trial-banner{ padding:.35rem .6rem calc(.35rem + 0px); font-size:.74rem }
+  .topbar-in{ padding:.45rem .6rem; gap:.45rem; align-items:center }
+  .brand{ gap:.5rem; min-width:0; flex:1 1 auto }
+  .brand img{ height:44px !important; width:44px !important; border-radius:8px !important }
+  .brand-name{ font-size:1.08rem !important; letter-spacing:.04em !important; white-space:nowrap }
+  .brand-tag{ display:none !important }
+  .brand-pill{ display:none !important }
+  .brand-built{ font-size:.72rem !important; margin-top:.18rem !important; white-space:nowrap }
+  .bell-btn{ width:44px; height:44px }
+  .user-ava,.user-ava img{ width:38px; height:38px }
+  .startslot{ order:5; flex:1 1 100% !important; max-width:none !important; margin:0 }
+  .top-start-btn{ min-height:48px; font-size:1rem; border-radius:10px }
+  .hdr-cta-stack{ order:6; flex:1 1 100%; flex-direction:row; gap:.45rem }
+  .hdr-cta-stack .signin-btn{ flex:1; min-height:44px }
+  .hdr-cta-stack .trial-cta{ flex:1.4; align-items:center; justify-content:center; min-height:44px }
+  .hdr-cta-stack .tour-toggle{ flex:1; justify-content:center; min-height:44px }
+  body.tour-live .brand img{ height:40px !important; width:40px !important }
+  body.tour-live .brand-built,body.tour-live .brand-tag{ display:none !important }
+
+  /* section nav: ONE horizontal swipe strip — no tall wrapped block */
+  .shell{ flex-direction:column }
+  .sidenav{
+    width:100%; max-height:62px !important; height:60px; min-height:60px; flex:none;
+    display:flex; flex-direction:row; align-items:stretch;
+    overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none; border-bottom:1px solid var(--border);
+  }
+  .sidenav::-webkit-scrollbar{ display:none }
+  .sidenav nav,.sidenav .side-scroll,.sidenav .side-scroll nav{
+    display:flex !important; flex-direction:row; flex-wrap:nowrap !important;
+    align-items:center; gap:.35rem; padding:.45rem .5rem !important; overflow:visible;
+  }
+  .side-scroll{ display:flex !important }
+  .nav-group{
+    flex:none; align-self:center; padding:.2rem .25rem .2rem .5rem !important;
+    font-size:.6rem; white-space:nowrap;
+  }
+  .nav-item{
+    flex:none; width:auto !important; white-space:nowrap;
+    min-height:44px; padding:.5rem .7rem; border-radius:999px;
+    border:1px solid var(--border); background:var(--surface); font-size:.85rem;
+  }
+  .nav-item.active{ border-color:var(--accent) }
+  .nav-badge{ margin-left:.3rem }
+
+  /* content breathing room + thumb stacks */
+  main{ padding:0 .75rem 17.5rem }
+  body:has(.aria-card.aria-min) main{ padding-bottom:8rem }
+  .view-title{ font-size:1.05rem }
+  .view-title.trade-hero{ padding:.5rem 1rem; font-size:1.12rem; width:100%; max-width:100% }
+  .trade-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:.5rem }
+  .trade-tile{ min-height:112px; padding:.65rem .4rem .6rem }
+  .trade-sym{ width:42px; height:42px } .trade-sym svg{ width:24px; height:24px }
+  .trade-name{ font-size:.82rem } .trade-hear{ min-height:30px; padding:.3rem .6rem }
+  .kpis{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:.5rem }
+  .kpi .k-v{ font-size:1.5rem }
+  .panels2,.chat-grid,.person2,.meet-live,.team-grid,.doc-grid2,.hd-cols,.hd-desk,
+  .sync-grid,.uv-grid,.os-grid{ grid-template-columns:minmax(0,1fr) !important }
+  .grid-form,.grid-form.c3,.vp-filters,.sec-cards,.uv-share,.uc-pick,
+  .plan-choice,.model-grid,.signup-grid{ grid-template-columns:minmax(0,1fr) !important }
+  .tiles,.do3,.os-stats,.uv-tiles{ grid-template-columns:repeat(2,minmax(0,1fr)) !important }
+  .doc-boxes{ grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .titleblock{ grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .toolbar,.dash-head,.dash-tools,.rev-custom,.uc-datebar{ width:100% }
+  .dash-tools .btn,.toolbar .btn{ flex:1 1 auto; justify-content:center }
+  .ask-row{ flex-wrap:nowrap } .ask-row .input{ min-width:0 }
+  .cal-when{ width:96px } .mtile-row .mt-when{ min-width:96px }
+  .kv{ grid-template-columns:96px 1fr }
+  .hd-bar-row{ grid-template-columns:1fr auto }
+  .cat5-row{ grid-template-columns:minmax(0,1fr) !important }
+  .cat-box{ padding:1rem }
+  .chap{ width:118px }
+  .symbol-grid{ grid-template-columns:repeat(auto-fill,minmax(132px,1fr)) }
+  .item-grid{ grid-template-columns:repeat(auto-fill,minmax(140px,1fr)) }
+  .plan{ aspect-ratio:3/3.4 }
+  .shop-bar{ font-size:.74rem }
+
+  /* Aria on phones: short, wide, bottom-left — video stage goes
+     widescreen so the whole card is ~40% shorter and covers far less
+     dashboard. Minimized she is just the pill, as before. */
+  .aria-card{
+    width:min(252px,calc(100vw - 5.5rem)); left:.55rem;
+    bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + .55rem);
+    padding:.5rem .55rem .55rem;
+  }
+  .aria-card .aria-talk-btn,.aria-talk-btn{ aspect-ratio:16/8.2; margin:.35rem auto .3rem }
+  .aria-vid{ object-position:50% 22% }
+  .aria-card-line{ font-size:.7rem }
+  .aria-card-cap{ max-height:2.4rem !important }
+  .side-start{
+    left:auto; right:.55rem; width:104px;
+    bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + .55rem);
+  }
+  .side-start-btn{ min-height:44px; font-size:.8rem; padding:.45rem .3rem; line-height:1.2 }
+  .kpi{ scroll-margin-bottom:17.5rem }
+  body:has(.aria-card.aria-min) .side-start{ right:.55rem; left:.55rem; width:auto }
+  body:has(.aria-card.aria-min) main{ padding-bottom:7.5rem }
+
+  /* sheets & modals: full-bleed, safe-area aware, easy to dismiss */
+  .trial-overlay{ padding:0; align-items:stretch }
+  .trial-modal{ border-radius:0; max-width:none; min-height:100dvh; margin:0 }
+  .signin-main{ padding:1rem .75rem 2rem }
+  .signin-card{ border-radius:12px }
+  .voice-panel,.access-panel{
+    left:.5rem !important; right:.5rem !important; width:auto !important;
+    top:calc(max(env(safe-area-inset-top,0px),0px) + .5rem) !important;
+    max-height:calc(100dvh - 1rem) !important; border-radius:14px;
+  }
+  .call-dock{
+    left:.5rem !important; right:.5rem !important; width:auto !important;
+    bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + .5rem) !important;
+    max-height:calc(100dvh - 5rem) !important; border-radius:14px;
+  }
+  .mic-consent{ padding:.6rem } .mic-consent-card{ max-width:none }
+  .app-toast{ bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8.5rem) }
+  /* footer stays on phones — one compact stacked line, links reachable */
+  footer.foot{
+    display:block; flex:none; white-space:normal; overflow:visible; text-overflow:clip;
+    font-size:.68rem; line-height:1.45; text-align:left;
+    /* left inset clears Aria's minimized pill, which floats over the
+       bottom-left corner — her links row stays fully tappable */
+    padding:.45rem .7rem calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + .45rem) 10.5rem;
+    border-top:1px solid var(--border); background:var(--surface);
+  }
+}
+/* very small phones (≤360px): single-column KPIs/tiles, nothing squeezed */
+@media(max-width:360px){
+  .kpis,.tiles,.do3,.os-stats,.uv-tiles{ grid-template-columns:minmax(0,1fr) !important }
+  .trade-grid{ grid-template-columns:minmax(0,1fr) !important }
+  .aria-card{ width:calc(100vw - 1.1rem) }
+  .side-start{ position:static; width:100%; margin-top:.4rem }
+}
+/* landscape phones: slim header + nav strip, Aria hugs the corner small */
+@media(max-height:500px) and (max-width:1023px){
+  .brand img{ height:38px !important; width:38px !important }
+  .brand-built,.brand-tag,.brand-pill{ display:none !important }
+  .aria-card{ width:196px }
+  .aria-card .aria-talk-btn,.aria-talk-btn{ aspect-ratio:16/7 }
+  .aria-card-cap{ display:none !important }
+  main{ padding-bottom:10rem }
+}
+/* iPad Split View / Stage Manager narrow windows behave like phones
+   for stacking, without touching the full-width iPad layout above */
+@media(min-width:641px) and (max-width:760px){
+  .panels2,.team-grid,.chat-grid,.person2,.meet-live{ grid-template-columns:minmax(0,1fr) !important }
+  .searchbox,.startslot{ min-width:140px }
+}
+</style>
 </head>
 <body>
 
