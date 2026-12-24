@@ -264,7 +264,8 @@
             <span class="stage-live-pill" id="stage-pill"><i aria-hidden="true"></i><span id="stage-pill-text">ARIA — LIVE</span></span>
             <span class="stage-state" id="stage-state">Ready when you are</span>
           </div>
-          <button class="stage-start" id="stage-start" type="button">▶&nbsp; Meet Aria — start the 60 seconds</button>
+          <button class="stage-start" id="stage-start" type="button">▶&nbsp; Meet Aria — start the minute</button>
+          <audio id="stage-audio" src="aria-pitch-bolt.mp3" preload="auto"></audio>
           <div class="stage-caption">
             <p class="stage-line" id="stage-line">“Got a minute?”</p>
             <p class="stage-sub" id="stage-sub">Aria has a 60-second pitch for you. Tap the button — she speaks first, then the floor is yours.</p>
@@ -272,7 +273,7 @@
         </div>
         <div class="stage-under">
           <div class="timer-row">
-            <div class="timer-nums" id="stage-timer" role="timer" aria-label="Countdown — 60 seconds">0:60</div>
+            <div class="timer-nums" id="stage-timer" role="timer" aria-label="Countdown">1:08</div>
             <div class="timer-side">
               <p class="timer-label">Aria's minute</p>
               <div class="timer-track" aria-hidden="true"><div class="timer-fill" id="stage-fill"></div></div>
@@ -613,11 +614,12 @@
       sMic=document.getElementById("stage-mic"),
       sMicTitle=document.getElementById("stage-mic-title"),
       sMicLine=document.getElementById("stage-mic-line"),
+      sAudio=document.getElementById("stage-audio"),
       sChallenge=document.getElementById("stage-challenge"),
       sSkip=document.getElementById("stage-skip"),
       sReplay=document.getElementById("stage-replay"),
       heroMeet=document.getElementById("hero-meet");
-  var stageTimerId=null, stageRemaining=60;
+  var stageTimerId=null, stageRemaining=68, stageTotal=68;
   // Aria's minute, in four beats drawn from the locked pitch below.
   var beats=[
     { until:45, text:"Where does your company live? In your email. Your texts. Somebody's truck. A filing cabinet. Twelve different places — and you're the only one who can find anything." },
@@ -625,16 +627,17 @@
     { until:15, text:"Nothing you already use gets taken away; it all just gathers behind one lock. A lock that only your key opens — your face, your voice — and nobody bypasses it. Not even you." },
     { until:0,  text:"The others sell you locks that lock a door. We built a vault that locks the whole organization — and ours talks." }
   ];
-  function fmtStage(s){ return "0:" + (s < 10 ? "0" : "") + s; }
+  function fmtStage(s){ var m=Math.floor(s/60), r=s%60; return m + ":" + (r < 10 ? "0" : "") + r; }
   function renderStage(){
     if(sTimer) sTimer.textContent = fmtStage(stageRemaining);
-    if(sFill) sFill.style.width = (stageRemaining/60*100) + "%";
+    if(sFill) sFill.style.width = (stageRemaining/stageTotal*100) + "%";
     for(var i=0;i<beats.length;i++){
       if(stageRemaining > beats[i].until){ if(sSub) sSub.textContent = beats[i].text; break; }
     }
   }
   function goLive(){
     if(stageTimerId){ clearInterval(stageTimerId); stageTimerId=null; }
+    if(sAudio){ try{ sAudio.pause(); }catch(e){} }
     stageRemaining=0; renderStage();
     if(sTimer) sTimer.setAttribute("aria-label","Countdown finished — you are live");
     if(sState) sState.textContent="You're live";
@@ -656,7 +659,9 @@
   }
   function startStage(){
     if(stageTimerId) return;
-    stageRemaining=60;
+    if(sAudio && sAudio.duration && isFinite(sAudio.duration)){ stageTotal=Math.ceil(sAudio.duration); }
+    stageRemaining=stageTotal;
+    if(sAudio){ try{ sAudio.currentTime=0; var pr=sAudio.play(); if(pr && pr.catch) pr.catch(function(){}); }catch(e){} }
     if(sStart) sStart.style.display="none";
     if(sChallenge) sChallenge.classList.remove("show");
     if(sReplay) sReplay.hidden=true;
@@ -670,10 +675,15 @@
     if(sMicLine) sMicLine.textContent="Aria has the floor — your mic opens when she throws the challenge.";
     renderStage();
     stageTimerId=setInterval(function(){
-      stageRemaining--;
+      if(sAudio && sAudio.duration && isFinite(sAudio.duration) && !sAudio.paused && !sAudio.ended){
+        stageRemaining=Math.max(0, Math.ceil(sAudio.duration - sAudio.currentTime));
+      } else {
+        stageRemaining--;
+      }
       if(stageRemaining<=0){ goLive(); return; }
       renderStage();
     },1000);
+    if(sAudio){ sAudio.onended=function(){ goLive(); }; }
   }
   if(sStart) sStart.addEventListener("click", startStage);
   if(heroMeet) heroMeet.addEventListener("click", function(){ setTimeout(startStage, 350); });
